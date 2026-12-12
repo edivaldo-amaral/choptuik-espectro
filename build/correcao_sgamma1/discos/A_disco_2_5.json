@@ -1,0 +1,10 @@
+{
+ "disco": "build/rouche_L_rig/discos_v2/disco_2_5.json",
+ "cauda": "build/rouche_L_rig/cauda/T3_2_5.json",
+ "pontos": 2,
+ "pior_theta_antes": 0.7406259689939466,
+ "pior_theta_depois": 0.7406260143957294,
+ "margem_antes": 0.2593740310060534,
+ "margem_depois": 0.2593739856042706,
+ "pior_theta_depois_racional": "35775440830274470569665737546502878412533023841543480726662417/48304326522291220139414930314598809600000000000000000000000000"
+}

@@ -181,8 +181,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_-0_25.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 15087,
-    "sha256": "0ce02249497513b654b0ef367c69f89db26cc10bfd08ff7c5f90897f6e4c9a88",
+    "tamanho": 15080,
+    "sha256": "3cc6ef293da7b01bd3477ae8ab153f97ece614be713ed8d1bcee40dec95a0d05",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -210,8 +210,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_0.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 11401,
-    "sha256": "6ee19b92ca8fd54672189213e3af70dd50479e4f40e2002ba81eb7da802403d8",
+    "tamanho": 11477,
+    "sha256": "63b1d1345aad3f520c8cfe51e702565f76c74857494a7183ffc89f713e77661d",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -241,8 +241,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_0_25.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 16849,
-    "sha256": "6cca2cf83f4d28d1b756b0172b5c94e22159d195a7e0441909b57adac6cca053",
+    "tamanho": 16932,
+    "sha256": "289a087817bdea0e03ce288ba6119402960b54ff6c1b145a385da0d4ffa4c8dc",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -272,8 +272,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_0_55-0_25.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 14137,
-    "sha256": "d78b14c0a355be125ed35069ac4ac0f4cff19ceb3277084f3b01722d78446122",
+    "tamanho": 14144,
+    "sha256": "f6bda06e868c39e26ddc55247cb61dff39d84975083e71f119550936e76c7fd4",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -299,8 +299,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_0_55p0_25.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 14120,
-    "sha256": "1dac23031665becef8f697f52e9974ee31006bf385ef1f8ce01de31e59e2f950",
+    "tamanho": 14205,
+    "sha256": "b11939a2c80928577d889192e403a15008a740cff58c47e13d59f93f6178f63f",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -330,8 +330,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_1_0.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 9491,
-    "sha256": "1a8701a7300260a926da2fd3171a84e6c5e0f89034a9db320df688994f144f34",
+    "tamanho": 9686,
+    "sha256": "feb206f547144b3920997bb7c59a8990041efa5d0dfc2b07544e47bdf5e0862f",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -361,8 +361,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_1_5.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 4025,
-    "sha256": "79b8e9af8f73b73068f1cef9233a1ae8c56f879ce9bce8578e25487bc6eb1d40",
+    "tamanho": 4117,
+    "sha256": "ad6896f70623483a987306bc2649b0ef8c4c8a80cf78315684600916ec9fc932",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -392,8 +392,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_2_0.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 2090,
-    "sha256": "4e42f22a4fda0a53db4bb418b390df47126c7975a86ff28ec107e8bb6670b8ea",
+    "tamanho": 2258,
+    "sha256": "ce511ef49636d83df39d3530b48db5eca0c6ef97a574f4f7d05e9ca02d5807f8",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -423,8 +423,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_2_5.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 2117,
-    "sha256": "b7a5d32837fcad2ee24ba845944b87426ad1c7c7148d2ec845f86455bcb94fae",
+    "tamanho": 2261,
+    "sha256": "e24655b84df1d95a209aa082f0d443c2ce8b65a053a764d8858a15ff262cdb53",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -454,8 +454,8 @@
    {
     "caminho": "build/rouche_L_rig/discos_v2/disco_3_0.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 2088,
-    "sha256": "76d0a468569aca9596cea57f3351934e7d089c2cf1b22c5631a2b91061148dfc",
+    "tamanho": 2245,
+    "sha256": "5dceb5370daff884ff0d03cda7e67797e4aa98848e916cfd2824899ef5aa3899",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -593,8 +593,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_-0_25.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25236,
-    "sha256": "00a1bdcae7165922bf31b714af06ee727dc871ecfa0e951767d9d6a506be48de",
+    "tamanho": 25208,
+    "sha256": "2dd2125a8bd0cff72a97f3aaeb95874931f2299c8600688db87f2832952259d1",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -602,8 +602,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_0.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25223,
-    "sha256": "ff6c36dd4c26bda2c962eaba27911253f17b246434941a604933005081b457f7",
+    "tamanho": 25194,
+    "sha256": "407394e1885738cd154dbe637a7e1813724586d826af54fda96a5234d0833ec3",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -611,8 +611,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_0_25.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25209,
-    "sha256": "fe7373634f0285312d97e1e4b426f03ac6a36efde0d6d572cac7e60ba2eb61ac",
+    "tamanho": 25208,
+    "sha256": "47a959fbb5c0e6f140f8962b2eeb6687b8edd4a4e137d94cf972e07fb659e864",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -620,8 +620,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_0_55-0_25.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25264,
-    "sha256": "39af959a38994872520f53ce03b8d3358d2df363ad5a663e45ff8fafa6395ea4",
+    "tamanho": 25252,
+    "sha256": "698eab4f9961d2eac1a1cb084351778295606159fcd563251a571396d296fa89",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -629,8 +629,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_0_55p0_25.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25223,
-    "sha256": "5434f00ecbc88ec0ce52edd736737c5a5ac49d1a0fd96922b03878174f5da381",
+    "tamanho": 25229,
+    "sha256": "16496708877bcb99295cecbc2926f3ec9e125bb50f5a82d06fc7530174b91692",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -638,8 +638,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_1_0.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25237,
-    "sha256": "1527a56ca362fea174c1279d8bb612a9c421446cd86929807ae063ab7bb3d23a",
+    "tamanho": 25255,
+    "sha256": "88ee6909fc57987db2eff92735b2c265d323becf3c10922baa3c567c3ab9107d",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -647,8 +647,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_1_5.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25248,
-    "sha256": "1143e86575f5822f1f65c272e918ca785aff3c511b3777f54300b301c4cc3254",
+    "tamanho": 25260,
+    "sha256": "f51e10ec8799224e1056c010065cd6b91d9147507f1fcaf895202b34052b2eb7",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -656,8 +656,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_2_0.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25247,
-    "sha256": "72ed580103e341def9ea9a91f459e19611ec55acc0b98d290ff43abb55e03fac",
+    "tamanho": 25250,
+    "sha256": "1aa6d825c61c244ab73975e08d6199725736d690094cb443dc6cd79f6e266c9a",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -665,8 +665,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_2_5.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25259,
-    "sha256": "732ed020579ad1760aaf6a39376a173301be1ea38d6a54299f0e1900f697c443",
+    "tamanho": 25256,
+    "sha256": "e747c7c01c57413a092f4ce4e94a85a2f96bf98a3009bdd87ea0a3e064b937a6",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -674,8 +674,8 @@
    {
     "caminho": "build/rouche_L_rig/cauda/T3_3_0.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 25256,
-    "sha256": "2d1922fcd41b68c05846d8eca4d4ad74560c52f9256c8153ae229286b576d4c0",
+    "tamanho": 25290,
+    "sha256": "b7b1a5aff1e17d5753bdfec7551a2c971ac26f79e6733ce3cd662cf185c1d12b",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -683,8 +683,8 @@
    {
     "caminho": "build/rouche_L_rig/janelas_v2.json",
     "papel": "cauda / janelas / cobertura / contagem / deflacao",
-    "tamanho": 4553,
-    "sha256": "9313b2353f29de632130a6f2d2833b4d16decbfc807bbabcde132f5404846cbb",
+    "tamanho": 4563,
+    "sha256": "c739749ebb92b5c970dc3d4734f8f9d1c805b7fa9655b9622604c5c10cf30a2d",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -757,8 +757,8 @@
    {
     "caminho": "build/faixaB/discos/disco_0_25.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 5855,
-    "sha256": "1011bcdadfc53a213b920938d4107bcb82ca6b59cf150745b9d651c8f14b2586",
+    "tamanho": 5901,
+    "sha256": "8e33232e10f93eb03de17973ddd717c87d721e545e196f1cd80744029bb58085",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -788,8 +788,8 @@
    {
     "caminho": "build/faixaB/discos/disco_0_5.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 25973,
-    "sha256": "829d39d9721e4f9fe949857a0f5c81de724ca579f02e513bdf6cce4f2353b917",
+    "tamanho": 25966,
+    "sha256": "6ef49b9b059b5c734073156dff62950e6ab241c5193dd001af1f2a60ac5c206c",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -819,8 +819,8 @@
    {
     "caminho": "build/faixaB/discos/disco_0_55p0_75.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 8881,
-    "sha256": "67b94e82e6b10087eb49288ca6c64f7a73af1f4d3509fcc1c55e0ef031234579",
+    "tamanho": 9057,
+    "sha256": "2cef45c2dadc9a3c597b557841888d2f281697a96530329c939d9607ae132e56",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -850,8 +850,8 @@
    {
     "caminho": "build/faixaB/discos/disco_0_55p0_75_b.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 2456,
-    "sha256": "4aa08e80f8a942f163b31ee11bad16bcc114b88463fadb15b55b981f13e1bc82",
+    "tamanho": 2600,
+    "sha256": "fe7b71dd98b9924917080be587df2eba01e6ec4abfc60ce45770cf3ef64d2534",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -868,8 +868,8 @@
    {
     "caminho": "build/faixaB/discos/disco_0_55p0_75_c.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 2443,
-    "sha256": "6531b71effcf3066bc15c97b080dcce3b17faf9df11bf77b624bc673d64eabd4",
+    "tamanho": 2543,
+    "sha256": "389e648c5ce3b13c9f06f4583332e021383668c000cead30bef7987da7ccd0fd",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -888,8 +888,8 @@
    {
     "caminho": "build/faixaB/discos/disco_0_5_b.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 2193,
-    "sha256": "6ad6181fe0c125dd3db1ac2ae2720fc6026c06c097b1c2eee9e47ae65b91f8db",
+    "tamanho": 2227,
+    "sha256": "77c4ba438482f55d4648c6d2231ee6ca4e8322f8eaa4b559568e03f6c28198f8",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -908,8 +908,8 @@
    {
     "caminho": "build/faixaB/discos/disco_0_75.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 21570,
-    "sha256": "c2ac405151a051ff257d71ee5fc0695caf35e7f2c0534951e6a2a4bba29cfe0c",
+    "tamanho": 21444,
+    "sha256": "ee474dc8b7514d4f167c68a7121854f3225b03d6e4c47688333eb2085fc926c8",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -939,8 +939,8 @@
    {
     "caminho": "build/faixaB/discos/disco_1_0.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 1231,
-    "sha256": "fb15de3ef54646b09cb1a3743d21afd3af1290be4139c12e58ee340f6cdb77de",
+    "tamanho": 1350,
+    "sha256": "7612befa73df69c836aeb0015fa2d5906e40a98f963d1903ecd989221d405635",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -970,8 +970,8 @@
    {
     "caminho": "build/faixaB/discos/disco_1_5.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 2211,
-    "sha256": "920239e990ab741f29d238f0fb325f480b931e337a1c03b9d302a5e329c8fbb3",
+    "tamanho": 2242,
+    "sha256": "ef3d459ddaf15387ffb0e0635128993624c6d5cf5b72591a2843763280e28070",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1001,8 +1001,8 @@
    {
     "caminho": "build/faixaB/discos/disco_2_0.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 1275,
-    "sha256": "5ad1aba74004cc840258ca0556a8f8ca316ef3908e8dcb3d3e454c70de1ff8aa",
+    "tamanho": 1306,
+    "sha256": "5714bf2ec93511ace98b9318737ba5052e78b56c73c02ae41c7e4a531c8e1891",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1032,8 +1032,8 @@
    {
     "caminho": "build/faixaB/discos/disco_2_5.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 1200,
-    "sha256": "83e0b6bc91db8f0ee8d7573837c8222f7ff8770921223798f423749b694251ba",
+    "tamanho": 1369,
+    "sha256": "5f0da5ca35d0dee5aa53193027f271740fd71f7973d1e52b04802d1e2632bb5e",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1063,8 +1063,8 @@
    {
     "caminho": "build/faixaB/discos/disco_3_0.json",
     "papel": "disco (montagem Perron por ponto, theta racional)",
-    "tamanho": 2195,
-    "sha256": "8734aaacb171aa5eb42c095d86cb63d7a774df8f6baffb4b4012830e7b3a4c26",
+    "tamanho": 2168,
+    "sha256": "3c05425f7bbda1c01345c2831810581847111b791e67adff32ce19d1d7873a2c",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1194,8 +1194,8 @@
    {
     "caminho": "build/faixaB/cauda/T3_0_5.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 25148,
-    "sha256": "9dafe4d13705971905da05139de21f4b18b0db5f2e52808f9b87fd7102466f0f",
+    "tamanho": 25211,
+    "sha256": "ddcd9c11ae4389aae9b6fdf5598b66691e5ae4ed3d63dc2cd252e70821a7fb6a",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1203,8 +1203,8 @@
    {
     "caminho": "build/faixaB/cauda/T3_0_55p0_75.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 25221,
-    "sha256": "18addacdd92564d1021e4158da955a3c24ef43145526e59b860e4895e58a980e",
+    "tamanho": 25222,
+    "sha256": "a42274a97dfda09dae731879054d81ebf8fc699460f9b78758fe05308e3ef1df",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1212,8 +1212,8 @@
    {
     "caminho": "build/faixaB/cauda/T3_0_55p0_75_lab2.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 25221,
-    "sha256": "18addacdd92564d1021e4158da955a3c24ef43145526e59b860e4895e58a980e",
+    "tamanho": 25222,
+    "sha256": "a42274a97dfda09dae731879054d81ebf8fc699460f9b78758fe05308e3ef1df",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1221,8 +1221,8 @@
    {
     "caminho": "build/faixaB/cauda/T3_0_55p0_75_labpc.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 25224,
-    "sha256": "40c7af467f6b99716bd5659a5e8d952c7ef05fb0871156c5292afd5f4250b04f",
+    "tamanho": 25248,
+    "sha256": "58d4dd16cd920c6300653620ef60c1bbe3c37130530b70b097d32f6460748e7c",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1230,8 +1230,8 @@
    {
     "caminho": "build/faixaB/cauda/T3_0_75.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 25201,
-    "sha256": "ab87417cd89fe8f6e0f85e0b5a924f64b9b8fc739af2190fd151c7ba38d39be3",
+    "tamanho": 25194,
+    "sha256": "1054558c61d575ef16a1e8eb814107ab4c414dd3e17ea7090a4a32976e82d090",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1239,8 +1239,8 @@
    {
     "caminho": "build/faixaB/janelas.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 4549,
-    "sha256": "07853798f22bc72517d7583020ccb51fd551a644d41852aea1cd0a9011cdaf76",
+    "tamanho": 4540,
+    "sha256": "fe2b97ba92e326cd2ed883c1a870ef01b8d17efc4b7188f198c96e4d466fd9e3",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1275,8 +1275,8 @@
    {
     "caminho": "build/faixaB/nk/C3.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 2426,
-    "sha256": "0f981c8ea3f289967dcd6024c38b505374b2876881dde8eb032816516bdaeaa9",
+    "tamanho": 2437,
+    "sha256": "04429055f413e89ea09d77b4e188a92ad92999e0097e216fbafaaf7f38d479c9",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/C3.json",
@@ -1287,8 +1287,8 @@
    {
     "caminho": "build/faixaB/nk/D.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 556,
-    "sha256": "613823fbe3a514ffda9efd299d3c4ebb2d6ba808bd864e99118cedab23166e3e",
+    "tamanho": 557,
+    "sha256": "35de4a6e868e393670e88255ee7d553a5c681ae43edfeda7eff8f1790627121d",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/D.json"
@@ -1311,8 +1311,8 @@
    {
     "caminho": "build/faixaB/nk/T3.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 24567,
-    "sha256": "358a3603d2a30a94a0937fb6d4a27dd71c1e44c52e86fdcb5f3297b51f315134",
+    "tamanho": 24557,
+    "sha256": "5f0b19a8a01c10f474d064f3e708bad8e4205a11d7fa5479ea63e3b20eb03748",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/T3.json",
@@ -1327,8 +1327,8 @@
    {
     "caminho": "build/faixaB/nk/Z.json",
     "papel": "cauda / janelas / cobertura / contagem / NK / logs / deflacao",
-    "tamanho": 770,
-    "sha256": "b254b9250f9972dbb88f83555f5fe360f397a35a6680679ca767921af48ec4e5",
+    "tamanho": 771,
+    "sha256": "a56148fd2300f2f8e7141e9fa458e9b893db54bc8f0094d2fb097b09e58d32c1",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/Z.json",
@@ -1664,8 +1664,8 @@
    {
     "caminho": "build/s4/rig/C3.json",
     "papel": "NK bordejado de L em mu, identificacao (E), lema de Corr",
-    "tamanho": 2499,
-    "sha256": "93e2b925418d89a13e6fe69e4ecaedd9885416ad0155622082b63565ab563303",
+    "tamanho": 2492,
+    "sha256": "7f9db9bec2b2c2e2d97f374b83254562f807071c4d2a4b5d1a614c86619adb72",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/C3.json",
@@ -1676,8 +1676,8 @@
    {
     "caminho": "build/s4/rig/E.json",
     "papel": "NK bordejado de L em mu, identificacao (E), lema de Corr",
-    "tamanho": 681,
-    "sha256": "ce5d4b679ba379d78b373ee337c523c7d762fd6bdeb8710df8af50c7fcb114eb",
+    "tamanho": 677,
+    "sha256": "49bca2d8b27207b220d359096b0386ec0ca510b0fd591d0db4d9eb6dd29c6a27",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -1698,8 +1698,8 @@
    {
     "caminho": "build/s4/rig/T3.json",
     "papel": "NK bordejado de L em mu, identificacao (E), lema de Corr",
-    "tamanho": 24037,
-    "sha256": "8ae0e8205e8ae051a651d4bd0a1aaa9f43cf74f04d31387df0959655685e19ab",
+    "tamanho": 24035,
+    "sha256": "fb1550553373c1e70f795026b010b45dc031616a6db2891040474a144cbedfd9",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/T3.json",
@@ -1737,8 +1737,8 @@
    {
     "caminho": "build/s4/rig/Z.json",
     "papel": "NK bordejado de L em mu, identificacao (E), lema de Corr",
-    "tamanho": 718,
-    "sha256": "5a83888fe4bdce0472d8fcc18f3e41da8782d99040d9d7ffeadcb124ac261776",
+    "tamanho": 719,
+    "sha256": "18b94952b997a3cc5eff4911f7e9c724772b4b3b051932ad7668d94fac8a5edf",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/Z.json",
@@ -1898,8 +1898,8 @@
    {
     "caminho": "build/s3b/rig/C3.json",
     "papel": "NK de L, testemunho D",
-    "tamanho": 2377,
-    "sha256": "b254f330ba625a05e6b095db94da4a629cc7d2d9fed07a1c0cd59476bdae2195",
+    "tamanho": 2391,
+    "sha256": "bf1ca18ee53ed214c8c5b95a06ec5ef4fbd78917a7723b603ecd4455bfca4222",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/C3.json",
@@ -1910,8 +1910,8 @@
    {
     "caminho": "build/s3b/rig/D.json",
     "papel": "NK de L, testemunho D",
-    "tamanho": 556,
-    "sha256": "fe0b93510622d51fec270749cdffa8456196ccefe2c64dc272a14122388db92c",
+    "tamanho": 557,
+    "sha256": "05ec56a333756f9d8e800aacdeac7b368d56ae012d5930ba8a8af77b5735a714",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/D.json"
@@ -1952,8 +1952,8 @@
    {
     "caminho": "build/s3b/rig/T3.json",
     "papel": "NK de L, testemunho D",
-    "tamanho": 24067,
-    "sha256": "a7b9fea998742a17ad7e6eb519cd5a30b4735afdf78dbb79ee01071daa37b969",
+    "tamanho": 24066,
+    "sha256": "12ffa1def6e2a2a1de2455c0de74a565af2864a0b372c532cf40f41e9b6c64fd",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/T3.json",
@@ -1968,8 +1968,8 @@
    {
     "caminho": "build/s3b/rig/Z.json",
     "papel": "NK de L, testemunho D",
-    "tamanho": 740,
-    "sha256": "798b6934ce3f727286fa8673f261c63cd4e3704d67ab9465871d270b8c219392",
+    "tamanho": 743,
+    "sha256": "59d53a13d50b62842411bda289529d21c64e0ed6b5ec13e2a509a7f200737ad0",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/Z.json",
@@ -2160,8 +2160,8 @@
    {
     "caminho": "build/nk733/C3.json",
     "papel": "NK bordejado de L em 0,7332",
-    "tamanho": 2562,
-    "sha256": "c82a5b54f43bba82948d0a1ce7bebb1a13c6365f77c745b055b173018af67f35",
+    "tamanho": 2548,
+    "sha256": "7e22b45842274b4f1b351ac9e0b4902e6883991659bcacb93d6dd7c32a60afed",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/C3.json",
@@ -2173,7 +2173,7 @@
     "caminho": "build/nk733/MANIFEST.sha256",
     "papel": "NK bordejado de L em 0,7332",
     "tamanho": 1364,
-    "sha256": "4c1495a20649ece21cb842c3d72b2cc1201c25d7afe9a31d2952102f74f1a182",
+    "sha256": "e9396f7b374456d6a002f3a01b3cacb71ca5cd67bc2704045cb068ee434c7d87",
     "notebook": true,
     "laboratorio2": [],
     "status": "ok"
@@ -2206,8 +2206,8 @@
    {
     "caminho": "build/nk733/T3.json",
     "papel": "NK bordejado de L em 0,7332",
-    "tamanho": 24582,
-    "sha256": "0aeafbd93975898ac94d7b8681dc13f037b996587484b1197bed3555a03e9ab0",
+    "tamanho": 24588,
+    "sha256": "0bffcde8ff23f721ea7e0b9ed43ac2e3956df5087f6aa1b40ccf9e1dbfee14b0",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/T3.json",
@@ -2235,8 +2235,8 @@
    {
     "caminho": "build/nk733/Z.json",
     "papel": "NK bordejado de L em 0,7332",
-    "tamanho": 751,
-    "sha256": "f5139254c12cd32f652b7531e3c9d5e964a291488bd936042b40a183a51512ea",
+    "tamanho": 752,
+    "sha256": "03bca3270b8c39dc9b2aa549ad48adaea331a91a7de5e8e0e910ff06684e4123",
     "notebook": true,
     "laboratorio2": [
      "build/faixaB/nk/Z.json",

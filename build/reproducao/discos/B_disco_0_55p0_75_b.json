@@ -2,9 +2,9 @@
  "ok": true,
  "pontos": 2,
  "cauda": "build/faixaB/cauda/T3_0_55p0_75.json",
- "pior_theta": 0.9187504746029425,
+ "pior_theta": 0.9187528488134286,
  "max_dtheta": 0.0,
  "exatos": 2,
- "tempo_s": 117,
+ "tempo_s": 339,
  "disco": "build/faixaB/discos/disco_0_55p0_75_b.json"
 }

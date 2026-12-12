@@ -115,8 +115,8 @@ def main():
     nh = float(np.linalg.norm(h0w)); assert abs(nh - 1) < 1e-12
     rA, er = residuo_h0(h0w, MZ, NZ, lam0)
     fb = fundo_L.dB_L(g, sl.BAND_M)
-    rL = rA*(1 + 1e-9) + er + fb['rt'] + fb['arred'] + DELTA_MU*(z['J1h'] + 2*cf.norma_divxi(sl.K2))
-    nB = nk.NORMA_BL + fb['rt'] + DELTA_MU*2*cf.norma_divxi(sl.K2)       # mu* S Gamma1 - mu_A S Gamma1
+    rL = rA*(1 + 1e-9) + er + fb['rt'] + fb['arred'] + DELTA_MU*(z['J1h'] + fundo_L.SG1*cf.norma_divxi(sl.K2))
+    nB = nk.NORMA_BL + fb['rt'] + DELTA_MU*fundo_L.SG1*cf.norma_divxi(sl.K2)   # mu* S Gamma1 - mu_A S Gamma1 (SG1 = ||C||_2)
     dlam = DELTA_MU                                                  # |lambda0 - mu*| (mu_A diadico)
     J1Q0 = fundo_L.eps_mu_L(complex(lam0))/DELTA_MU                  # ||(J1 + S Gamma1) Q0|| majora ||J1 Q0||
     delta = (nB*gn_h0 + rL + dlam*gn)/(1 - DELTA_MU*J1Q0)*(1 + 1e-9)

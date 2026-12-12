@@ -1,0 +1,44 @@
+=== build_faixaB_discos_disco_0_25.json
+{"ok": true, "pontos": 6, "cauda": "build/rouche_L_rig/cauda/T3_0_25.json", "pior_theta": 0.9978011787996377, "max_dtheta": 0.0, "exatos": 6, "tempo_s": 567, "disco": "build/faixaB/discos/disco_0_25.json"}
+=== build_faixaB_discos_disco_0_55p0_75_b.json
+{"ok": true, "pontos": 2, "cauda": "build/faixaB/cauda/T3_0_55p0_75.json", "pior_theta": 0.9187528488134286, "max_dtheta": 0.0, "exatos": 2, "tempo_s": 339, "disco": "build/faixaB/discos/disco_0_55p0_75_b.json"}
+=== build_faixaB_discos_disco_0_55p0_75_c.json
+{"ok": true, "pontos": 2, "cauda": "build/faixaB/cauda/T3_0_55p0_75.json", "pior_theta": 0.9581013465897263, "max_dtheta": 0.0, "exatos": 2, "tempo_s": 295, "disco": "build/faixaB/discos/disco_0_55p0_75_c.json"}
+=== build_faixaB_discos_disco_0_55p0_75.json
+{"ok": true, "pontos": 9, "cauda": "build/faixaB/cauda/T3_0_55p0_75.json", "pior_theta": 0.9249259190668103, "max_dtheta": 0.0, "exatos": 9, "tempo_s": 733, "disco": "build/faixaB/discos/disco_0_55p0_75.json"}
+=== build_faixaB_discos_disco_0_5_b.json
+{"ok": true, "pontos": 2, "cauda": "build/faixaB/cauda/T3_0_5.json", "pior_theta": 0.999008655520941, "max_dtheta": 0.0, "exatos": 2, "tempo_s": 341, "disco": "build/faixaB/discos/disco_0_5_b.json"}
+=== build_faixaB_discos_disco_0_5.json
+{"ok": true, "pontos": 28, "cauda": "build/faixaB/cauda/T3_0_5.json", "pior_theta": 0.9990990078682527, "max_dtheta": 0.0, "exatos": 28, "tempo_s": 2605, "disco": "build/faixaB/discos/disco_0_5.json"}
+=== build_faixaB_discos_disco_0_75.json
+{"ok": true, "pontos": 23, "cauda": "build/faixaB/cauda/T3_0_75.json", "pior_theta": 0.9988568213798498, "max_dtheta": 0.0, "exatos": 23, "tempo_s": 1699, "disco": "build/faixaB/discos/disco_0_75.json"}
+=== build_faixaB_discos_disco_1_0.json
+{"ok": true, "pontos": 1, "cauda": "build/rouche_L_rig/cauda/T3_1_0.json", "pior_theta": 0.9805749445344814, "max_dtheta": 0.0, "exatos": 1, "tempo_s": 233, "disco": "build/faixaB/discos/disco_1_0.json"}
+=== build_faixaB_discos_disco_1_5.json
+{"ok": true, "pontos": 2, "cauda": "build/rouche_L_rig/cauda/T3_1_5.json", "pior_theta": 0.9783139168404607, "max_dtheta": 0.0, "exatos": 2, "tempo_s": 324, "disco": "build/faixaB/discos/disco_1_5.json"}
+=== build_faixaB_discos_disco_2_0.json
+{"ok": true, "pontos": 1, "cauda": "build/rouche_L_rig/cauda/T3_2_0.json", "pior_theta": 0.9117953383053974, "max_dtheta": 0.0, "exatos": 1, "tempo_s": 171, "disco": "build/faixaB/discos/disco_2_0.json"}
+=== build_faixaB_discos_disco_2_5.json
+{"ok": true, "pontos": 1, "cauda": "build/rouche_L_rig/cauda/T3_2_5.json", "pior_theta": 0.8279119084375388, "max_dtheta": 0.0, "exatos": 1, "tempo_s": 158, "disco": "build/faixaB/discos/disco_2_5.json"}
+=== build_faixaB_discos_disco_3_0.json
+{"ok": true, "pontos": 2, "cauda": "build/rouche_L_rig/cauda/T3_3_0.json", "pior_theta": 0.7720463768935777, "max_dtheta": 0.0, "exatos": 2, "tempo_s": 329, "disco": "build/faixaB/discos/disco_3_0.json"}
+=== build_rouche_L_rig_discos_v2_disco_-0_25.json
+{"ok": true, "pontos": 16, "cauda": "build/rouche_L_rig/cauda/T3_-0_25.json", "pior_theta": 0.9983948071722231, "max_dtheta": 0.0, "exatos": 16, "tempo_s": 1395, "disco": "build/rouche_L_rig/discos_v2/disco_-0_25.json"}
+=== build_rouche_L_rig_discos_v2_disco_0_25.json
+{"ok": true, "pontos": 18, "cauda": "build/rouche_L_rig/cauda/T3_0_25.json", "pior_theta": 0.9984353772130214, "max_dtheta": 0.0, "exatos": 18, "tempo_s": 1575, "disco": "build/rouche_L_rig/discos_v2/disco_0_25.json"}
+=== build_rouche_L_rig_discos_v2_disco_0_55-0_25.json
+{"ok": true, "pontos": 15, "cauda": "build/rouche_L_rig/cauda/T3_0_55-0_25.json", "pior_theta": 0.9502781103297727, "max_dtheta": 0.0, "exatos": 15, "tempo_s": 830, "disco": "build/rouche_L_rig/discos_v2/disco_0_55-0_25.json"}
+=== build_rouche_L_rig_discos_v2_disco_0_55p0_25.json
+{"ok": true, "pontos": 15, "cauda": "build/rouche_L_rig/cauda/T3_0_55p0_25.json", "pior_theta": 0.9572199173556526, "max_dtheta": 0.0, "exatos": 15, "tempo_s": 1310, "disco": "build/rouche_L_rig/discos_v2/disco_0_55p0_25.json"}
+=== build_rouche_L_rig_discos_v2_disco_0.json
+{"ok": true, "pontos": 12, "cauda": "build/rouche_L_rig/cauda/T3_0.json", "pior_theta": 0.997993668415207, "max_dtheta": 0.0, "exatos": 12, "tempo_s": 704, "disco": "build/rouche_L_rig/discos_v2/disco_0.json"}
+=== build_rouche_L_rig_discos_v2_disco_1_0.json
+{"ok": true, "pontos": 10, "cauda": "build/rouche_L_rig/cauda/T3_1_0.json", "pior_theta": 0.8784645990067044, "max_dtheta": 0.0, "exatos": 10, "tempo_s": 913, "disco": "build/rouche_L_rig/discos_v2/disco_1_0.json"}
+=== build_rouche_L_rig_discos_v2_disco_1_5.json
+{"ok": true, "pontos": 4, "cauda": "build/rouche_L_rig/cauda/T3_1_5.json", "pior_theta": 0.8780028264165262, "max_dtheta": 0.0, "exatos": 4, "tempo_s": 324, "disco": "build/rouche_L_rig/discos_v2/disco_1_5.json"}
+=== build_rouche_L_rig_discos_v2_disco_2_0.json
+{"ok": true, "pontos": 2, "cauda": "build/rouche_L_rig/cauda/T3_2_0.json", "pior_theta": 0.8001661239848036, "max_dtheta": 0.0, "exatos": 2, "tempo_s": 224, "disco": "build/rouche_L_rig/discos_v2/disco_2_0.json"}
+=== build_rouche_L_rig_discos_v2_disco_2_5.json
+{"ok": true, "pontos": 2, "cauda": "build/rouche_L_rig/cauda/T3_2_5.json", "pior_theta": 0.7406260143957294, "max_dtheta": 0.0, "exatos": 2, "tempo_s": 294, "disco": "build/rouche_L_rig/discos_v2/disco_2_5.json"}
+=== build_rouche_L_rig_discos_v2_disco_3_0.json
+{"ok": true, "pontos": 2, "cauda": "build/rouche_L_rig/cauda/T3_3_0.json", "pior_theta": 0.7032147909041316, "max_dtheta": 0.0, "exatos": 2, "tempo_s": 304, "disco": "build/rouche_L_rig/discos_v2/disco_3_0.json"}

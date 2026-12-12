@@ -234,7 +234,7 @@ class Cauda3(Cauda):
             res[mo] = full; er[mo] = math.sqrt(e2) + U*float(np.linalg.norm(acc))
         ctx._B.cache_clear()
         fb40 = fundo_L.dB_L(ctx.g, nk.BAND_M)
-        pert = (fb40['arred'] + fb40['rt'])*1.0001 + DELTA_MU*(z['J1h'] + 2*cf.norma_divxi(K2))
+        pert = (fb40['arred'] + fb40['rt'])*1.0001 + DELTA_MU*(z['J1h'] + fundo_L.SG1*cf.norma_divxi(K2))
         out = []
         for lv in self.niveis:
             if not any(m in res for m in lv['modos']):

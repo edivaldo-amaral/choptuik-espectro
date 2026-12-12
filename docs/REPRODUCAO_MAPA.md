@@ -1,6 +1,6 @@
 # Mapa alegação → artefato (gerado por `scripts/inventario_certificados.py`; não editar)
 
-Gerado em 08/10/2026 19:45. "NB": no notebook (repositório). "lab2": no laboratorio2. "A BUSCAR": em nenhum dos dois (PC do laboratório ou PC 3).
+Gerado em 12/12/2026 01:00. "NB": no notebook (repositório). "lab2": no laboratorio2. "A BUSCAR": em nenhum dos dois (PC do laboratório ou PC 3).
 
 ## Passo 0: existencia do fundo (RT): dados publicados
 
@@ -46,34 +46,34 @@ Gerado em 08/10/2026 19:45. "NB": no notebook (repositório). "lab2": no laborat
 
 | artefato | papel | NB | lab2 | sha256 |
 |---|---|---|---|---|
-| `build/rouche_L_rig/discos_v2/disco_-0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 0ce022494975 |
+| `build/rouche_L_rig/discos_v2/disco_-0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 3cc6ef293da7 |
 | `build/rouche_L_rig/z2/joao/rig_+0_0000-0_2500i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | — | 9527a9df820b |
 | `build/rouche_L_rig/F/certF_+0_0000-0_2500i.json` | certificado do fator de posto baixo | sim | sim | 6c97123ee39c |
-| `build/rouche_L_rig/discos_v2/disco_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 6ee19b92ca8f |
+| `build/rouche_L_rig/discos_v2/disco_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 63b1d1345aad |
 | `build/rouche_L_rig/z2/lab2/rig_+0_0000+0_0000i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | sim | db80252abefa |
 | `build/rouche_L_rig/F/certF_+0_0000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | fc5aef934e5c |
-| `build/rouche_L_rig/discos_v2/disco_0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 6cca2cf83f4d |
+| `build/rouche_L_rig/discos_v2/disco_0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 289a087817bd |
 | `build/rouche_L_rig/z2/lab2/rig_+0_0000+0_2500i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 6049bb89bdac |
 | `build/rouche_L_rig/F/certF_+0_0000+0_2500i.json` | certificado do fator de posto baixo | sim | sim | c4e3b4ebdc92 |
-| `build/rouche_L_rig/discos_v2/disco_0_55-0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | d78b14c0a355 |
+| `build/rouche_L_rig/discos_v2/disco_0_55-0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | f6bda06e868c |
 | `build/rouche_L_rig/z2/joao/rig_+0_5500-0_2500i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | — | 42c4c733e298 |
 | `build/rouche_L_rig/F/certF_+0_5500-0_2500i.json` | certificado do fator de posto baixo | sim | — | 9cbe6a120217 |
-| `build/rouche_L_rig/discos_v2/disco_0_55p0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 1dac23031665 |
+| `build/rouche_L_rig/discos_v2/disco_0_55p0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | b11939a2c809 |
 | `build/rouche_L_rig/z2/lab2/rig_+0_5500+0_2500i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 25a589f2c989 |
 | `build/rouche_L_rig/F/certF_+0_5500+0_2500i.json` | certificado do fator de posto baixo | sim | sim | 5e843b17cc13 |
-| `build/rouche_L_rig/discos_v2/disco_1_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 1a8701a73002 |
+| `build/rouche_L_rig/discos_v2/disco_1_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | feb206f54714 |
 | `build/rouche_L_rig/z2/lab2/rig_+1_0000+0_0000i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | sim | cdeea972a95a |
 | `build/rouche_L_rig/F/certF_+1_0000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | 8df18edd82ea |
-| `build/rouche_L_rig/discos_v2/disco_1_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 79b8e9af8f73 |
+| `build/rouche_L_rig/discos_v2/disco_1_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | ad6896f70623 |
 | `build/rouche_L_rig/z2/lab2/rig_+1_5000+0_0000i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 3f5865037cfe |
 | `build/rouche_L_rig/F/certF_+1_5000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | e4ef543672ff |
-| `build/rouche_L_rig/discos_v2/disco_2_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 4e42f22a4fda |
+| `build/rouche_L_rig/discos_v2/disco_2_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | ce511ef49636 |
 | `build/rouche_L_rig/z2/lab2/rig_+2_0000+0_0000i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 08b7dad3975f |
 | `build/rouche_L_rig/F/certF_+2_0000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | 458ab4e6fff3 |
-| `build/rouche_L_rig/discos_v2/disco_2_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | b7a5d32837fc |
+| `build/rouche_L_rig/discos_v2/disco_2_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | e24655b84df1 |
 | `build/rouche_L_rig/z2/lab2/rig_+2_5000+0_0000i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 81c11874b841 |
 | `build/rouche_L_rig/F/certF_+2_5000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | fdd007181874 |
-| `build/rouche_L_rig/discos_v2/disco_3_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 76d0a468569a |
+| `build/rouche_L_rig/discos_v2/disco_3_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 5dceb5370daf |
 | `build/rouche_L_rig/z2/lab2/rig_+3_0000+0_0000i_v2.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 377cacc2e10a |
 | `build/rouche_L_rig/F/certF_+3_0000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | 92ea7241dc46 |
 | `A.npy` | matriz de referencia A (Fourier-Chebyshev, Z = 32x128) | — | sim | 70791ce0c30f |
@@ -87,17 +87,17 @@ Gerado em 08/10/2026 19:45. "NB": no notebook (repositório). "lab2": no laborat
 | `build/rouche_L_rig/F/F_+2_0000+0_0000i.npy` | fator F do disco (pesado) | sim | sim | a20febe1500d |
 | `build/rouche_L_rig/F/F_+1_5000+0_0000i.npy` | fator F do disco (pesado) | sim | sim | e0eca8a55d64 |
 | `build/rouche_L_rig/F/F_+0_5500-0_2500i.npy` | fator F do disco (pesado) | sim | — | f348b31153ba |
-| `build/rouche_L_rig/cauda/T3_-0_25.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 00a1bdcae716 |
-| `build/rouche_L_rig/cauda/T3_0.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | ff6c36dd4c26 |
-| `build/rouche_L_rig/cauda/T3_0_25.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | fe7373634f02 |
-| `build/rouche_L_rig/cauda/T3_0_55-0_25.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 39af959a3899 |
-| `build/rouche_L_rig/cauda/T3_0_55p0_25.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 5434f00ecbc8 |
-| `build/rouche_L_rig/cauda/T3_1_0.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 1527a56ca362 |
-| `build/rouche_L_rig/cauda/T3_1_5.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 1143e86575f5 |
-| `build/rouche_L_rig/cauda/T3_2_0.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 72ed580103e3 |
-| `build/rouche_L_rig/cauda/T3_2_5.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 732ed020579a |
-| `build/rouche_L_rig/cauda/T3_3_0.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 2d1922fcd41b |
-| `build/rouche_L_rig/janelas_v2.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 9313b2353f29 |
+| `build/rouche_L_rig/cauda/T3_-0_25.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 2dd2125a8bd0 |
+| `build/rouche_L_rig/cauda/T3_0.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 407394e18857 |
+| `build/rouche_L_rig/cauda/T3_0_25.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 47a959fbb5c0 |
+| `build/rouche_L_rig/cauda/T3_0_55-0_25.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 698eab4f9961 |
+| `build/rouche_L_rig/cauda/T3_0_55p0_25.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 16496708877b |
+| `build/rouche_L_rig/cauda/T3_1_0.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 88ee6909fc57 |
+| `build/rouche_L_rig/cauda/T3_1_5.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | f51e10ec8799 |
+| `build/rouche_L_rig/cauda/T3_2_0.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 1aa6d825c61c |
+| `build/rouche_L_rig/cauda/T3_2_5.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | e747c7c01c57 |
+| `build/rouche_L_rig/cauda/T3_3_0.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | b7b1a5aff1e1 |
+| `build/rouche_L_rig/janelas_v2.json` | cauda / janelas / cobertura / contagem / deflacao | sim | — | c739749ebb92 |
 | `build/rouche_L_rig/janelas_v2.txt` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 22656d936bc4 |
 | `build/rouche_L_rig/cobertura_v2.txt` | cauda / janelas / cobertura / contagem / deflacao | sim | — | 41eb15c99e32 |
 | `build/rouche_L_rig/contagem.json` | cauda / janelas / cobertura / contagem / deflacao | sim | sim | 8fdaeff2c9ac |
@@ -111,37 +111,37 @@ Gerado em 08/10/2026 19:45. "NB": no notebook (repositório). "lab2": no laborat
 
 | artefato | papel | NB | lab2 | sha256 |
 |---|---|---|---|---|
-| `build/faixaB/discos/disco_0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 1011bcdadfc5 |
+| `build/faixaB/discos/disco_0_25.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 8e33232e10f9 |
 | `build/faixaB/z/rig_+0_0000+0_2500i_B.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 5e348ad7a517 |
 | `build/rouche_L_rig/F/certF_+0_0000+0_2500i.json` | certificado do fator de posto baixo | sim | sim | c4e3b4ebdc92 |
-| `build/faixaB/discos/disco_0_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 829d39d9721e |
+| `build/faixaB/discos/disco_0_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 6ef49b9b059b |
 | `build/faixaB/z/rig_+0_0000+0_5000i_B.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 852b8604f803 |
 | `build/faixaB/F/certF_+0_0000+0_5000i.json` | certificado do fator de posto baixo | sim | sim | 54d04871c487 |
-| `build/faixaB/discos/disco_0_55p0_75.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 67b94e82e6b1 |
+| `build/faixaB/discos/disco_0_55p0_75.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 2cef45c2dadc |
 | `build/faixaB/z/rig_+0_5500+0_7500i_B.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 26ff636002b4 |
 | `build/faixaB/F/certF_+0_5500+0_7500i.json` | certificado do fator de posto baixo | sim | sim | d2d197ae1881 |
-| `build/faixaB/discos/disco_0_55p0_75_b.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 4aa08e80f8a9 |
+| `build/faixaB/discos/disco_0_55p0_75_b.json` | disco (montagem Perron por ponto, theta racional) | sim | — | fe7b71dd98b9 |
 | `build/faixaB/z/rig_+0_5500+0_7500i_B2.json` | nivel Z do disco (t_p por Loewner) | sim | — | 282f6c9358e6 |
-| `build/faixaB/discos/disco_0_55p0_75_c.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 6531b71effcf |
+| `build/faixaB/discos/disco_0_55p0_75_c.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 389e648c5ce3 |
 | `build/faixaB/z/rig_+0_5500+0_7500i_B3.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 2473ca18ce08 |
-| `build/faixaB/discos/disco_0_5_b.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 6ad6181fe0c1 |
+| `build/faixaB/discos/disco_0_5_b.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 77c4ba438482 |
 | `build/faixaB/z/rig_+0_0000+0_5000i_B4.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 29de37fc6ddd |
-| `build/faixaB/discos/disco_0_75.json` | disco (montagem Perron por ponto, theta racional) | sim | — | c2ac405151a0 |
+| `build/faixaB/discos/disco_0_75.json` | disco (montagem Perron por ponto, theta racional) | sim | — | ee474dc8b751 |
 | `build/faixaB/z/rig_+0_0000+0_7500i_B.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 843fe6fd90c2 |
 | `build/faixaB/F/certF_+0_0000+0_7500i.json` | certificado do fator de posto baixo | sim | sim | e76a7b258ab1 |
-| `build/faixaB/discos/disco_1_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | fb15de3ef546 |
+| `build/faixaB/discos/disco_1_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 7612befa73df |
 | `build/faixaB/teste/rig_+1_0000+0_0000i_Bteste.json` | nivel Z do disco (t_p por Loewner) | sim | sim | e82df54cf93e |
 | `build/rouche_L_rig/F/certF_+1_0000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | 8df18edd82ea |
-| `build/faixaB/discos/disco_1_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 920239e990ab |
+| `build/faixaB/discos/disco_1_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | ef3d459ddaf1 |
 | `build/faixaB/teste/rig_+1_5000+0_0000i_Bteste.json` | nivel Z do disco (t_p por Loewner) | sim | sim | d68b8164dc23 |
 | `build/rouche_L_rig/F/certF_+1_5000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | e4ef543672ff |
-| `build/faixaB/discos/disco_2_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 5ad1aba74004 |
+| `build/faixaB/discos/disco_2_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 5714bf2ec935 |
 | `build/faixaB/teste/rig_+2_0000+0_0000i_Bteste.json` | nivel Z do disco (t_p por Loewner) | sim | sim | 9dc8c5c26776 |
 | `build/rouche_L_rig/F/certF_+2_0000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | 458ab4e6fff3 |
-| `build/faixaB/discos/disco_2_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 83e0b6bc91db |
+| `build/faixaB/discos/disco_2_5.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 5f0da5ca35d0 |
 | `build/faixaB/z/rig_+2_5000+0_0000i_B.json` | nivel Z do disco (t_p por Loewner) | sim | sim | ebdbccd4e9de |
 | `build/rouche_L_rig/F/certF_+2_5000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | fdd007181874 |
-| `build/faixaB/discos/disco_3_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 8734aaacb171 |
+| `build/faixaB/discos/disco_3_0.json` | disco (montagem Perron por ponto, theta racional) | sim | — | 3c05425f7bbd |
 | `build/faixaB/teste/rig_+3_0000+0_0000i_Bteste.json` | nivel Z do disco (t_p por Loewner) | sim | sim | d1dfbef55ba8 |
 | `build/rouche_L_rig/F/certF_+3_0000+0_0000i.json` | certificado do fator de posto baixo | sim | sim | 92ea7241dc46 |
 | `A.npy` | matriz de referencia A (Fourier-Chebyshev, Z = 32x128) | — | sim | 70791ce0c30f |
@@ -154,20 +154,20 @@ Gerado em 08/10/2026 19:45. "NB": no notebook (repositório). "lab2": no laborat
 | `F_+0_5500+0_7500i.npy` | fator F do disco (pesado) | — | sim | c7d6d61a938a |
 | `build/rouche_L_rig/F/F_+1_5000+0_0000i.npy` | fator F do disco (pesado) | sim | sim | e0eca8a55d64 |
 | `F_+0_0000+0_5000i.npy` | fator F do disco (pesado) | — | sim | f9e76bc45f71 |
-| `build/faixaB/cauda/T3_0_5.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 9dafe4d13705 |
-| `build/faixaB/cauda/T3_0_55p0_75.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 18addacdd925 |
-| `build/faixaB/cauda/T3_0_55p0_75_lab2.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 18addacdd925 |
-| `build/faixaB/cauda/T3_0_55p0_75_labpc.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 40c7af467f6b |
-| `build/faixaB/cauda/T3_0_75.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | ab87417cd89f |
-| `build/faixaB/janelas.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 07853798f22b |
+| `build/faixaB/cauda/T3_0_5.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | ddcd9c11ae43 |
+| `build/faixaB/cauda/T3_0_55p0_75.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | a42274a97dfd |
+| `build/faixaB/cauda/T3_0_55p0_75_lab2.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | a42274a97dfd |
+| `build/faixaB/cauda/T3_0_55p0_75_labpc.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 58d4dd16cd92 |
+| `build/faixaB/cauda/T3_0_75.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 1054558c61d5 |
+| `build/faixaB/janelas.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | fe2b97ba92e3 |
 | `build/faixaB/janelas.txt` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 61df39ac0a67 |
 | `build/faixaB/cobertura.txt` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 122095b652df |
 | `build/faixaB/contagem_rouche.txt` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | — | 7a4dd1bd87ac |
-| `build/faixaB/nk/C3.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | 0f981c8ea3f2 |
-| `build/faixaB/nk/D.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | 613823fbe3a5 |
+| `build/faixaB/nk/C3.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | 04429055f413 |
+| `build/faixaB/nk/D.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | 35de4a6e868e |
 | `build/faixaB/nk/Q.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | f142e9b0bcea |
-| `build/faixaB/nk/T3.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | 358a3603d2a3 |
-| `build/faixaB/nk/Z.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | b254b9250f99 |
+| `build/faixaB/nk/T3.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | 5f0b19a8a01c |
+| `build/faixaB/nk/Z.json` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | a56148fd2300 |
 | `build/faixaB/nk/etapaA.txt` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | d5042f94fd65 |
 | `build/faixaB/nk/etapaB.txt` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | 128c4ce66312 |
 | `build/faixaB/nk/etapaC.txt` | cauda / janelas / cobertura / contagem / NK / logs / deflacao | sim | sim | 6972c914a4d5 |
@@ -204,13 +204,13 @@ Gerado em 08/10/2026 19:45. "NB": no notebook (repositório). "lab2": no laborat
 
 | artefato | papel | NB | lab2 | sha256 |
 |---|---|---|---|---|
-| `build/s4/rig/C3.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 93e2b925418d |
-| `build/s4/rig/E.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | — | ce5d4b679ba3 |
+| `build/s4/rig/C3.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 7f9db9bec2b2 |
+| `build/s4/rig/E.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | — | 49bca2d8b272 |
 | `build/s4/rig/Q.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 16928811e2c2 |
-| `build/s4/rig/T3.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 8ae0e8205e8a |
+| `build/s4/rig/T3.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | fb1550553373 |
 | `build/s4/rig/T3.lab.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 4ff48fdf7bb2 |
 | `build/s4/rig/T3.lab2.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 369c69978d53 |
-| `build/s4/rig/Z.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 5a83888fe4bd |
+| `build/s4/rig/Z.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 18b94952b997 |
 | `build/s4/rig/h0w.npy` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | efea02d730d2 |
 | `build/s4/corr_gauge.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | — | 06c37004e156 |
 | `build/s4/nk3_mu.json` | NK bordejado de L em mu, identificacao (E), lema de Corr | sim | sim | 7b0319058820 |
@@ -232,13 +232,13 @@ Gerado em 08/10/2026 19:45. "NB": no notebook (repositório). "lab2": no laborat
 | `build/s3b/rig/B_final.txt` | NK de L, testemunho D | sim | sim | 89267979f639 |
 | `build/s3b/rig/B_gamer.txt` | NK de L, testemunho D | sim | — | 35b5075ae35c |
 | `build/s3b/rig/C.txt` | NK de L, testemunho D | sim | — | 31e92307bdb1 |
-| `build/s3b/rig/C3.json` | NK de L, testemunho D | sim | sim | b254f330ba62 |
-| `build/s3b/rig/D.json` | NK de L, testemunho D | sim | sim | fe0b93510622 |
+| `build/s3b/rig/C3.json` | NK de L, testemunho D | sim | sim | bf1ca18ee53e |
+| `build/s3b/rig/D.json` | NK de L, testemunho D | sim | sim | 05ec56a33375 |
 | `build/s3b/rig/D.txt` | NK de L, testemunho D | sim | — | 397e66fcea45 |
 | `build/s3b/rig/Q.json` | NK de L, testemunho D | sim | sim | da084bbaf168 |
 | `build/s3b/rig/T3.gamer.json` | NK de L, testemunho D | sim | — | 610e6aa19a7a |
-| `build/s3b/rig/T3.json` | NK de L, testemunho D | sim | sim | a7b9fea99874 |
-| `build/s3b/rig/Z.json` | NK de L, testemunho D | sim | sim | 798b6934ce3f |
+| `build/s3b/rig/T3.json` | NK de L, testemunho D | sim | sim | 12ffa1def6e2 |
+| `build/s3b/rig/Z.json` | NK de L, testemunho D | sim | sim | 59d53a13d50b |
 | `build/s3b/rig/fim.txt` | NK de L, testemunho D | sim | sim | 2193eed49607 |
 | `build/s3b/rig/h0w.npy` | NK de L, testemunho D | sim | sim | d113646e695d |
 | `build/s3b/nk3_32x128.json` | NK de L, testemunho D | sim | — | 1ebdba802a15 |
@@ -270,13 +270,13 @@ Gerado em 08/10/2026 19:45. "NB": no notebook (repositório). "lab2": no laborat
 
 | artefato | papel | NB | lab2 | sha256 |
 |---|---|---|---|---|
-| `build/nk733/C3.json` | NK bordejado de L em 0,7332 | sim | sim | c82a5b54f43b |
-| `build/nk733/MANIFEST.sha256` | NK bordejado de L em 0,7332 | sim | — | 4c1495a20649 |
+| `build/nk733/C3.json` | NK bordejado de L em 0,7332 | sim | sim | 7e22b4584227 |
+| `build/nk733/MANIFEST.sha256` | NK bordejado de L em 0,7332 | sim | — | e9396f7b3744 |
 | `build/nk733/Q.json` | NK bordejado de L em 0,7332 | sim | sim | 932003ee6637 |
 | `build/nk733/T3.joao.json` | NK bordejado de L em 0,7332 | sim | sim | 7b2e6d49b47e |
-| `build/nk733/T3.json` | NK bordejado de L em 0,7332 | sim | sim | 0aeafbd93975 |
+| `build/nk733/T3.json` | NK bordejado de L em 0,7332 | sim | sim | 0bffcde8ff23 |
 | `build/nk733/T3.parcial.json` | NK bordejado de L em 0,7332 | sim | sim | 0fa8341ff26e |
-| `build/nk733/Z.json` | NK bordejado de L em 0,7332 | sim | sim | f5139254c12c |
+| `build/nk733/Z.json` | NK bordejado de L em 0,7332 | sim | sim | 03bca3270b8c |
 | `build/nk733/autovalor.txt` | NK bordejado de L em 0,7332 | sim | sim | 4e6f59f0aefe |
 | `build/nk733/etapaA.txt` | NK bordejado de L em 0,7332 | sim | sim | 9735d8e0f396 |
 | `build/nk733/etapaB.txt` | NK bordejado de L em 0,7332 | sim | sim | 46f9c0c783d1 |

@@ -53,6 +53,11 @@ def l1(a):
     return float(np.sum(np.abs(a)*np.where(n == 0, 1.0, 2*K2**n)))
 
 
+# ||C||_2 da matriz de coeficientes |fac| de S Gamma1 (modos pares [[1, 2], [1, 0]]; impares [2]):
+# sqrt(3 + sqrt 5) = 2,2882456..., arredondado para cima. Ver eps_mu_L.
+SG1 = 2.2883
+
+
 def combo(g, termos, d, absoluto=False):
     out = np.zeros(101, complex)
     for c, j, p in termos:
@@ -71,7 +76,8 @@ def matriz_M(g, d, absoluto=False, mu=MU):
         for cout in range(4):
             if saidas[cout]:
                 M[cout, k] = 2*fator*l1(combo(g, saidas[cout], d, absoluto))
-    if d == 0 and not absoluto:                       # mu S Gamma1 (so desce, Schur)
+    if d == 0:                                        # mu S Gamma1 (so desce, Schur); tambem no termo de
+                                                      # arredondamento (absoluto), correcao de 11/12/2026
         nd = cf.norma_divxi(K2)
         M[1, 0] += mu*1*nd; M[2, 0] += mu*1*nd        # cin 0 -> cout 1 (+1), 2 (-1)
         M[1, 2] += mu*2*nd                            # cin 1, n impar -> cout 1
@@ -92,11 +98,13 @@ def dB_L(g, banda):
 def eps_mu_L(s):
     """||delta_mu (J1 + S Gamma1) Q0(s)||: modo a modo, J1 R_m^-1 = (I - sigma_m R_m^-1)/MU e
     ||R_m^-1|| <= c/max(MU, |m|/2 - |Im s|) (forma fechada, Re s >= 0), c = 1 + 2 c_w/(k2 - 1);
-    S Gamma1 = (mu S Gamma1)/mu: coeficientes |fac| <= 2, norma <= 2 norma_divxi (Schur, somando
-    as duas saidas de cin 0)."""
+    S Gamma1 = (mu S Gamma1)/mu. A norma do toro soma as componentes em l2, entao ||S Gamma1|| <= ||C||_2 norma_divxi,
+    com C = |fac| = [[1, 2], [1, 0]] nos modos pares (entradas cin 0 e cin 1 impar, saidas 1 e 2) e [2] nos impares:
+    ||C||_2 = sqrt(3 + sqrt 5) = 2,288246 <= SG1 = 2,2883. (Correcao de 11/12/2026: a versao publicada usava o fator 2,
+    a soma de coluna, que e a norma l1 -> l1 da matriz de coeficientes, nao a l2.)"""
     cw = math.sqrt(1 + K2**-4)
     c = 1 + 2*cw/(K2 - 1)
-    ng1 = 2*cf.norma_divxi(K2)
+    ng1 = SG1*cf.norma_divxi(K2)
     pior = 0.0
     for m in range(0, 4001):
         h = max(MU, m/2 - abs(s.imag))

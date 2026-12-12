@@ -89,6 +89,14 @@ arquivos. O artigo é Reiterer & Trubowitz, *Choptuik's critical spacetime exist
 
 O nível 1 confere os certificados que esses cálculos produziram.
 
+## Correção de 11/12/2026
+
+A tabela acima registra a reprodução de outubro, feita com o código da v2. Em 11/12/2026, o fator de ‖SΓ₁‖ nos
+termos de μ passou de 2 (soma de coluna, norma ℓ¹) para ‖C‖₂ = 2,2883 (a norma ℓ² do toro). Os certificados
+foram refeitos com o código corrigido. Quatro números da tabela NK do artigo e as cotas de θ dos discos subiram
+no último dígito impresso, e todos os certificados continuam válidos. Os detalhes e os números antes e depois
+estão em [CORRECAO_SGAMMA1.md](CORRECAO_SGAMMA1.md).
+
 ## Nível 2: a cadeia completa
 
 Cada certificado tem o seu pipeline documentado. Os mais longos são:

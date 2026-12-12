@@ -216,7 +216,7 @@ def main():
         rZ[offs[i]:offs[i+1]] = acc
     ctx._B.cache_clear()
     rZ[n] = np.vdot(h0w, h0w) - 1
-    # mu: ||delta_mu (J1 + S Gamma1) h0|| <= DELTA_MU (||J1 h0|| + 2 norma_divxi ||h0||)
+    # mu: ||delta_mu (J1 + S Gamma1) h0|| <= DELTA_MU (||J1 h0|| + SG1 norma_divxi ||h0||), SG1 = ||C||_2 (fundo_L)
     J1h = 0.0
     for i, r in enumerate(rs):
         wo = np.sqrt(np.concatenate([cf.omega(ns, K2) for _, ns in r.comps]))
@@ -224,7 +224,7 @@ def main():
         J1h += float(np.linalg.norm(((wo[:, None]*J1)/wo[None, :]) @ h0w[offs[i]:offs[i+1]]))**2
     from tile_perron import DELTA_MU
     dr = (math.sqrt(er2) + U*float(np.linalg.norm(rZ)) + (fb40['arred'] + fb40['rt'])*1.0001
-          + DELTA_MU*(math.sqrt(J1h)*1.0001 + 2*cf.norma_divxi(K2)) + 4*n*U)
+          + DELTA_MU*(math.sqrt(J1h)*1.0001 + fundo_L.SG1*cf.norma_divxi(K2)) + 4*n*U)
     lu = lu_factor(M, check_finite=False)
     xs = lu_solve(lu, rZ)
     res = M @ xs - rZ

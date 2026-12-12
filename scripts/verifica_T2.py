@@ -241,11 +241,12 @@ def proximos(a, b, tol=None):
 
 
 # cotas publicadas no artigo (Prop. 6.2 e 6.4, Prop. 6.3): o certificado refeito nao pode ser pior
+# (correcao de 11/12/2026, fator de ||S Gamma1||: theta de S4 e de 0,7332 e r, erro de lambda da raiz B subiram)
 PUBLICADO_NK = {
-    'build/s4/rig': dict(theta=0.880172, Z2=183.66, Y=6.60e-6, r=6.07e-5, erro_lambda=2.82e-5),
+    'build/s4/rig': dict(theta=0.880173, Z2=183.66, Y=6.60e-6, r=6.07e-5, erro_lambda=2.82e-5),
     'build/s3b/rig': dict(theta=0.839937, Z2=42.97, Y=5.45e-5, r=3.79e-4, erro_lambda=1.72e-4),
-    'build/nk733': dict(theta=0.805721, Z2=10.33, Y=4.19e-6, r=2.16e-5, erro_lambda=1.0163e-5),
-    'build/faixaB/nk': dict(theta=0.91153, Z2=155.02, Y=5.97e-6, r=7.81e-5, erro_lambda=3.67e-5),
+    'build/nk733': dict(theta=0.805722, Z2=10.33, Y=4.19e-6, r=2.16e-5, erro_lambda=1.0163e-5),
+    'build/faixaB/nk': dict(theta=0.91153, Z2=155.02, Y=5.97e-6, r=7.82e-5, erro_lambda=3.68e-5),
 }
 
 

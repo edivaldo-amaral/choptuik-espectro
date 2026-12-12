@@ -196,7 +196,7 @@ class Cauda(nk_L2.Certificado):
             res[mo] = full; er[mo] = math.sqrt(e2) + U*float(np.linalg.norm(acc))
         ctx._B.cache_clear()
         fb40 = fundo_L.dB_L(ctx.g, nk.BAND_M)
-        pert = (fb40['arred'] + fb40['rt'])*1.0001 + DELTA_MU*(z['J1h'] + 2*cf.norma_divxi(K2))
+        pert = (fb40['arred'] + fb40['rt'])*1.0001 + DELTA_MU*(z['J1h'] + fundo_L.SG1*cf.norma_divxi(K2))
         Y = []
         for lv in self.niveis:
             partes = [res[m][lv['sel'][m]] if m in res else np.zeros(len(lv['sel'][m]), complex)
