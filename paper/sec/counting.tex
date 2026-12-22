@@ -95,7 +95,7 @@ series gave the bound $414$, and block-by-block majorants gave $10.92$.
 We use the operator version of Rouch\'e's theorem of Gohberg and Sigal~\cite[Theorem~2.2]{GohbergSigal1971}, in
 the following homotopy form. Let $\Omega$ be a bounded domain whose boundary is a simple closed piecewise smooth
 curve, and $H,R$ analytic families of
-Fredholm operators of index zero on a connected neighbourhood of $\overline\Omega$. Suppose moreover that $H-R$ is compact. If
+Fredholm operators of index zero on a connected neighbourhood of $\overline\Omega$. Suppose moreover that $R+t(H-R)$ is Fredholm of index zero for every $t\in[0,1]$. If
 $R+t(H-R)$ is invertible on $\partial\Omega$ for every $t\in[0,1]$, then $H$ and $R$ have the same number of zeros in $\Omega$, counted with
 algebraic multiplicity. A sufficient condition is $\|R(s)^{-1}(H(s)-R(s))\|<1$ on $\partial\Omega$.
 \begin{proof}
@@ -110,10 +110,24 @@ $\|R^{-1}(H-R)\|<1$ on $\partial\Omega$, then $A_t=R\,(I+tR^{-1}(H-R))$ is inver
 $t\in[0,1]$.
 \end{proof}
 
-\emph{Normalization.} The free part $J+s$ is triangular in the Chebyshev index within each Fourier mode, with
-diagonal $\mu(n+1)+s+im/2$, so $Q_0(s):=(J+s)^{-1}$ is analytic and invertible in $\Re s>-\mu$. The family
-$H(s)=\widetilde L(s)Q_0(s)$ has the same zeros as $\widetilde L$, with the same multiplicities, and
-$H(s)=I+(B+E)Q_0(s)$, with $E=\widetilde L-L$ the deflation below, is the identity plus a compact operator.
+\emph{Normalization.} The certificates are computed with the explicit number $\mu_A$ in place of $\mu$, and the
+right factor that we use is built with it too. Let
+\[
+  J_{\mu_A}=O_{\mu_A}=\partial_\tau+\mu_AD_O,\qquad \delta\mu=\mu-\mu_A,\qquad |\delta\mu|\le3.9\cdot10^{-11},
+\]
+so that $J=J_{\mu_A}+\delta\mu\,D_O$. The operator $J_{\mu_A}+s$ is triangular in the Chebyshev index within each Fourier
+mode, with diagonal $\mu_A(n+1)+s+im/2$, so $Q_0(s):=(J_{\mu_A}+s)^{-1}$ is analytic in $\Re s>-\mu_A$. Moreover
+\begin{equation}\label{eq:dmu}
+  (J+s)\,Q_0(s)=I+\delta\mu\,D_OQ_0(s),\qquad \|\delta\mu\,D_OQ_0(s)\|\le10^{-7}\quad
+  (s\in\overline{\Omega_A}\cup\overline{\Omega_B}),
+\end{equation}
+where the bound follows from $D_OQ_0(s)=\mu_A^{-1}\big(I-(\partial_\tau+s)Q_0(s)\big)$ and the closed forms for $Q_0(s)$ in
+each Fourier mode. So $Q_0(s)$ maps the space isomorphically onto $\Dom$, and the family $H(s)=\widetilde L(s)Q_0(s)$ has
+the same zeros as $\widetilde L$, with the same multiplicities. With $E=\widetilde L-L$ the deflation below,
+\[
+  H(s)=I+\delta\mu\,D_OQ_0(s)+(B+E)Q_0(s).
+\]
+The second term is small and the third is compact, so $H(s)$ is Fredholm of index zero.
 
 \emph{Deflation.} The roots $0$ and $\mu$ are known exactly: $L(s)x_0=s\,x_0$ for $x_0=\partial_\tau\omegabar$
 (translation invariance in $\tau$), and $L(s)x_1=(s-\mu)\,x_1$ for $x_1=g_*$ (\cref{sec:physical-defs}). The
@@ -168,34 +182,36 @@ Partition the coefficient space of sector A into
 \end{itemize}
 Let $P_Z,P_J,P_{\mathrm{far}}$ be the coordinate projections and $\widehat H_{ab}(s)=P_aH(s)P_b$. The reference is the
 block-diagonal family
-\[
-  R(s)=\operatorname{diag}\big(R_Z(s),\ \widehat H_{JJ}(s)\ (J\text{ windows}),\ I_{\mathrm{far}}\big),\qquad
-  R_Z(s)=W^{-1}(\mathsf A+s)W\,\big(P_Z(J+s)P_Z\big)^{-1}.
-\]
+\begin{gather*}
+  R(s)=\operatorname{diag}\big(R_Z(s),\ \widehat H_{JJ}(s)\ (J\text{ windows}),\ I_{\mathrm{far}}\big),\\
+  R_Z(s)=W^{-1}(\mathsf A+s)W\,\big(P_Z(J_{\mu_A}+s)P_Z\big)^{-1}.
+\end{gather*}
 Here $W$ is the diagonal matrix of the weights, and $\mathsf A$ is the stored floating-point matrix that approximates
 $W\widetilde L_Z(0)W^{-1}$, with $\widetilde L_Z(s)=P_Z\widetilde L(s)P_Z$. It is built from the data $\omega_A$ and the
 vectors $x_j^A$, and from here on it is taken as an exact matrix. The window blocks are those of $H$ itself; the finite
 block is not, because we want its zeros to be the eigenvalues of a matrix that we actually have. The family $R$ is
-analytic in $\Re s>-\mu$, and its zeros in $\Omega$ are those of its blocks.
+analytic in $\Re s>-\mu_A$, and its zeros in $\Omega$ are those of its blocks. It differs from the identity by an operator
+of finite rank, so $R+t(H-R)$ is the sum of $I+t\,\delta\mu\,D_OQ_0(s)$ and a compact operator. By~\eqref{eq:dmu} it is
+Fredholm of index zero for every $t\in[0,1]$, as the theorem requires.
 
 \begin{lemma}[The finite block]\label{lem:ZZ}
 The zeros of $R_Z$ in $\Omega$, with multiplicities, are the points $s$ with $-s$ an eigenvalue of $\mathsf A$, counted
 with algebraic multiplicity. Moreover
 \[
-  \widehat H_{ZZ}(s)-R_Z(s)=\big(\widetilde L_Z(0)-W^{-1}\mathsf AW\big)\big(P_Z(J+s)P_Z\big)^{-1}.
+  \widehat H_{ZZ}(s)-R_Z(s)=\big(\widetilde L_Z(0)-W^{-1}\mathsf AW\big)\big(P_Z(J_{\mu_A}+s)P_Z\big)^{-1}.
 \]
 \end{lemma}
 
 \begin{proof}
-$J+s$ preserves the Fourier index and is upper triangular in $n$, so the range of $P_Z$ is invariant under
-$J+s$ and under $Q_0(s)$: $Q_0(s)P_Z=P_ZQ_0(s)P_Z=(P_Z(J+s)P_Z)^{-1}$. This factor is invertible and analytic in
-$\Re s>-\mu$, which gives the first statement. It also gives
-$\widehat H_{ZZ}(s)=P_Z\widetilde L(s)Q_0(s)P_Z=\widetilde L_Z(s)\,(P_Z(J+s)P_Z)^{-1}$, and
+$J_{\mu_A}+s$ preserves the Fourier index and is upper triangular in $n$, so the range of $P_Z$ is invariant under
+$J_{\mu_A}+s$ and under $Q_0(s)$: $Q_0(s)P_Z=P_ZQ_0(s)P_Z=(P_Z(J_{\mu_A}+s)P_Z)^{-1}$. This factor is invertible and
+analytic in $\Re s>-\mu_A$, which gives the first statement. It also gives
+$\widehat H_{ZZ}(s)=P_Z\widetilde L(s)Q_0(s)P_Z=\widetilde L_Z(s)\,(P_Z(J_{\mu_A}+s)P_Z)^{-1}$, and
 $\widetilde L_Z(s)-W^{-1}(\mathsf A+s)W=\widetilde L_Z(0)-W^{-1}\mathsf AW$.
 \end{proof}
 
-The difference in the lemma has three sources: the error of the background, that of the deflation vectors, and the
-rounding in the assembly of $\mathsf A$. It is part of the perturbation $H-R$ and is bounded together with its other entries. In
+The difference in the lemma has four sources: the error of the background, the difference between $\mu$ and $\mu_A$, the
+error of the deflation vectors, and the rounding in the assembly of $\mathsf A$. It is part of the perturbation $H-R$ and is bounded together with its other entries. In
 particular, the count below is a count for $\mathsf A$; we do not need, and do not claim, a separate count for the
 exact truncation $\widetilde L_Z$.
 
@@ -229,8 +245,10 @@ computed as follows (\cref{sec:computation}).
   bounded by block-Jacobi estimates; the dependence on $s$ is bounded by $\rho_J(s)\le\rho_J(c)+d\,K_J/(1-d\,n_{Q,J})$,
   $d=|s-c|$, with constants computed at the centre (and a refined formula for the central windows).
 \item \emph{Far part.} Closed forms for $\|Q_0(s)P_{\mathrm{far}}\|$, uniform on discs.
-\item \emph{Background and deflation errors.} The difference between $\omegabar$ and the data, and the errors
-  $x_j-x_j^A$, enter as global perturbations of all entries.
+\item \emph{Errors of the data and of the deflation.} The differences between $\omegabar$ and $\omega_A$ and between $\mu$
+  and $\mu_A$, and the errors $x_j-x_j^A$, enter as global perturbations of all entries. The parameter enters through
+  $\delta\mu\,(D_O+S\Gamma_1)Q_0(s)$, of norm at most $10^{-7}$ on $\overline{\Omega_A}\cup\overline{\Omega_B}$; the norm of
+  $S\Gamma_1$ is bounded in \cref{lem:SG1}.
 \end{itemize}
 
 \emph{Discs.} The bound of \cref{lem:perron} is made uniform on a disc around each point $p$ of the contour:

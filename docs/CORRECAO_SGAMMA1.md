@@ -17,6 +17,8 @@ partir de `fontes`, em N = 60, 200 e 400:
 
 A justificativa escrita no código não valia.
 
+A dedução do fator, em poucas linhas, está no artigo (versão 3, Lema A.2: `\label{lem:SG1}`).
+
 ## O que mudou no código
 
 - `scripts/fundo_L.py`:

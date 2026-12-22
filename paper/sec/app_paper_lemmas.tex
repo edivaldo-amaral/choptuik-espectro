@@ -141,6 +141,40 @@ $\|\partial_\tau\omega_B\|\le1.46\cdot10^{-9}$, $\|(1+Z_A)\omega_B\|\le2.455\cdo
 $5.2\cdot10^{-10}$. With \cref{lem:correction} this gives the bounds $1.5\cdot10^{-9}$ and $2.51\cdot10^{-8}$ used in the text. In
 the certificates the two terms with $u$ are entered as $10^{-60}$, which is much larger than needed.
 
+\subsection{The norm of $S\Gamma_1$ on the torus space (\cref{sec:counting-reference}, \cref{prop:mu})}\label{app:SG1}
+
+The certificates use $\mu_A$ in place of $\mu$, and in the operator $B$ this produces the error $\delta\mu\,S\Gamma_1$. We bound
+its norm here.
+
+\begin{lemma}\label{lem:SG1}
+In $\mathbb T(a,b)$, let $\varrho=2/(b-b^{-1})$. Then $\|S\Gamma_1\|\le\sqrt{3+\sqrt5}\;\varrho<2.2883\,\varrho$.
+\end{lemma}
+
+\begin{proof}
+With $h_j^{\mathrm o}=\tfrac12(1-P)h_j$ the odd part of $h_j$, the formulas of~\cite[\S3]{RT2019} give
+\[
+  S\Gamma_1h=\big(0,\ R_\xi(h_1+2h_2^{\mathrm o}),\ -R_\xi h_1,\ 2R_\xi h_4^{\mathrm o}\big).
+\]
+Here $R_\xi$ acts only on odd functions, and on them it is the multiplication by $1/\xi$. Since $\xi=(z+z^{-1})/2$ and
+$|z|=b$, we have $|\xi|\ge\tfrac12(b-b^{-1})$ on the torus, so this multiplication has norm at most $\varrho$. Taking the
+odd part does not increase the norm. Let $x_j=\|h_j\|$. The torus norm adds the squares of the components, so
+\[
+  \|S\Gamma_1h\|^2\le\varrho^2\big((x_1+2x_2)^2+x_1^2+4x_4^2\big)
+  =\varrho^2\Big(\Big|C\binom{x_1}{x_2}\Big|^2+4x_4^2\Big),\qquad C=\begin{pmatrix}1&2\\1&0\end{pmatrix}.
+\]
+The matrix $C^{\mathsf T}C=\begin{pmatrix}2&2\\2&4\end{pmatrix}$ has trace $6$ and determinant $4$, so its largest eigenvalue
+is $3+\sqrt5$, which is larger than $4$. Hence $\|S\Gamma_1h\|^2\le(3+\sqrt5)\,\varrho^2\|h\|^2$, and
+$\sqrt{3+\sqrt5}=2.28824\ldots$
+\end{proof}
+
+For $b=5/4$ we have $\varrho=40/9$, and the lemma gives $\|S\Gamma_1\|\le10.17$. The certificates use the larger bound $5.2773$ for
+the division by $\xi$, obtained from its coefficients by the Schur test, and therefore $\|S\Gamma_1\|\le2.2883\cdot5.2773<12.08$.
+
+If the components are added in $\ell^1$, as in the norm of~\cite{RT2019}, the matrix norm of $C$ is its largest column sum,
+which is $2$, and the result is the bound $2\varrho=80/9$ used in \cref{app:correction}. Version~2 of this paper used the factor
+$2$ also on the torus space, where it is not valid. The value it took for the norm, $2\cdot5.2773>10.55$, is nevertheless
+larger than $10.17$, so that bound was true, although its justification was not.
+
 \subsection{Radius recovery (\cref{lem:Lreal,lem:recovery})}\label{app:recovery}
 
 Let $Y_s\subset Y_w$ be a strong and a weak realization (for \cref{lem:Lreal}, $\Yp\subset\mathbb T(65/64,5/4)$;

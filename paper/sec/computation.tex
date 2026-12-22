@@ -128,11 +128,13 @@ recomputed independently.
 
 This version corrects one constant. In version~2 the norm of $S\Gamma_1$ on the torus space was bounded by twice the
 norm of the division by $\xi$. The factor $2$ is correct when the components are added in $\ell^1$, but the torus norm
-adds them in $\ell^2$, and then the factor is $\sqrt{3+\sqrt5}<2.2883$. The constant always multiplies
+adds them in $\ell^2$, and then the factor is $\sqrt{3+\sqrt5}<2.2883$; the short derivation is in \cref{lem:SG1}. The
+constant always multiplies
 $|\mu-\mu_A|\le3.9\cdot10^{-11}$, so the effect is small: after all the certificates that depend on it were
 regenerated, some of the printed bounds changed in the last digit, and no statement changed. The twelve checks had not
 detected this error. It was found later, in related work by the author, also with AI assistance.
 
-No part of this work has been reviewed by human experts, and none of the above replaces peer review. The purpose of the
+At the time of this revision, the mathematical arguments and computational certificates have not undergone independent
+expert review. The supplementary checks described above do not replace peer review. The purpose of the
 certificates and of the verification program is that a reader can check the result without having to trust the process
 that produced it.

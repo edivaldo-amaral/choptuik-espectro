@@ -1,8 +1,8 @@
 # Use of AI assistants: dated account
 
 Supplementary to Section 7.5 ("Additional verification and scope of the checks") and to the statement "Use of AI
-tools" of the paper. No part of this work has been reviewed by human experts. The model identifiers are those recorded in the session logs of the
-tools (Claude Code project logs and Codex session files); dates are in 2026.
+tools" of the paper. At the time of this revision, the mathematical arguments and computational certificates have not
+undergone independent expert review. The model identifiers are those recorded in the session logs of the tools (Claude Code project logs and Codex session files); dates are in 2026.
 
 | dates | tool | models | what was done |
 |---|---|---|---|
@@ -20,8 +20,8 @@ tools (Claude Code project logs and Codex session files); dates are in 2026.
 | 13 Nov | Claude agent (clean context) | `claude-fable-5-2` | independent check of the 53 references and of the 111 citations in the text and the cover letter against the cited works (`docs/revisao_citacoes_2026-11-13/`): no nonexistent, wrong or overstated citation; six bibliographic corrections and four imprecise sentences |
 | 13 Nov | Claude Code | `claude-opus-5-5` | check of that report against the sources, the corrections, the statements about the project's own history checked against the repository, and the page format of the journal; at the author's request, the bibliography was reduced to 38 entries (works only illustrating breadth were removed) and the Newton–Kantorovich citation was replaced by an open source with the contraction argument written out |
 | 11–12 Dec | Claude Code | `claude-opus-5-5` | correction of the bound of the norm of S Γ₁ on the torus space (factor 2 replaced by √(3+√5) ≤ 2.2883), after a possible defect was reported by another session working on a related project of the author; regeneration of the certificates that depend on it, and the bound of the derivatives of the background correction (`docs/CORRECAO_SGAMMA1.md`) |
-| 22 Dec | ChatGPT (OpenAI) | not recorded | reading of a draft of version 3 at the author's request; each comment was checked against the text, the code and the certificates before being used |
-| 22 Dec | Claude Code | `claude-opus-5-6` | version 3 of the manuscript in English and Portuguese: the correction, the points raised in that reading, the lemma on the background correction in Appendix A, the two figures, the guides at the beginning of the sections, and shorter statements on the use of AI |
+| 22 Dec | ChatGPT (OpenAI) | not recorded | two readings of drafts of version 3 at the author's request; each comment was checked against the text, the code and the certificates before being used. The second reading pointed out that the text did not say with which parameter, μ or μ_A, the operator Q₀ is built |
+| 22 Dec | Claude Code | `claude-opus-5-6` | version 3 of the manuscript in English and Portuguese: the correction, the points raised in that reading, the lemma on the background correction in Appendix A, the derivation of √(3+√5) there, the definition of Q₀ with μ_A, the two figures, the guides at the beginning of the sections, and shorter statements on the use of AI |
 
 ## Roles
 
@@ -33,7 +33,7 @@ content. Everything produced with the Codex agent on 14–16 September was audit
 
 ## The twelve independent checks
 
-These are checks by AI agents, not reviews by human experts. The protocol was designed so that a check produces
+These are checks by AI agents and do not replace peer review. The protocol was designed so that a check produces
 verifiable evidence rather than an opinion:
 
 - the checking agent ran on a different model (`claude-fable-5-1`) from the one that produced the work, with a clean

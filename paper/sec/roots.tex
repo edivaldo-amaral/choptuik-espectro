@@ -15,7 +15,9 @@ and that kernel is trivial (\cref{prop:Kinj}).
 
 \subsection{Bordered Newton--Kantorovich}\label{sec:roots-nk}
 
-Fix $c_0$ with $\Re c_0>-\mu$, let $Q_0=(J+c_0)^{-1}$, and let $\ell$ be a bounded functional. Eigenpairs
+Let $Q_0=Q_0(c_0)=(J_{\mu_A}+c_0)^{-1}$ be the operator of \cref{sec:counting-rouche} at a fixed point $c_0$, built with the
+explicit number $\mu_A$ and not with $\mu$; in the certificates $c_0$ is the centre $\lambda_0$ below. Let $\ell$ be a bounded
+functional. Eigenpairs
 $(h,\lambda)$ of $L$ with $\ell(h)=1$ correspond, through $h=Q_0y$, to zeros of the bordered map
 \[
   F(y,\lambda)=\big(L(\lambda)Q_0\,y,\ \ell(Q_0y)-1\big).
@@ -58,7 +60,9 @@ the bordered finite box $Z'$ ($Z$ plus the bordering row and column), the $26$ w
 bound $\theta$ is the Perron root of the matrix of block bounds, verified in rational arithmetic, and $\mathcal A$
 is built from the exact inverse of the computed bordered matrix on $Z'$ and of the computed window blocks. The
 centre $\lambda_0$ is an eigenvalue of the truncation $32\times128$ refined by bordered Newton iteration, and
-$h_0$ is obtained by inverse iteration on the weighted matrix.
+$h_0$ is obtained by inverse iteration on the weighted matrix. For the gauge root we take instead $\lambda_0=\mu_A$ and, as
+$h_0$, the normalized projection onto $Z$ of the approximate gauge mode $g_A$ of \cref{sec:roots-gauge}. In all cases
+$y_0=Q_0^{-1}h_0$.
 
 \begin{proposition}[Localization and simplicity]\label{prop:nk}
 For each line of the table, there is a unique zero $x_*=(y_*,\lambda_*)$ of $F$ in $B(x_0,r)$, and $\lambda_*$ is an
@@ -106,14 +110,21 @@ $L(\mu)g_*=0$ exactly (\cref{sec:physical-defs}), and $g_*$ lies in the domain, 
 where $g_A=(1+Z_A)\omega_A$ is computed from the data, with $\mu_A$ in place of $\mu$ in $Z$, and $J+\lambda_0$ is injective on the maximal domain. Normalize
 $g_n=g_*/\ell(g_*)$ and let $x_g=(Q_0^{-1}g_n,\mu)$, an exact zero of $F$. We show that $x_g\in B(x_0,r)$ for the first
 line of \cref{prop:nk}; then $x_g=x_*$ by uniqueness, so the simple root found there is exactly $\mu$, with
-eigenvector $g_*$. From the eigenvalue equation,
+eigenvector $g_*$.
+
+Here $c_0=\lambda_0=\mu_A$, and both $y_g=Q_0^{-1}g_n$ and $y_0=Q_0^{-1}h_0$ are defined with the same $Q_0$, so
+$y_g-y_0=(J_{\mu_A}+\lambda_0)(g_n-h_0)$. Since $J_{\mu_A}+\lambda_0=L(\lambda_0)-B-\delta\mu\,D_O$ and
+$L(\lambda_0)g_n=(\lambda_0-\mu)g_n$,
 \[
-  y_g-y_0=-B(g_n-h_0)-L(\lambda_0)h_0+(\lambda_0-\mu)g_n-\delta\mu\,J_1(g_n-h_0),
+  y_g-y_0=-B(g_n-h_0)-L(\lambda_0)h_0+(\lambda_0-\mu)g_n-\delta\mu\,D_O(g_n-h_0).
 \]
-where $\delta\mu=\mu-\mu_A$ and $J_1$ is the derivative of $J$ in $\mu$. The terms are bounded by
-$\|g_*-g_A\|\le2.51\cdot10^{-8}$, which is proved in \cref{app:correction} from the published bounds of~\cite{RT2019} and
-\cref{lem:correction}, and by the computed residual
-$\|L(\lambda_0)h_0\|\le3.76\cdot10^{-6}$. The result is $\|x_g-x_0\|\le1.82\cdot10^{-5}$, inside the ball $B(x_0,\rho)$, $\rho=3.26\cdot10^{-4}$, on which
+The last term comes from the use of $\mu_A$ in $Q_0$. It is equal to $-\delta\mu\,D_OQ_0(y_g-y_0)$, so by~\eqref{eq:dmu} its
+norm is at most $10^{-7}\|y_g-y_0\|$, and it is absorbed by the left-hand side. For the other terms we have
+$\|B\|\le3.9642$ (\cref{lem:F3}), $|\lambda_0-\mu|\le3.9\cdot10^{-11}$, the computed residual
+$\|L(\lambda_0)h_0\|\le3.757\cdot10^{-6}$, and $\|g_n-h_0\|\le2.826\cdot10^{-7}$. The last bound combines the part of $g_A$ outside
+$Z$ with $\|g_*-g_A\|\le2.51\cdot10^{-8}$, which is proved in \cref{app:correction} from the published bounds
+of~\cite{RT2019} and \cref{lem:correction}. Hence $\|y_g-y_0\|\le4.88\cdot10^{-6}$. In the weighted norm of the certificate this
+gives $\|x_g-x_0\|\le1.82\cdot10^{-5}$, inside the ball $B(x_0,\rho)$, $\rho=3.26\cdot10^{-4}$, on which
 $\theta+2Z_2\rho<1$ and the zero of $F$ is unique.
 \end{proof}
 
@@ -171,8 +182,9 @@ The region is covered by three certificates.
 \begin{itemize}[leftmargin=*]
 \item $\Re s>1.765$: \cref{thm:counts}~(i).
 \item $\{0\le\Re s\le1.765,\ 0\le\Im s\le\tfrac14\}$ minus the open disc $|s-0.401|<0.05$: a cover by $154$
-  tiles. On each tile, injectivity of $K(s)$ follows from \cref{lem:perron} applied to $K(s)Q_0(c)$, with four
-  levels (a finite box, two shells and the far part) and a Perron root $\le0.99612$; the cover is checked in rational
+  tiles. On each tile, injectivity of $K(s)$ follows from \cref{lem:perron} applied to $K(s)Q_0(c)$, where
+  $c$ is the centre of the tile and $Q_0(c)$ is now the inverse of $O^\sharp_{\mu_A}+c$, again with $\mu_A$. There are four
+  levels (a finite box, two shells and the far part), and the Perron root is $\le0.99612$; the cover is checked in rational
   arithmetic by a quadtree.
 \item The disc $|s-0.401|\le0.05$: an operator Rouch\'e argument on its boundary circle, as in
   \cref{sec:counting-reference}, for the family $K(s)Q_0(c)$ with $c=0.401$ fixed. The reference is

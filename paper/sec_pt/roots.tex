@@ -15,7 +15,9 @@ esse núcleo é trivial (\cref{prop:Kinj}).
 
 \subsection{Newton--Kantorovich para o sistema aumentado}\label{sec:roots-nk}
 
-Fixe $c_0$ com $\Re c_0>-\mu$, seja $Q_0=(J+c_0)^{-1}$, e seja $\ell$ um funcional limitado. Os autopares
+Seja $Q_0=Q_0(c_0)=(J_{\mu_A}+c_0)^{-1}$ o operador da \cref{sec:counting-rouche} num ponto fixo $c_0$, construído com o número
+explícito $\mu_A$, e não com $\mu$; nos certificados, $c_0$ é o centro $\lambda_0$ abaixo. Seja $\ell$ um funcional limitado. Os
+autopares
 $(h,\lambda)$ de $L$ com $\ell(h)=1$ correspondem, por meio de $h=Q_0y$, aos zeros da aplicação do sistema aumentado
 \[
   F(y,\lambda)=\big(L(\lambda)Q_0\,y,\ \ell(Q_0y)-1\big).
@@ -58,7 +60,9 @@ a caixa finita aumentada $Z'$ ($Z$ mais a linha e a coluna acrescentadas), as $2
 cota $\theta$ é a raiz de Perron da matriz das cotas dos blocos, verificada em aritmética racional, e $\mathcal A$
 é construído a partir da inversa exata da matriz aumentada calculada em $Z'$ e dos blocos calculados das janelas. O
 centro $\lambda_0$ é um autovalor do truncamento $32\times128$ refinado pela iteração de Newton no sistema aumentado, e
-$h_0$ é obtido por iteração inversa na matriz ponderada.
+$h_0$ é obtido por iteração inversa na matriz ponderada. Para a raiz de gauge, tomamos em vez disso $\lambda_0=\mu_A$ e, como
+$h_0$, a projeção normalizada em $Z$ do modo de gauge aproximado $g_A$ da \cref{sec:roots-gauge}. Em todos os casos,
+$y_0=Q_0^{-1}h_0$.
 
 \begin{proposition}[Localização e simplicidade]\label{prop:nk}
 Para cada linha da tabela, existe um único zero $x_*=(y_*,\lambda_*)$ de $F$ em $B(x_0,r)$, e $\lambda_*$ é uma
@@ -106,15 +110,21 @@ $L(\mu)g_*=0$ exatamente (\cref{sec:physical-defs}), e $g_*$ está no domínio, 
 onde $g_A=(1+Z_A)\omega_A$ é calculado a partir dos dados, com $\mu_A$ no lugar de $\mu$ em $Z$, e $J+\lambda_0$ é injetivo no domínio maximal. Normalize
 $g_n=g_*/\ell(g_*)$ e seja $x_g=(Q_0^{-1}g_n,\mu)$, um zero exato de $F$. Mostramos que $x_g\in B(x_0,r)$ para a primeira
 linha da \cref{prop:nk}; então $x_g=x_*$ pela unicidade, de modo que a raiz simples encontrada ali é exatamente $\mu$, com
-autovetor $g_*$. Pela equação de autovalor,
+autovetor $g_*$.
+
+Aqui $c_0=\lambda_0=\mu_A$, e tanto $y_g=Q_0^{-1}g_n$ como $y_0=Q_0^{-1}h_0$ são definidos com o mesmo $Q_0$, de modo que
+$y_g-y_0=(J_{\mu_A}+\lambda_0)(g_n-h_0)$. Como $J_{\mu_A}+\lambda_0=L(\lambda_0)-B-\delta\mu\,D_O$ e
+$L(\lambda_0)g_n=(\lambda_0-\mu)g_n$,
 \[
-  y_g-y_0=-B(g_n-h_0)-L(\lambda_0)h_0+(\lambda_0-\mu)g_n-\delta\mu\,J_1(g_n-h_0),
+  y_g-y_0=-B(g_n-h_0)-L(\lambda_0)h_0+(\lambda_0-\mu)g_n-\delta\mu\,D_O(g_n-h_0).
 \]
-onde $\delta\mu=\mu-\mu_A$ e $J_1$ é a derivada de $J$ em relação a $\mu$. Os termos são cotados por
-$\|g_*-g_A\|\le2.51\cdot10^{-8}$, o que é provado no \cref{app:correction} a partir das cotas publicadas
-de~\cite{RT2019} e do \cref{lem:correction}, e pelo resíduo calculado
-$\|L(\lambda_0)h_0\|\le3.76\cdot10^{-6}$. O resultado é $\|x_g-x_0\|\le1.82\cdot10^{-5}$, dentro da bola $B(x_0,\rho)$, $\rho=3.26\cdot10^{-4}$, na qual
-$\theta+2Z_2\rho<1$ e o zero de $F$ é único.
+O último termo vem do uso de $\mu_A$ em $Q_0$. Ele é igual a $-\delta\mu\,D_OQ_0(y_g-y_0)$, logo, por~\eqref{eq:dmu}, a sua norma
+é no máximo $10^{-7}\|y_g-y_0\|$, e ele é absorvido pelo lado esquerdo. Para os outros termos, temos $\|B\|\le3.9642$
+(\cref{lem:F3}), $|\lambda_0-\mu|\le3.9\cdot10^{-11}$, o resíduo calculado $\|L(\lambda_0)h_0\|\le3.757\cdot10^{-6}$ e
+$\|g_n-h_0\|\le2.826\cdot10^{-7}$. A última cota junta a parte de $g_A$ fora de $Z$ com $\|g_*-g_A\|\le2.51\cdot10^{-8}$, o que é
+provado no \cref{app:correction} a partir das cotas publicadas de~\cite{RT2019} e do \cref{lem:correction}. Portanto
+$\|y_g-y_0\|\le4.88\cdot10^{-6}$. Na norma ponderada do certificado, isso dá $\|x_g-x_0\|\le1.82\cdot10^{-5}$, dentro da bola
+$B(x_0,\rho)$, $\rho=3.26\cdot10^{-4}$, na qual $\theta+2Z_2\rho<1$ e o zero de $F$ é único.
 \end{proof}
 
 \subsection{Realidade}\label{sec:roots-reality}
@@ -171,8 +181,9 @@ A região é coberta por três certificados.
 \begin{itemize}[leftmargin=*]
 \item $\Re s>1.765$: \cref{thm:counts}~(i).
 \item $\{0\le\Re s\le1.765,\ 0\le\Im s\le\tfrac14\}$ menos o disco aberto $|s-0.401|<0.05$: uma cobertura por $154$
-  células (\emph{tiles}). Em cada célula, a injetividade de $K(s)$ decorre do \cref{lem:perron} aplicado a $K(s)Q_0(c)$, com quatro
-  níveis (uma caixa finita, duas camadas e a parte distante) e raiz de Perron $\le0.99612$; a cobertura é conferida em
+  células (\emph{tiles}). Em cada célula, a injetividade de $K(s)$ decorre do \cref{lem:perron} aplicado a $K(s)Q_0(c)$, onde
+  $c$ é o centro da célula e $Q_0(c)$ é agora a inversa de $O^\sharp_{\mu_A}+c$, de novo com $\mu_A$. São quatro níveis (uma
+  caixa finita, duas camadas e a parte distante), e a raiz de Perron é $\le0.99612$; a cobertura é conferida em
   aritmética racional por uma árvore quaternária (\emph{quadtree}).
 \item O disco $|s-0.401|\le0.05$: um argumento de Rouch\'e para operadores no seu círculo de fronteira, como na
   \cref{sec:counting-reference}, para a família $K(s)Q_0(c)$ com $c=0.401$ fixo. A referência é

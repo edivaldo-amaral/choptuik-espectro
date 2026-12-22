@@ -95,7 +95,7 @@ Neumann direta dava a cota $414$, e majorantes bloco a bloco davam $10.92$.
 Usamos a versão para operadores do teorema de Rouch\'e de Gohberg e Sigal~\cite[Teorema~2.2]{GohbergSigal1971}, na
 seguinte forma de homotopia. Seja $\Omega$ um domínio limitado cuja fronteira é uma curva fechada simples, suave por
 partes, e sejam $H,R$ famílias analíticas de operadores de Fredholm de índice zero numa vizinhança conexa de
-$\overline\Omega$. Suponha ainda que $H-R$ seja compacto. Se $R+t(H-R)$ é invertível em $\partial\Omega$ para todo
+$\overline\Omega$. Suponha ainda que $R+t(H-R)$ seja de Fredholm de índice zero para todo $t\in[0,1]$. Se $R+t(H-R)$ é invertível em $\partial\Omega$ para todo
 $t\in[0,1]$, então $H$ e $R$ têm o mesmo número de zeros em $\Omega$, contados com multiplicidade algébrica. Uma condição
 suficiente é $\|R(s)^{-1}(H(s)-R(s))\|<1$ em $\partial\Omega$.
 \begin{proof}
@@ -109,10 +109,24 @@ em $\Omega$. Um número finito desses passos leva de $t=0$ a $t=1$. Por fim, se 
 então $A_t=R\,(I+tR^{-1}(H-R))$ é invertível em $\partial\Omega$ para todo $t\in[0,1]$.
 \end{proof}
 
-\emph{Normalização.} A parte livre $J+s$ é triangular no índice de Chebyshev dentro de cada modo de Fourier, com
-diagonal $\mu(n+1)+s+im/2$, de modo que $Q_0(s):=(J+s)^{-1}$ é analítico e invertível em $\Re s>-\mu$. A família
-$H(s)=\widetilde L(s)Q_0(s)$ tem os mesmos zeros que $\widetilde L$, com as mesmas multiplicidades, e
-$H(s)=I+(B+E)Q_0(s)$, com $E=\widetilde L-L$ a deflação abaixo, é a identidade mais um operador compacto.
+\emph{Normalização.} Os certificados são calculados com o número explícito $\mu_A$ no lugar de $\mu$, e o fator à direita
+que usamos também é construído com ele. Sejam
+\[
+  J_{\mu_A}=O_{\mu_A}=\partial_\tau+\mu_AD_O,\qquad \delta\mu=\mu-\mu_A,\qquad |\delta\mu|\le3.9\cdot10^{-11},
+\]
+de modo que $J=J_{\mu_A}+\delta\mu\,D_O$. O operador $J_{\mu_A}+s$ é triangular no índice de Chebyshev dentro de cada modo de
+Fourier, com diagonal $\mu_A(n+1)+s+im/2$, logo $Q_0(s):=(J_{\mu_A}+s)^{-1}$ é analítico em $\Re s>-\mu_A$. Além disso,
+\begin{equation}\label{eq:dmu}
+  (J+s)\,Q_0(s)=I+\delta\mu\,D_OQ_0(s),\qquad \|\delta\mu\,D_OQ_0(s)\|\le10^{-7}\quad
+  (s\in\overline{\Omega_A}\cup\overline{\Omega_B}),
+\end{equation}
+onde a cota segue de $D_OQ_0(s)=\mu_A^{-1}\big(I-(\partial_\tau+s)Q_0(s)\big)$ e das formas fechadas de $Q_0(s)$ em cada modo de
+Fourier. Assim, $Q_0(s)$ é um isomorfismo do espaço sobre $\Dom$, e a família $H(s)=\widetilde L(s)Q_0(s)$ tem os mesmos zeros
+que $\widetilde L$, com as mesmas multiplicidades. Com $E=\widetilde L-L$ a deflação abaixo,
+\[
+  H(s)=I+\delta\mu\,D_OQ_0(s)+(B+E)Q_0(s).
+\]
+O segundo termo é pequeno e o terceiro é compacto, de modo que $H(s)$ é de Fredholm de índice zero.
 
 \emph{Deflação.} As raízes $0$ e $\mu$ são conhecidas exatamente: $L(s)x_0=s\,x_0$ para $x_0=\partial_\tau\omegabar$
 (invariância por translação em $\tau$), e $L(s)x_1=(s-\mu)\,x_1$ para $x_1=g_*$ (\cref{sec:physical-defs}). A
@@ -167,33 +181,36 @@ Particione o espaço de coeficientes do setor A em
 \end{itemize}
 Sejam $P_Z,P_J,P_{\mathrm{far}}$ as projeções coordenadas e $\widehat H_{ab}(s)=P_aH(s)P_b$. A referência é a
 família bloco-diagonal
-\[
-  R(s)=\operatorname{diag}\big(R_Z(s),\ \widehat H_{JJ}(s)\ (J\text{ janelas}),\ I_{\mathrm{far}}\big),\qquad
-  R_Z(s)=W^{-1}(\mathsf A+s)W\,\big(P_Z(J+s)P_Z\big)^{-1}.
-\]
+\begin{gather*}
+  R(s)=\operatorname{diag}\big(R_Z(s),\ \widehat H_{JJ}(s)\ (J\text{ janelas}),\ I_{\mathrm{far}}\big),\\
+  R_Z(s)=W^{-1}(\mathsf A+s)W\,\big(P_Z(J_{\mu_A}+s)P_Z\big)^{-1}.
+\end{gather*}
 Aqui $W$ é a matriz diagonal dos pesos, e $\mathsf A$ é a matriz gravada, em ponto flutuante, que aproxima
 $W\widetilde L_Z(0)W^{-1}$, com $\widetilde L_Z(s)=P_Z\widetilde L(s)P_Z$. Ela é construída a partir dos dados $\omega_A$ e
 dos vetores $x_j^A$, e daqui em diante é tomada como uma matriz exata. Os blocos das janelas são os do próprio $H$; o bloco
 finito não é, porque queremos que os seus zeros sejam os autovalores de uma matriz que de fato temos. A família $R$ é
-analítica em $\Re s>-\mu$, e os seus zeros em $\Omega$ são os dos seus blocos.
+analítica em $\Re s>-\mu_A$, e os seus zeros em $\Omega$ são os dos seus blocos. Ela difere da identidade por um operador de
+posto finito, de modo que $R+t(H-R)$ é a soma de $I+t\,\delta\mu\,D_OQ_0(s)$ com um operador compacto. Por~\eqref{eq:dmu}, ela
+é de Fredholm de índice zero para todo $t\in[0,1]$, como o teorema exige.
 
 \begin{lemma}[O bloco finito]\label{lem:ZZ}
 Os zeros de $R_Z$ em $\Omega$, com multiplicidades, são os pontos $s$ com $-s$ autovalor de $\mathsf A$, contados com
 multiplicidade algébrica. Além disso,
 \[
-  \widehat H_{ZZ}(s)-R_Z(s)=\big(\widetilde L_Z(0)-W^{-1}\mathsf AW\big)\big(P_Z(J+s)P_Z\big)^{-1}.
+  \widehat H_{ZZ}(s)-R_Z(s)=\big(\widetilde L_Z(0)-W^{-1}\mathsf AW\big)\big(P_Z(J_{\mu_A}+s)P_Z\big)^{-1}.
 \]
 \end{lemma}
 
 \begin{proof}
-$J+s$ preserva o índice de Fourier e é triangular superior em $n$, de modo que a imagem de $P_Z$ é invariante por
-$J+s$ e por $Q_0(s)$: $Q_0(s)P_Z=P_ZQ_0(s)P_Z=(P_Z(J+s)P_Z)^{-1}$. Esse fator é invertível e analítico em $\Re s>-\mu$, o
-que dá a primeira afirmação. Ele também dá
-$\widehat H_{ZZ}(s)=P_Z\widetilde L(s)Q_0(s)P_Z=\widetilde L_Z(s)\,(P_Z(J+s)P_Z)^{-1}$, e
+$J_{\mu_A}+s$ preserva o índice de Fourier e é triangular superior em $n$, de modo que a imagem de $P_Z$ é invariante por
+$J_{\mu_A}+s$ e por $Q_0(s)$: $Q_0(s)P_Z=P_ZQ_0(s)P_Z=(P_Z(J_{\mu_A}+s)P_Z)^{-1}$. Esse fator é invertível e analítico em
+$\Re s>-\mu_A$, o que dá a primeira afirmação. Ele também dá
+$\widehat H_{ZZ}(s)=P_Z\widetilde L(s)Q_0(s)P_Z=\widetilde L_Z(s)\,(P_Z(J_{\mu_A}+s)P_Z)^{-1}$, e
 $\widetilde L_Z(s)-W^{-1}(\mathsf A+s)W=\widetilde L_Z(0)-W^{-1}\mathsf AW$.
 \end{proof}
 
-A diferença do lema tem três origens: o erro do fundo, o dos vetores da deflação e o arredondamento na montagem de
+A diferença do lema tem quatro origens: o erro do fundo, a diferença entre $\mu$ e $\mu_A$, o erro dos vetores da deflação e
+o arredondamento na montagem de
 $\mathsf A$. Ela é parte da perturbação $H-R$ e é cotada junto com as outras entradas. Em particular, a contagem abaixo é uma
 contagem para $\mathsf A$; não precisamos de uma contagem separada para o truncamento exato $\widetilde L_Z$, nem a
 afirmamos.
@@ -228,8 +245,10 @@ calculadas como segue (\cref{sec:computation}).
   cotados por estimativas de Jacobi por blocos; a dependência em $s$ é cotada por $\rho_J(s)\le\rho_J(c)+d\,K_J/(1-d\,n_{Q,J})$,
   $d=|s-c|$, com constantes calculadas no centro (e uma fórmula refinada para as janelas centrais).
 \item \emph{Parte distante.} Formas fechadas para $\|Q_0(s)P_{\mathrm{far}}\|$, uniformes em discos.
-\item \emph{Erros do fundo e da deflação.} A diferença entre $\omegabar$ e os dados, e os erros
-  $x_j-x_j^A$, entram como perturbações globais de todas as entradas.
+\item \emph{Erros dos dados e da deflação.} As diferenças entre $\omegabar$ e $\omega_A$ e entre $\mu$ e $\mu_A$, e os erros
+  $x_j-x_j^A$, entram como perturbações globais de todas as entradas. O parâmetro entra por
+  $\delta\mu\,(D_O+S\Gamma_1)Q_0(s)$, de norma no máximo $10^{-7}$ em $\overline{\Omega_A}\cup\overline{\Omega_B}$; a norma de
+  $S\Gamma_1$ é cotada no \cref{lem:SG1}.
 \end{itemize}
 
 \emph{Discos.} A cota do \cref{lem:perron} é tornada uniforme num disco em torno de cada ponto $p$ do contorno:

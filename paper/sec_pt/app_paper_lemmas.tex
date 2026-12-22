@@ -141,6 +141,40 @@ $\|\partial_\tau\omega_B\|\le1.46\cdot10^{-9}$, $\|(1+Z_A)\omega_B\|\le2.455\cdo
 $5.2\cdot10^{-10}$. Com o \cref{lem:correction}, isso dá as cotas $1.5\cdot10^{-9}$ e $2.51\cdot10^{-8}$ usadas no texto. Nos
 certificados, os dois termos com $u$ entram como $10^{-60}$, o que é muito maior do que o necessário.
 
+\subsection{A norma de $S\Gamma_1$ no espaço do toro (\cref{sec:counting-reference}, \cref{prop:mu})}\label{app:SG1}
+
+Os certificados usam $\mu_A$ no lugar de $\mu$, e no operador $B$ isso produz o erro $\delta\mu\,S\Gamma_1$. Cotamos aqui a sua
+norma.
+
+\begin{lemma}\label{lem:SG1}
+Em $\mathbb T(a,b)$, seja $\varrho=2/(b-b^{-1})$. Então $\|S\Gamma_1\|\le\sqrt{3+\sqrt5}\;\varrho<2.2883\,\varrho$.
+\end{lemma}
+
+\begin{proof}
+Com $h_j^{\mathrm o}=\tfrac12(1-P)h_j$ a parte ímpar de $h_j$, as fórmulas de~\cite[\S3]{RT2019} dão
+\[
+  S\Gamma_1h=\big(0,\ R_\xi(h_1+2h_2^{\mathrm o}),\ -R_\xi h_1,\ 2R_\xi h_4^{\mathrm o}\big).
+\]
+Aqui $R_\xi$ só age em funções ímpares, e nelas é a multiplicação por $1/\xi$. Como $\xi=(z+z^{-1})/2$ e $|z|=b$, temos
+$|\xi|\ge\tfrac12(b-b^{-1})$ no toro, de modo que essa multiplicação tem norma no máximo $\varrho$. Tomar a parte ímpar não
+aumenta a norma. Seja $x_j=\|h_j\|$. A norma do toro soma os quadrados das componentes, logo
+\[
+  \|S\Gamma_1h\|^2\le\varrho^2\big((x_1+2x_2)^2+x_1^2+4x_4^2\big)
+  =\varrho^2\Big(\Big|C\binom{x_1}{x_2}\Big|^2+4x_4^2\Big),\qquad C=\begin{pmatrix}1&2\\1&0\end{pmatrix}.
+\]
+A matriz $C^{\mathsf T}C=\begin{pmatrix}2&2\\2&4\end{pmatrix}$ tem traço $6$ e determinante $4$, de modo que o seu maior
+autovalor é $3+\sqrt5$, que é maior do que $4$. Portanto $\|S\Gamma_1h\|^2\le(3+\sqrt5)\,\varrho^2\|h\|^2$, e
+$\sqrt{3+\sqrt5}=2.28824\ldots$
+\end{proof}
+
+Para $b=5/4$, temos $\varrho=40/9$, e o lema dá $\|S\Gamma_1\|\le10.17$. Os certificados usam a cota maior $5.2773$ para a divisão
+por $\xi$, obtida dos seus coeficientes pelo teste de Schur, e portanto $\|S\Gamma_1\|\le2.2883\cdot5.2773<12.08$.
+
+Se as componentes são somadas em $\ell^1$, como na norma de~\cite{RT2019}, a norma matricial de $C$ é a sua maior soma de
+coluna, que é $2$, e o resultado é a cota $2\varrho=80/9$ usada no \cref{app:correction}. A versão~2 deste artigo usou o fator $2$
+também no espaço do toro, onde ele não é válido. O valor que ela tomou para a norma, $2\cdot5.2773>10.55$, é mesmo assim maior
+do que $10.17$, de modo que essa cota era verdadeira, embora a sua justificativa não fosse.
+
 \subsection{Recuperação do raio (\cref{lem:Lreal,lem:recovery})}\label{app:recovery}
 
 Sejam $Y_s\subset Y_w$ uma realização forte e uma fraca (para o \cref{lem:Lreal}, $\Yp\subset\mathbb T(65/64,5/4)$;
