@@ -9,6 +9,16 @@ $\mathbb T(65/64,5/4)$ de $L_A$ e, para $K$, para o toro $\sharp$, $\mathbb T^\s
 para as faixas A e B da \cref{sec:setting-sectors}, truncadas em $\Re s=3$, e $N(L,\Omega)$ para o
 número de raízes em $\Omega$ contadas com multiplicidade algébrica.
 
+\emph{Guia desta seção.} Contar as raízes de $L$ num semiplano exige três passos. Primeiro, nós as confinamos a uma
+região limitada: isso é a parte~(i) do \cref{thm:counts}, e segue de uma cota da imagem numérica. Depois comparamos $L$,
+na fronteira dessa região, com uma família mais simples que tem o mesmo número de zeros; essa é a forma para operadores do
+teorema de Rouch\'e. Por fim, contamos os zeros da família mais simples, que vêm de uma só matriz (\cref{lem:schur}), já
+que os seus outros blocos não têm nenhum (\cref{lem:windows}). A comparação se resume a uma única desigualdade,
+$\theta<1$ em todo ponto da fronteira, em que $\theta$ é o raio espectral de uma pequena matriz não negativa
+(\cref{lem:perron}); os cálculos servem para cotar as entradas dessa matriz. As duas raízes que conhecemos exatamente, $0$
+e $\mu$, tornariam essa comparação impossível ou muito cara, porque $0$ está na fronteira e $\mu$ está perto dela. Elas são
+removidas antes (\cref{lem:brauer}) e somadas de volta no fim.
+
 \begin{theorem}[Contagens]\label{thm:counts}
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
 \item $L(s)$ é invertível para $\Re s>2.9261$ e $K(s)$ é invertível para $\Re s>1.765$, para todo $\Im s$.
@@ -77,16 +87,27 @@ $\|L(s)x\|\ge(\Re s-2.9261)\|x\|$, e $L(s)$ é injetivo para $\Re s>2.9261$. Com
 \end{proof}
 
 A cota $2.9261$ deve ser comparada com a maior raiz, $\sphys\approx0.733$: a exclusão não é ótima,
-e é por isso que os retângulos $\Omega_A,\Omega_B$ vão até $\Re s=3$. Antes do uso do símbolo, majorantes bloco a
-bloco davam uma cota duas ordens de grandeza maior.
+e é por isso que os retângulos $\Omega_A,\Omega_B$ vão até $\Re s=3$. Antes do uso do símbolo, uma série de
+Neumann direta dava a cota $414$, e majorantes bloco a bloco davam $10.92$.
 
 \subsection{O teorema de Rouch\'e para famílias de operadores, e a deflação}\label{sec:counting-rouche}
 
-Usamos a versão para operadores do teorema de Rouch\'e de Gohberg e Sigal~\cite{GohbergSigal1971}, na sua
-forma de homotopia. Seja $\Omega$ um domínio limitado com fronteira suave por partes, e $H,R$ famílias analíticas de
-operadores de Fredholm de índice zero numa vizinhança de $\overline\Omega$. Suponha ainda que $H-R$ seja compacto. Se
-$R+t(H-R)$ é invertível em $\partial\Omega$ para todo $t\in[0,1]$, então $H$ e $R$ têm o mesmo número de zeros em $\Omega$, contados com
-multiplicidade algébrica. Uma condição suficiente é $\|R(s)^{-1}(H(s)-R(s))\|<1$ em $\partial\Omega$.
+Usamos a versão para operadores do teorema de Rouch\'e de Gohberg e Sigal~\cite[Teorema~2.2]{GohbergSigal1971}, na
+seguinte forma de homotopia. Seja $\Omega$ um domínio limitado cuja fronteira é uma curva fechada simples, suave por
+partes, e sejam $H,R$ famílias analíticas de operadores de Fredholm de índice zero numa vizinhança conexa de
+$\overline\Omega$. Suponha ainda que $H-R$ seja compacto. Se $R+t(H-R)$ é invertível em $\partial\Omega$ para todo
+$t\in[0,1]$, então $H$ e $R$ têm o mesmo número de zeros em $\Omega$, contados com multiplicidade algébrica. Uma condição
+suficiente é $\|R(s)^{-1}(H(s)-R(s))\|<1$ em $\partial\Omega$.
+\begin{proof}
+Ponha $A_t=R+t(H-R)$. Cada $A_t$ é analítica, com valores de Fredholm de índice zero, e é invertível em $\partial\Omega$;
+pelo teorema de Fredholm analítico, ela é invertível em $\overline\Omega$ exceto num número finito de pontos, nos quais a
+sua inversa tem um polo com parte principal de posto finito, de modo que $A_t$ é normal em relação a $\partial\Omega$ no
+sentido de~\cite{GohbergSigal1971}. Por continuidade, $\|A_t(s)^{-1}\|\le M$ para $(t,s)\in[0,1]\times\partial\Omega$. Se
+$|t'-t|\,M\max_{\partial\Omega}\|H-R\|<1$, então $\|A_t^{-1}(A_{t'}-A_t)\|<1$ em $\partial\Omega$, e
+\cite[Teorema~2.2]{GohbergSigal1971}, com $A=A_t$ e $S=A_{t'}-A_t$, mostra que $A_t$ e $A_{t'}$ têm o mesmo número de zeros
+em $\Omega$. Um número finito desses passos leva de $t=0$ a $t=1$. Por fim, se $\|R^{-1}(H-R)\|<1$ em $\partial\Omega$,
+então $A_t=R\,(I+tR^{-1}(H-R))$ é invertível em $\partial\Omega$ para todo $t\in[0,1]$.
+\end{proof}
 
 \emph{Normalização.} A parte livre $J+s$ é triangular no índice de Chebyshev dentro de cada modo de Fourier, com
 diagonal $\mu(n+1)+s+im/2$, de modo que $Q_0(s):=(J+s)^{-1}$ é analítico e invertível em $\Re s>-\mu$. A família
@@ -126,7 +147,7 @@ $e_{ij}=\phi_i^*(x_j-x_j^A)$,
   q(s)=(s+1+e_{00})\big(s-\mu+\delta_1(1+e_{11})\big)-\delta_0\delta_1e_{01}e_{10},
 \]
 de modo que as duas raízes deflacionadas se movem para perto de $-1$. Os erros satisfazem $\|P_Z(x_0-x_0^A)\|\le1.5\cdot10^{-9}$
-e $\|x_1-x_1^A\|\le2.51\cdot10^{-8}$, logo $|e_{ij}|\le\|\phi_i\|\,\|x_j-x_j^A\|\le5.51\cdot2.51\cdot10^{-8}$, e os dois fatores de $q$ têm módulo
+e $\|x_1-x_1^A\|\le2.51\cdot10^{-8}$ (\cref{app:correction}), logo $|e_{ij}|\le\|\phi_i\|\,\|x_j-x_j^A\|\le5.51\cdot2.51\cdot10^{-8}$, e os dois fatores de $q$ têm módulo
 $\ge1-10^{-6}$ em $\Re s\ge0$. Portanto $q$ não tem zeros em $\Re s\ge0$, e pelo \cref{lem:brauer}
 \begin{equation}\label{eq:brauer-count}
   N(L_A,\Omega_A)=N(\widetilde L_A,\Omega_A)+1,\qquad N(L_A,\Omega_B)=N(\widetilde L_A,\Omega_B),
@@ -147,31 +168,38 @@ Particione o espaço de coeficientes do setor A em
 Sejam $P_Z,P_J,P_{\mathrm{far}}$ as projeções coordenadas e $\widehat H_{ab}(s)=P_aH(s)P_b$. A referência é a
 família bloco-diagonal
 \[
-  R(s)=\operatorname{diag}\big(\widehat H_{ZZ}(s),\ \widehat H_{JJ}(s)\ (J\text{ janelas}),\ I_{\mathrm{far}}\big).
+  R(s)=\operatorname{diag}\big(R_Z(s),\ \widehat H_{JJ}(s)\ (J\text{ janelas}),\ I_{\mathrm{far}}\big),\qquad
+  R_Z(s)=W^{-1}(\mathsf A+s)W\,\big(P_Z(J+s)P_Z\big)^{-1}.
 \]
-Ela é analítica em $\Re s>-\mu$, e os seus zeros em $\Omega$ são os dos blocos. Nos certificados, o bloco
-finito é tomado um passo mais longe do operador: com $W$ a matriz diagonal dos pesos, $\widehat H_{ZZ}$ é
-trocado por $R_Z(s)=W^{-1}(\mathsf A+s)W\,(P_Z(J+s)P_Z)^{-1}$, onde $\mathsf A$ é a matriz gravada, em ponto flutuante,
-que aproxima $W\widetilde L_Z(0)W^{-1}$, construída a partir dos dados $\omega_A$ e dos vetores $x_j^A$ e tomada como
-matriz exata. A diferença $P_Z\widetilde LP_Z-W^{-1}\mathsf AW$, devida ao erro do fundo, aos vetores da deflação e
-ao arredondamento na montagem, é parte de $H-R$ e é cotada nas entradas abaixo.
+Aqui $W$ é a matriz diagonal dos pesos, e $\mathsf A$ é a matriz gravada, em ponto flutuante, que aproxima
+$W\widetilde L_Z(0)W^{-1}$, com $\widetilde L_Z(s)=P_Z\widetilde L(s)P_Z$. Ela é construída a partir dos dados $\omega_A$ e
+dos vetores $x_j^A$, e daqui em diante é tomada como uma matriz exata. Os blocos das janelas são os do próprio $H$; o bloco
+finito não é, porque queremos que os seus zeros sejam os autovalores de uma matriz que de fato temos. A família $R$ é
+analítica em $\Re s>-\mu$, e os seus zeros em $\Omega$ são os dos seus blocos.
 
 \begin{lemma}[O bloco finito]\label{lem:ZZ}
-$\widehat H_{ZZ}(s)=\widetilde L_Z(s)\,(P_Z(J+s)P_Z)^{-1}$, onde $\widetilde L_Z(s)=P_Z\widetilde L(s)P_Z$ é o
-truncamento $14016\times14016$. Em particular, os zeros de $\widehat H_{ZZ}$ em $\Omega$, com multiplicidades, são
-os pontos $s$ com $-s$ autovalor da matriz $\widetilde L_Z(0)$, contados com multiplicidade algébrica. O mesmo
-vale para $R_Z$, com $\mathsf A$ no lugar de $W\widetilde L_Z(0)W^{-1}$.
+Os zeros de $R_Z$ em $\Omega$, com multiplicidades, são os pontos $s$ com $-s$ autovalor de $\mathsf A$, contados com
+multiplicidade algébrica. Além disso,
+\[
+  \widehat H_{ZZ}(s)-R_Z(s)=\big(\widetilde L_Z(0)-W^{-1}\mathsf AW\big)\big(P_Z(J+s)P_Z\big)^{-1}.
+\]
 \end{lemma}
 
 \begin{proof}
 $J+s$ preserva o índice de Fourier e é triangular superior em $n$, de modo que a imagem de $P_Z$ é invariante por
-$J+s$ e por $Q_0(s)$: $Q_0(s)P_Z=P_ZQ_0(s)P_Z=(P_Z(J+s)P_Z)^{-1}$. Portanto
-$\widehat H_{ZZ}(s)=P_Z\widetilde L(s)Q_0(s)P_Z=P_Z\widetilde L(s)P_Z\,(P_Z(J+s)P_Z)^{-1}$, e o segundo fator é
-invertível e analítico em $\Re s>-\mu$.
+$J+s$ e por $Q_0(s)$: $Q_0(s)P_Z=P_ZQ_0(s)P_Z=(P_Z(J+s)P_Z)^{-1}$. Esse fator é invertível e analítico em $\Re s>-\mu$, o
+que dá a primeira afirmação. Ele também dá
+$\widehat H_{ZZ}(s)=P_Z\widetilde L(s)Q_0(s)P_Z=\widetilde L_Z(s)\,(P_Z(J+s)P_Z)^{-1}$, e
+$\widetilde L_Z(s)-W^{-1}(\mathsf A+s)W=\widetilde L_Z(0)-W^{-1}\mathsf AW$.
 \end{proof}
 
+A diferença do lema tem três origens: o erro do fundo, o dos vetores da deflação e o arredondamento na montagem de
+$\mathsf A$. Ela é parte da perturbação $H-R$ e é cotada junto com as outras entradas. Em particular, a contagem abaixo é uma
+contagem para $\mathsf A$; não precisamos de uma contagem separada para o truncamento exato $\widetilde L_Z$, nem a
+afirmamos.
+
 \emph{O critério de Perron.} Para verificar que $R+t(H-R)$ é invertível em $\partial\Omega$ para todo $t\in[0,1]$,
-usamos inversas aproximadas dos blocos diagonais, $V_Z(s)\approx\widehat H_{ZZ}(s)^{-1}$, $V_J\approx\widehat
+usamos inversas aproximadas dos blocos diagonais, $V_Z(s)\approx R_Z(s)^{-1}$, $V_J\approx\widehat
 H_{JJ}(c)^{-1}$ num centro fixo $c$, e $I$ para a parte distante, e cotamos todas as entradas dos blocos.
 
 \begin{lemma}[Critério de Perron]\label{lem:perron}
@@ -184,8 +212,9 @@ $\operatorname{diag}(\rho_i)+(n_{ij})$ é $<1$, então $R+tE$ é injetivo para t
 \begin{proof}
 Com $V=\operatorname{diag}(V_i)$, $V(R+tE)=I-\big((I-VR)-tVE\big)$. Na norma
 $\max_iw_i^{-1}\|x_i\|$, com $w$ um vetor de Perron positivo de uma matriz ligeiramente maior, o operador entre
-parênteses tem norma $\le\theta+\epsilon<1$, já que as normas dos seus blocos são cotadas entrada a entrada pela matriz acima
-(e são crescentes em $t$). Assim $V(R+tE)$ é invertível, e $R+tE$ é injetivo.
+parênteses tem norma $\le\theta+\epsilon<1$: pela desigualdade triangular, as normas dos seus blocos são cotadas entrada a
+entrada pela matriz não negativa $\operatorname{diag}(\rho_i)+t\,(n_{ij})$, que, para $0\le t\le1$, é cotada entrada a
+entrada por $\operatorname{diag}(\rho_i)+(n_{ij})$. Assim $V(R+tE)$ é invertível, e $R+tE$ é injetivo.
 \end{proof}
 
 Os níveis são $Z$, as janelas e a parte distante; esta é a cota de \emph{Perron em três níveis}. As entradas são
@@ -205,7 +234,7 @@ calculadas como segue (\cref{sec:computation}).
 
 \emph{Discos.} A cota do \cref{lem:perron} é tornada uniforme num disco em torno de cada ponto $p$ do contorno:
 a variação das entradas do nível $Z$ é controlada em primeira ordem por quantidades estruturadas calculadas com
-resoluções de Schur, e em segunda ordem pela cota do resolvente, usando que $\sigma_{\min}(\widetilde L_Z+s)$ é
+resoluções de Schur, e em segunda ordem pela cota do resolvente, usando que $\sigma_{\min}(\mathsf A+s)$ é
 $1$-Lipschitz em $s$. Para cada disco, o raio é escolhido por bissecção sobre uma estimativa de $\theta$ em ponto flutuante, com alvo $0.999$; as
 cotas racionais certificadas são então calculadas para o raio escolhido, e podem passar ligeiramente do alvo, desde que
 fiquem abaixo de $1$. O contorno de $\Omega_A$ é
@@ -221,8 +250,8 @@ e que $\widetilde L_A$ é invertível em $\partial\Omega_A\cup\partial\Omega_B$.
 
 \subsection{As janelas não têm zeros}\label{sec:counting-windows}
 
-O critério de Perron no contorno dá $N(\widetilde L,\Omega)=N(R,\Omega)=N(\widehat H_{ZZ},\Omega)+
-\sum_JN(\widehat H_{JJ},\Omega)$, mas não diz nada sobre zeros dos blocos das janelas dentro de $\Omega$.
+O critério de Perron no contorno dá $N(\widetilde L,\Omega)=N(R,\Omega)=N(R_Z,\Omega)+
+\sum_JN(\widehat H_{JJ},\Omega)$, mas não exclui zeros dos blocos das janelas dentro de $\Omega$.
 
 \begin{lemma}\label{lem:windows}
 Para toda janela $J$, $\widehat H_{JJ}(s)$ é invertível para todo $s\in\overline{\Omega_A}\cup\overline{\Omega_B}$.
@@ -256,8 +285,8 @@ Temos $\varepsilon_B\le\|\mathsf AU-UT\|_F/\sqrt{1-\|I-U^*U\|_F}$ com $\|\mathsf
 $\|I-U^*U\|_F\le1.31\cdot10^{-6}$, e $t(s)\le t_p/(1-rt_p)$ em cada disco, de modo que $\sup t\le559.2$ e
 $t\,\varepsilon_B\le0.0334$. A diagonal de $T$ tem exatamente duas entradas $-T_{ii}$ em $\Omega_A$, em
 $0.401025\ldots$ e $0.733180\ldots$, e exatamente uma em $\Omega_B$, em $0.0414194\ldots+0.5i$; a entrada mais próxima
-fora de $\Omega_A$ está à distância $0.168$ da sua fronteira. Portanto $N(\widehat H_{ZZ},\Omega_A)=2$ e
-$N(\widehat H_{ZZ},\Omega_B)=1$.
+fora de $\Omega_A$ está à distância $0.168$ da sua fronteira. Pelo \cref{lem:ZZ}, $N(R_Z,\Omega_A)=2$ e
+$N(R_Z,\Omega_B)=1$.
 
 \begin{proof}[Prova do \cref{thm:counts}~(ii)]
 Pelos \cref{lem:windows,lem:schur,lem:ZZ}, $N(R,\Omega_A)=2$ e $N(R,\Omega_B)=1$. Pela verificação de Perron nos

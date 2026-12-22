@@ -7,7 +7,8 @@ e encontrou, no limiar entre a dispersão e a formação de buraco negro, uma so
 marcantes~\cite{Choptuik1993}: ela é aproximada, em todas as famílias a um parâmetro de dados iniciais que foram evoluídas, quando o
 parâmetro é ajustado ao limiar; ela é discretamente autossimilar, reproduzindo-se em escalas cada vez menores com um período de eco
 $\Delta\approx3.44$; e, perto do limiar, a massa do buraco negro escala como $(p-p_*)^\gamma$ com um
-expoente universal $\gamma\approx0.37$. Esses \emph{fenômenos críticos} foram desde então encontrados em muitos modelos de matéria, e são
+expoente universal $\gamma\approx0.37$. Os resultados foram reproduzidos com um código independente~\cite{HamadeStewart1996}.
+Esses \emph{fenômenos críticos} foram desde então encontrados em muitos modelos de matéria, e são
 revisados em~\cite{GundlachMartinGarcia2007}. Para o sistema de Einstein--campo escalar esfericamente simétrico, Christodoulou provou que
 dados suficientemente pequenos se dispersam e dados suficientemente grandes formam superfícies aprisionadas~\cite{Christodoulou1986,
 Christodoulou1991,Christodoulou1993}.
@@ -17,7 +18,7 @@ fixo (no caso discretamente autossimilar, uma órbita periódica) da evolução 
 estável de codimensão um, que é o próprio limiar, e um \emph{único} modo instável, que cresce como
 $e^{\lambda T}$. Uma solução quase crítica fica perto da crítica até que o modo instável cresça até um
 tamanho fixo, e a análise dimensional dá então $\gamma=1/\lambda$, com uma modulação periódica no caso discretamente
-autossimilar. Gundlach calculou numericamente as perturbações da solução de Choptuik e encontrou exatamente um modo que cresce,
+autossimilar~\cite{Gundlach1997,HodPiran1997}. Gundlach calculou numericamente as perturbações da solução de Choptuik e encontrou exatamente um modo que cresce,
 com $\gamma=0.374\pm0.001$~\cite{Gundlach1997}, e Mart\'in-Garc\'ia e Gundlach encontraram numericamente que todas as
 perturbações não esféricas decaem~\cite{MartinGarciaGundlach1999}. Um ingrediente necessário desse quadro é que a
 solução crítica tenha exatamente um modo instável; é esse enunciado espectral que provamos, para perturbações
@@ -25,7 +26,8 @@ esfericamente simétricas.
 
 \subsection{Existência, e a questão espectral em aberto}
 
-A existência do espaço-tempo de Choptuik foi provada por Reiterer e Trubowitz~\cite{RT2019}, com um argumento
+Gundlach calculou o espaço-tempo de Choptuik diretamente, formulando-o como um problema de
+autovalor~\cite{Gundlach1995}. A sua existência foi provada por Reiterer e Trubowitz~\cite{RT2019}, com um argumento
 assistido por computador na tradição da prova de Lanford das conjecturas de Feigenbaum~\cite{Lanford1982}. Eles constroem uma
 solução analítica real e discretamente autossimilar numa vizinhança do cone de luz passado da singularidade, como
 ponto fixo de uma contração perto de dados numéricos de alta precisão, e determinam a sua constante de eco e um
@@ -37,7 +39,7 @@ Choptuik, que são relevantes para muitas das propriedades (conjecturadas) da so
 de partida para uma investigação rigorosa desse tipo. Isso seria interessante, porque os resultados numéricos atuais
 parecem inconclusivos'').
 
-Este artigo faz uma investigação desse tipo para perturbações esfericamente simétricas.
+Tratamos dessa questão para perturbações lineares esfericamente simétricas.
 
 \subsection{O resultado}
 
@@ -54,7 +56,7 @@ e através dele, e módulo gauge (calibre), o espaço-tempo de Choptuik tem exat
 \[
   \lambda\in[2.674040,\ 2.674115],\qquad 1/\lambda\in[0.373955,\ 0.373966].
 \]
-Mais precisamente, por classe de Floquet, o operador $L$ tem exatamente quatro raízes no semiplano $\Re s>0$, cada uma simples
+Mais precisamente, módulo a equivalência de Floquet, isto é, identificando $s$ com $s+\tfrac i2$, o operador $L$ tem exatamente quatro raízes no semiplano $\Re s>0$, cada uma simples
 e com um representante real: um modo de gauge, que é a translação do instante da singularidade; duas raízes cujos autovetores
 violam os vínculos; e o modo físico instável. No eixo imaginário, $L$ tem apenas a raiz $s=0$, a
 translação da fase. Se o cone de luz da singularidade é mantido fixo, o modo de gauge deixa de ser removido pelo
@@ -64,11 +66,11 @@ o instante da singularidade, e não a uma segunda instabilidade.
 
 O valor de $1/\lambda$ concorda com o expoente crítico medido e calculado; esta é uma conferência externa, já que
 a relação $\gamma=1/\lambda$ diz respeito à evolução não linear. O teorema é espectral: ele localiza as raízes de
-$L$ e identifica as físicas, mas não diz nada sobre o semigrupo da evolução linearizada nem sobre a dinâmica não
+$L$ e identifica as físicas, mas não descreve o semigrupo da evolução linearizada nem a dinâmica não
 linear. Ele trata apenas de perturbações esfericamente simétricas, na classe de regularidade enunciada acima. Essas
 limitações são discutidas na \cref{sec:discussion}.
 
-\subsection{Estratégia}
+\subsection{Estratégia}\label{sec:intro-strategy}
 
 A prova tem três partes.
 
@@ -99,24 +101,81 @@ $K$ é injetivo ali.
 Todos os cálculos são feitos em aritmética racional exata, em aritmética de bolas (\emph{ball arithmetic}), ou como
 cotas a posteriori sobre cálculos em ponto flutuante. Na aritmética de bolas, cada número real é representado por um
 centro $m$ e um raio $r$, isto é, pelo intervalo $[m-r,m+r]$, e cada operação devolve uma bola que contém o resultado
-exato. Eles levam alguns dias em computadores comuns.
+exato. O cálculo completo leva vários dias em computadores comuns.
 
-\subsection{O que há de novo}
+\subsection{Contribuições principais}\label{sec:intro-new}
 
-As ferramentas são clássicas; o que é novo é a sua combinação para este operador, e os resultados. O artigo transforma em
-teorema um quadro espectral que só era conhecido numericamente: ele dá uma contagem rigorosa dos modos instáveis do
-espaço-tempo de Choptuik; uma localização rigorosa da
-taxa de crescimento física; a classificação de todas as raízes com parte real positiva; e a passagem do problema
-geométrico ao operador, incluindo a completude do gauge. Os certificados, um programa de verificação que
-os refaz, os dados e um guia de reprodução estão disponíveis publicamente (\cref{sec:computation-data}).
+\emph{Resultados.} Um único modo físico que cresce é o ingrediente espectral da explicação dinâmica padrão de um limiar
+de codimensão um e da relação $\gamma=1/\lambda$. Para o espaço-tempo de Choptuik, ele tinha sido identificado
+numericamente: Gundlach calculou as perturbações esfericamente simétricas e encontrou exatamente um modo que
+cresce~\cite{Gundlach1997}. Reiterer e Trubowitz deixaram as perturbações em aberto; a observação deles, de que os
+resultados numéricos atuais parecem inconclusivos, refere-se a estudos de perturbações não
+esféricas~\cite{MartinGarciaGundlach1999,ChoptuikHirschmannLieblingPretorius2003}. Este artigo estabelece o ingrediente
+espectral de modo rigoroso, na classe de funções esfericamente simétricas do Teorema Principal: uma contagem rigorosa dos
+modos instáveis do espaço-tempo de Choptuik, uma localização rigorosa da taxa de crescimento $\lambda$, e a classificação
+dos modos de Floquet que crescem no sistema de evolução de~\cite{RT2019}. A classificação mostra que esse sistema de
+evolução, sem a imposição dos vínculos, tem mais dois modos que crescem, os quais violam os vínculos
+(\cref{sec:discussion-constraints}).
+
+\emph{Do problema geométrico ao operador.} A redução do problema geométrico à família de operadores $L(s)$ faz parte da
+prova e, até onde sabemos, não tinha sido feita antes: um resultado de completude global do gauge no domínio
+de~\cite{RT2019} (\cref{lem:gauge}), que usa que o cone de luz está dentro do domínio, e uma reconstrução explícita das
+perturbações nos dois sentidos (\cref{lem:R,lem:V}).
+
+\emph{Método.} A contagem se tornou viável em computadores comuns por causa de cinco escolhas de formulação, discutidas
+também na \cref{sec:discussion-method}.
+\begin{itemize}[leftmargin=*]
+\item \emph{Uma referência de dimensão finita.} Na versão para operadores do teorema de Rouch\'e, $L$ é comparado com uma
+  referência bloco-diagonal cujos zeros são os autovalores de uma matriz finita, de modo que só são necessárias cotas ao
+  longo do contorno. Uma abordagem anterior, que cotava separadamente a seção finita e o exterior, exigia truncamentos e
+  constantes fora de alcance sem computação de alto desempenho.
+\item \emph{Um espaço no qual o fundo age ponto a ponto.} Num espaço do toro, a imagem numérica do fundo se reduz a um
+  símbolo $7\times7$; isso baixou a cota de exclusão para parte real grande a $2.93$, contra $414$ com uma série de
+  Neumann direta e $10.92$ com majorantes bloco a bloco (\cref{lem:F3}).
+\item \emph{Um critério de Perron} para matrizes de normas de blocos, aplicado em três níveis (\cref{lem:perron}), em vez
+  da norma espectral de uma tal matriz.
+\item \emph{Uma deflação de posto dois} das duas raízes de gauge, que estão no contorno ou perto dele (\cref{lem:brauer}).
+\item \emph{Os vínculos por meio de $K$.} Na raiz física, mostra-se que os vínculos valem pela injetividade do operador
+  de propagação dos vínculos $K$ (\cref{prop:Kinj}), e não cotando-os nos espaços de raízes de $L$; num diagnóstico em
+  ponto flutuante, a inversa relevante é cerca de duas ordens de grandeza mais bem condicionada para $K$ do que para $L$.
+\end{itemize}
+As perturbações polares de grau dois, que contêm o modo não esférico menos amortecido encontrado numericamente, são o
+assunto de um preprint posterior~\cite{GoncalvesT3}; o que continua em aberto é discutido na
+\cref{sec:discussion-nonspherical}. Os certificados, um programa de verificação que os refaz, os dados e um guia de
+reprodução estão disponíveis publicamente (\cref{sec:computation-data}).
+
+\subsection{Trabalhos relacionados}\label{sec:intro-related}
+
+A análise espectral rigorosa de soluções autossimilares é um assunto ativo no estudo da explosão em tempo finito
+(\emph{blowup}) de equações de onda não lineares: foram provadas a estabilidade modal de aplicações de onda
+autossimilares~\cite{CostinDonningerGlogic2017} e a estabilidade de codimensão um de uma solução autossimilar explícita
+da equação de onda cúbica em sete dimensões espaciais~\cite{GlogicSchorkhuber2021}. Uma prova assistida por computador de
+explosão quase autossimilar foi dada para as equações de Boussinesq 2D e de Euler 3D axissimétricas com
+fronteira~\cite{ChenHou2022I,ChenHou2025}. Em sistemas dinâmicos, métodos assistidos por computador provaram a existência
+do atrator de Lorenz~\cite{Tucker2002} e deram resultados rigorosos sobre equações diferenciais parciais dissipativas,
+entre eles a dinâmica global num atrator~\cite{DayHiraokaMischaikowOgawa2005}, soluções estacionárias
+caóticas~\cite{vandenBergLessard2008} e órbitas periódicas hiperbólicas~\cite{ArioliKoch2010}; para panoramas,
+ver~\cite{vandenBergLessard2015,GomezSerrano2019}. Como na análise da explosão autossimilar, uma simetria das equações
+produz um modo que cresce e que não é uma instabilidade genuína; aqui ela é a translação do instante da singularidade. O
+que é específico deste problema é que as equações de Einstein têm uma liberdade de gauge de dimensão infinita e vínculos:
+é preciso mostrar que nenhum outro modo de gauge cresce (\cref{lem:gauge}), e o sistema de evolução de~\cite{RT2019} tem
+modos que crescem e violam os vínculos, os quais precisam ser excluídos (\cref{sec:discussion-constraints}).
+
+\subsection{Como ler este artigo}
+
+As \cref{sec:intro,sec:main,sec:discussion} dão uma visão geral do resultado, da sua interpretação física e das suas
+limitações; as definições precisas estão nas \cref{sec:setting,sec:physical}. A \cref{fig:structure} mostra como os
+enunciados dependem uns dos outros, e a \cref{fig:spectrum} mostra as quatro raízes. A prova ocupa as
+\cref{sec:physical,sec:counting,sec:roots}, e cada uma delas começa com um pequeno guia; a \cref{sec:computation}
+descreve o que nela é calculado, em que é preciso confiar e como reproduzi-la.
 
 \subsection{Organização}
 
 A \cref{sec:setting} recorda a formulação de~\cite{RT2019} e define $L$, $C$ e $K$. A \cref{sec:main} enuncia o
 Teorema Principal. A \cref{sec:physical} relaciona os modos físicos ao operador, a \cref{sec:counting} conta as raízes e
-a \cref{sec:roots} as identifica e completa a prova. A \cref{sec:computation} descreve os cálculos, a sua
-verificação e o uso de assistentes de IA, e a \cref{sec:discussion} discute as limitações e o problema não
-esférico. Os apêndices contêm as provas dos lemas estruturais, fórmulas explícitas e a lista dos certificados.
+a \cref{sec:roots} as identifica e completa a prova. A \cref{sec:computation} descreve os cálculos e a sua
+verificação, e a \cref{sec:discussion} discute as limitações e o problema não esférico. Os apêndices contêm as provas dos
+lemas estruturais, fórmulas explícitas e a lista dos certificados.
 
 \subsection{Terminologia}\label{sec:intro-terms}
 

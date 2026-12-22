@@ -4,6 +4,15 @@ By \cref{thm:counts}, $L_A$ has three roots in $\Omega_A$ and one in $\Omega_B$.
 them, proves that each is algebraically simple, and determines the behaviour of its eigenvector with respect to
 the constraints. Together with \cref{prop:physmult} this proves the Main Theorem (\cref{sec:roots-proof}).
 
+\emph{Guide to this section.} The count tells us how many roots there are, but not where they are, nor what their
+eigenvectors mean. We first show that a small disc around each of four numerical values contains exactly one root, and
+that this root is simple (\cref{prop:nk}); by the count there are no others. The four roots are then shown to be real
+(\cref{prop:real}) and are classified one by one. The root in the first disc is $\mu$, because we know its eigenvector
+exactly (\cref{prop:mu}). The eigenvectors at $\sK$ and $\sB$ violate the constraints, which only requires a lower
+bound for $\|C(s)h\|$ (\cref{prop:witness}). At $\sphys$ we need the opposite, $C(\sphys)h=0$, and no numerical bound can prove
+that a quantity is exactly zero. The identity $KC=ML$ replaces it: $C(\sphys)h$ is in the kernel of $K(\sphys)$,
+and that kernel is trivial (\cref{prop:Kinj}).
+
 \subsection{Bordered Newton--Kantorovich}\label{sec:roots-nk}
 
 Fix $c_0$ with $\Re c_0>-\mu$, let $Q_0=(J+c_0)^{-1}$, and let $\ell$ be a bounded functional. Eigenpairs
@@ -28,7 +37,8 @@ simple. $DF$ is a finite-rank perturbation of a Fredholm operator of index zero,
 equivalent to invertibility.
 \end{proof}
 
-We use the Newton--Kantorovich theorem in the following standard form~\cite{NakaoPlumWatanabe2019}. Let
+We use a Newton--Kantorovich type argument in the fixed-point form common in rigorous numerics~\cite{vandenBergLessard2015};
+since $F$ is quadratic, it reduces to the contraction mapping principle. Let
 $x_0=(y_0,\lambda_0)$ be an approximate zero and $\mathcal A$ an approximate inverse of $DF(x_0)$, and suppose, in
 some norm,
 \[
@@ -37,7 +47,11 @@ some norm,
 If $\mathcal A$ is injective (here it is invertible by construction) and $(1-\theta)^2>4Z_2Y$, then $T(x)=x-\mathcal AF(x)$ is a contraction of the ball $B(x_0,r)$,
 $r=\big(1-\theta-\sqrt{(1-\theta)^2-4Z_2Y}\big)/(2Z_2)$, so $F$ has a unique zero $x_*$ there, and
 $\|I-\mathcal A\,DF(x_*)\|<1$, so $DF(x_*)$ is invertible. Uniqueness holds in every ball $B(x_0,\rho)$ with
-$\theta+2Z_2\rho<1$.
+$\theta+2Z_2\rho<1$. Indeed, for $x\in B(x_0,\rho)$,
+$T(x)-x_0=-\mathcal AF(x_0)+(I-\mathcal A\,DF(x_0))(x-x_0)-\tfrac12\mathcal A\,D^2F[x-x_0,x-x_0]$ and
+$DT(x)=I-\mathcal A\,DF(x_0)-\mathcal A\,D^2F[x-x_0,\cdot\,]$, so $\|T(x)-x_0\|\le Y+\theta\rho+Z_2\rho^2$ and
+$\|DT(x)\|\le\theta+2Z_2\rho$; at $\rho=r$, the smaller root of $Z_2\rho^2-(1-\theta)\rho+Y$, the first bound equals $r$
+and the second equals $1-\sqrt{(1-\theta)^2-4Z_2Y}<1$.
 
 The norm is a weighted maximum of block norms over the same three levels as in \cref{sec:counting-reference}:
 the bordered finite box $Z'$ ($Z$ plus the bordering row and column), the $26$ windows, and the far part. The
@@ -50,26 +64,30 @@ $h_0$ is obtained by inverse iteration on the weighted matrix.
 For each line of the table, there is a unique zero $x_*=(y_*,\lambda_*)$ of $F$ in $B(x_0,r)$, and $\lambda_*$ is an
 algebraically simple root of $L_A$ with
 \begin{center}
-\begin{tabular}{@{}lllllll@{}}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lllllll@{}}
 \toprule
 root & $\lambda_0$ & $\theta$ & $Z_2$ & $Y$ & $r$ & $|\lambda_*-\lambda_0|\le$ \\
 \midrule
-$\mu$ & $\mu_A=0.16830707\ldots$ & $0.880173$ & $183.66$ & $6.60\cdot10^{-6}$ & $6.07\cdot10^{-5}$ & $2.82\cdot10^{-5}$ \\
-$\sK$ & $0.401024733$ & $0.839937$ & $42.97$ & $5.45\cdot10^{-5}$ & $3.79\cdot10^{-4}$ & $1.72\cdot10^{-4}$ \\
+$\mu$ & $\mu_A=0.16830707\ldots$ & $0.880173$ & $183.66$ & $6.60\cdot10^{-6}$ & $6.08\cdot10^{-5}$ & $2.82\cdot10^{-5}$ \\
+$\sK$ & $0.401024733$ & $0.839937$ & $42.97$ & $5.45\cdot10^{-5}$ & $3.80\cdot10^{-4}$ & $1.72\cdot10^{-4}$ \\
 $\sphys$ & $0.7331796596606924$ & $0.805722$ & $10.33$ & $4.19\cdot10^{-6}$ & $2.16\cdot10^{-5}$ & $1.0163\cdot10^{-5}$ \\
 $\sB+\frac i2$ & $0.0414194105346554+0.5i$ & $0.91153$ & $155.02$ & $5.97\cdot10^{-6}$ & $7.82\cdot10^{-5}$ & $3.68\cdot10^{-5}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-All quantities are rounded outward from the exact rational values in the certificate files: upward for $\theta$,
-$Z_2$, $Y$, $r$ and the error of $\lambda$. The values of $Z_2$ bound $\|\mathcal A\,D^2F\|$ itself, which is
+The certificate files contain exact rational values. In the table $\theta$, $Z_2$, $Y$ and the error of $\lambda$ are
+rounded upward, and so is $r$, by enough for the printed values to satisfy
+\[
+  (1-\theta)^2>4Z_2Y,\qquad Y+\theta r+Z_2r^2\le r,\qquad \theta+2Z_2r<1
+\]
+themselves, so that each line can be checked by hand. The values of $Z_2$ bound $\|\mathcal A\,D^2F\|$ itself, which is
 conservative by a factor two. The three roots in the first three lines are the three roots of $L_A$ in $\Omega_A$, and the last one is the root in
 $\Omega_B$.
 \end{proposition}
 
 \begin{proof}
-The Newton--Kantorovich conditions are verified with the quantities in the table (\cref{sec:computation}), and
-\cref{lem:bordered} gives simplicity. The intervals of the first three lines are pairwise disjoint and contained
+The Newton--Kantorovich conditions are verified in exact rational arithmetic with the unrounded certificate data
+(\cref{sec:computation}), and \cref{lem:bordered} gives simplicity. The intervals of the first three lines are pairwise disjoint and contained
 in $\Omega_A$, and each contains a simple root; since $N(L_A,\Omega_A)=3$, these are all the roots in $\Omega_A$.
 Likewise for $\Omega_B$, where $N(L_A,\Omega_B)=1$.
 \end{proof}
@@ -80,9 +98,12 @@ Likewise for $\Omega_B$, where $N(L_A,\Omega_B)=1$.
 $\mu$ is an algebraically simple root of $L_A$, and $\ker L_A(\mu)=\C\,g_*$, with $g_*=(1+Z)\omegabar$.
 \end{proposition}
 
+We know one zero of $F$ exactly, the one given by the gauge mode. It is enough to show that it lies in the ball in which
+\cref{prop:nk} gives a unique zero.
+
 \begin{proof}
 $L(\mu)g_*=0$ exactly (\cref{sec:physical-defs}), and $g_*$ lies in the domain, since $g_*-g_A$ is small in norm,
-where $g_A=(1+Z)\omega_A$ is computed from the data, and $J+\lambda_0$ is injective on the maximal domain. Normalize
+where $g_A=(1+Z_A)\omega_A$ is computed from the data, with $\mu_A$ in place of $\mu$ in $Z$, and $J+\lambda_0$ is injective on the maximal domain. Normalize
 $g_n=g_*/\ell(g_*)$ and let $x_g=(Q_0^{-1}g_n,\mu)$, an exact zero of $F$. We show that $x_g\in B(x_0,r)$ for the first
 line of \cref{prop:nk}; then $x_g=x_*$ by uniqueness, so the simple root found there is exactly $\mu$, with
 eigenvector $g_*$. From the eigenvalue equation,
@@ -90,10 +111,26 @@ eigenvector $g_*$. From the eigenvalue equation,
   y_g-y_0=-B(g_n-h_0)-L(\lambda_0)h_0+(\lambda_0-\mu)g_n-\delta\mu\,J_1(g_n-h_0),
 \]
 where $\delta\mu=\mu-\mu_A$ and $J_1$ is the derivative of $J$ in $\mu$. The terms are bounded by
-$\|g_*-g_A\|\le2.51\cdot10^{-8}$, which uses the published bounds of~\cite{RT2019} on the difference between
-$\omegabar$ and the data together with a bound on $(1+Z)$ of the correction, and by the computed residual
+$\|g_*-g_A\|\le2.51\cdot10^{-8}$, which is proved in \cref{app:correction} from the published bounds of~\cite{RT2019} and
+\cref{lem:correction}, and by the computed residual
 $\|L(\lambda_0)h_0\|\le3.76\cdot10^{-6}$. The result is $\|x_g-x_0\|\le1.82\cdot10^{-5}$, inside the ball $B(x_0,\rho)$, $\rho=3.26\cdot10^{-4}$, on which
 $\theta+2Z_2\rho<1$ and the zero of $F$ is unique.
+\end{proof}
+
+\subsection{Reality}\label{sec:roots-reality}
+
+\begin{proposition}\label{prop:real}
+$\sK$, $\sphys$ are real, and $\Im(\sB+\tfrac i2)=\tfrac12$, i.e.\ the root $\sB$ of $L$ is real.
+\end{proposition}
+
+\begin{proof}
+In the realization $\Yp$, the conjugation $h_{mn}\mapsto\overline{h_{-m,-n}}$ is an isometry, and
+$\overline{L_A(\bar s)}=L_A(s)$ in the sense of \cref{sec:setting-sectors}; so the roots of $L_A$ in $\Yp$, with
+multiplicities, are symmetric under $s\mapsto\bar s$, and those in the B band under $s\mapsto\bar s+i$. By
+\cref{lem:Lreal} the same holds in the torus realization for $|s|\le3.1$. In $\Omega_A$ the roots are $\mu,\sK,\sphys$,
+with $\sK$ and $\sphys$ in discs of radius $<2\cdot10^{-4}$ about real centres; the conjugate of $\sK$ is a root in the
+same disc, hence equal to $\sK$, and likewise for $\sphys$. In $\Omega_B$ there is a single root, so it is fixed by
+$s\mapsto\bar s+i$, whose fixed set is $\Im s=\tfrac12$.
 \end{proof}
 
 \subsection{Roots that violate the constraints}\label{sec:roots-witness}
@@ -138,10 +175,12 @@ The region is covered by three certificates.
   levels (a finite box, two shells and the far part) and a Perron root $\le0.99612$; the cover is checked in rational
   arithmetic by a quadtree.
 \item The disc $|s-0.401|\le0.05$: an operator Rouch\'e argument on its boundary circle, as in
-  \cref{sec:counting-reference}, with reference $\operatorname{diag}(\widehat H_{ZZ}(s),I,I,I)$ on a box
-  $Z=20\times80$ and Perron roots $\le0.8126$ on $16$ tiles covering the circle (the signed norm is not symmetric
+  \cref{sec:counting-reference}, for the family $K(s)Q_0(c)$ with $c=0.401$ fixed. The reference is
+  $\operatorname{diag}(R_Z^K(s),I,I,I)$, where $R_Z^K$ is the block of this family on a box $Z=20\times80$, computed
+  with $\mu_A$ and with the truncated data in place of the exact background; as before, the difference is part of the
+  perturbation. The Perron roots are $\le0.8126$ on $16$ tiles covering the circle (the signed norm is not symmetric
   under conjugation, so the whole circle is covered). The finite reference is counted by a bordered scalar
-  Rouch\'e argument: the truncation has exactly one eigenvalue in the disc, simple, near $0.4010247311$.
+  Rouch\'e argument: $R_Z^K$ has exactly one zero in the disc, simple, near $0.4010247311$.
 \end{itemize}
 \end{proof}
 
@@ -153,25 +192,10 @@ $\sK'=\sK$, and the eigenvector of $L$ at $\sphys$ satisfies $C(\sphys)h=0$.
 The eigenvectors of \cref{prop:nk} are computed in the torus space; since $|\sK|,|\sphys|\le3.1$, they lie in the
 domain of $L$ in $\Yp$ by \cref{lem:Lreal}, so \cref{lem:KCML} applies to them with $(a,b)=(65/64,5/4)$ and
 $(a',b')=(129/128,9/8)$. By \cref{prop:witness}, $C(\sK)h_*\neq0$, and $K(\sK)C(\sK)h_*=M(\sK)L(\sK)h_*=0$, so $\sK$ is
-a root of $K$ in the region of \cref{prop:Kinj}; hence $\sK=\sK'$. Since $\sphys$ is real and $|\sphys-0.401|>0.33$,
+a root of $K$; it is real (\cref{prop:real}), so it lies in the region of \cref{prop:Kinj}, and hence $\sK=\sK'$. Since $\sphys$ is
+also real and $|\sphys-0.401|>0.33$,
 $K(\sphys)$ is injective, so $C(\sphys)h=0$ for the eigenvector $h$. Here $C(\sphys)h$ lies in the domain of $K$ in $Y^\sharp(129/128,9/8)\subset\mathbb T^\sharp(129/128,9/8)$, where
 \cref{prop:Kinj} applies (\cref{app:KCML}).
-\end{proof}
-
-\subsection{Reality}\label{sec:roots-reality}
-
-\begin{proposition}\label{prop:real}
-$\sK$, $\sphys$ are real, and $\Im(\sB+\tfrac i2)=\tfrac12$, i.e.\ the root $\sB$ of $L$ is real.
-\end{proposition}
-
-\begin{proof}
-In the realization $\Yp$, the conjugation $h_{mn}\mapsto\overline{h_{-m,-n}}$ is an isometry, and
-$\overline{L_A(\bar s)}=L_A(s)$ in the sense of \cref{sec:setting-sectors}; so the roots of $L_A$ in $\Yp$, with
-multiplicities, are symmetric under $s\mapsto\bar s$, and those in the B band under $s\mapsto\bar s+i$. By
-\cref{lem:Lreal} the same holds in the torus realization for $|s|\le3.1$. In $\Omega_A$ the roots are $\mu,\sK,\sphys$,
-with $\sK$ and $\sphys$ in discs of radius $<2\cdot10^{-4}$ about real centres; the conjugate of $\sK$ is a root in the
-same disc, hence equal to $\sK$, and likewise for $\sphys$. In $\Omega_B$ there is a single root, so it is fixed by
-$s\mapsto\bar s+i$, whose fixed set is $\Im s=\tfrac12$.
 \end{proof}
 
 \subsection{Proof of the Main Theorem}\label{sec:roots-proof}

@@ -33,8 +33,10 @@ perturbations only.
 
 **Preprint:** E. A. Gonçalves, *Exactly one unstable mode: a computer-assisted spectral count for Choptuik's
 critical spacetime under spherically symmetric perturbations*, Zenodo,
-DOI [10.5281/zenodo.23251929](https://doi.org/10.5281/zenodo.23251929) (all versions; version 2, October 2026, also
-contains a Portuguese translation). The LaTeX source is in [`paper/`](paper/)
+DOI [10.5281/zenodo.23251929](https://doi.org/10.5281/zenodo.23251929) (all versions; since version 2 it also
+contains a Portuguese translation). Version 3 (December 2026) corrects the bound of one operator norm and revises the
+text; it corresponds to the tag `v3-correcao-sgamma1` ([`docs/CORRECAO_SGAMMA1.md`](docs/CORRECAO_SGAMMA1.md), in
+Portuguese). The LaTeX source is in [`paper/`](paper/)
 (`pdflatex main && bibtex main && pdflatex main && pdflatex main`; the translation is `main_pt.tex`). The large data files are on Zenodo,
 DOI [10.5281/zenodo.23222363](https://doi.org/10.5281/zenodo.23222363).
 
@@ -121,8 +123,9 @@ modelo, com contexto limpo, snapshot sha256 e artefato por alegação, inclusive
 inteiro, em [`.codex-runs/`](.codex-runs/). Nenhuma quebrou um resultado. Não substituem a revisão por pares.
 
 **O artigo** foi publicado como preprint no Zenodo, DOI
-[10.5281/zenodo.23251929](https://doi.org/10.5281/zenodo.23251929) (todas as versões). A versão 2 traz também a
-tradução para o português. O fonte LaTeX está em [`paper/`](paper/): `pdflatex main && bibtex main && pdflatex main && pdflatex main`
+[10.5281/zenodo.23251929](https://doi.org/10.5281/zenodo.23251929) (todas as versões). Desde a versão 2 ele traz também a
+tradução para o português. A versão 3 (dezembro de 2026) corrige a cota de uma norma de operador e revisa o texto; ela
+corresponde à tag `v3-correcao-sgamma1` ([`docs/CORRECAO_SGAMMA1.md`](docs/CORRECAO_SGAMMA1.md)). O fonte LaTeX está em [`paper/`](paper/): `pdflatex main && bibtex main && pdflatex main && pdflatex main`
 (a tradução é `main_pt.tex`).
 
 ### Como verificar

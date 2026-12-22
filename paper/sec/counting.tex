@@ -9,6 +9,16 @@ $\mathbb T(65/64,5/4)$ of $L_A$ and, for $K$, the sharp torus $\mathbb T^\sharp(
 for the A and B bands of \cref{sec:setting-sectors}, truncated at $\Re s=3$, and $N(L,\Omega)$ for the
 number of roots in $\Omega$ counted with algebraic multiplicity.
 
+\emph{Guide to this section.} Counting the roots of $L$ in a half plane takes three steps. We first confine them to a
+bounded region: this is part~(i) of \cref{thm:counts}, and it follows from a bound on the numerical range. We then
+compare $L$, on the boundary of that region, with a simpler family that has the same number of zeros; this is the
+operator form of Rouch\'e's theorem. Finally we count the zeros of the simpler family, which come from one matrix
+(\cref{lem:schur}), since its other blocks have none (\cref{lem:windows}). The comparison comes down to a single
+inequality, $\theta<1$ at every point of the boundary, where $\theta$ is the spectral radius of a small nonnegative
+matrix (\cref{lem:perron}); the purpose of the computations is to bound the entries of that matrix. The two roots that
+we know exactly, $0$ and $\mu$, would make this comparison impossible or very expensive, because $0$ lies on the
+boundary and $\mu$ is close to it. They are removed first (\cref{lem:brauer}) and added back at the end.
+
 \begin{theorem}[Counts]\label{thm:counts}
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
 \item $L(s)$ is invertible for $\Re s>2.9261$ and $K(s)$ is invertible for $\Re s>1.765$, for all $\Im s$.
@@ -77,16 +87,28 @@ index zero (\cref{prop:fredholm}), it is invertible. The argument for $K$ is the
 \end{proof}
 
 The bound $2.9261$ should be compared with the largest root, $\sphys\approx0.733$: the exclusion is not sharp,
-which is why the rectangles $\Omega_A,\Omega_B$ extend to $\Re s=3$. Before the symbol was used, block-by-block
-majorants gave a bound larger by two orders of magnitude.
+which is why the rectangles $\Omega_A,\Omega_B$ extend to $\Re s=3$. Before the symbol was used, a crude Neumann
+series gave the bound $414$, and block-by-block majorants gave $10.92$.
 
 \subsection{Rouch\'e's theorem for operator families, and deflation}\label{sec:counting-rouche}
 
-We use the operator version of Rouch\'e's theorem of Gohberg and Sigal~\cite{GohbergSigal1971}, in its
-homotopy form. Let $\Omega$ be a bounded domain with piecewise smooth boundary, and $H,R$ analytic families of
-Fredholm operators of index zero on a neighbourhood of $\overline\Omega$. Suppose moreover that $H-R$ is compact. If
+We use the operator version of Rouch\'e's theorem of Gohberg and Sigal~\cite[Theorem~2.2]{GohbergSigal1971}, in
+the following homotopy form. Let $\Omega$ be a bounded domain whose boundary is a simple closed piecewise smooth
+curve, and $H,R$ analytic families of
+Fredholm operators of index zero on a connected neighbourhood of $\overline\Omega$. Suppose moreover that $H-R$ is compact. If
 $R+t(H-R)$ is invertible on $\partial\Omega$ for every $t\in[0,1]$, then $H$ and $R$ have the same number of zeros in $\Omega$, counted with
 algebraic multiplicity. A sufficient condition is $\|R(s)^{-1}(H(s)-R(s))\|<1$ on $\partial\Omega$.
+\begin{proof}
+Put $A_t=R+t(H-R)$. Each $A_t$ is analytic with Fredholm values of index zero and is invertible on $\partial\Omega$;
+by the analytic Fredholm theorem it is invertible on $\overline\Omega$ except at finitely many points, where its inverse
+has a pole with finite-rank principal part, so $A_t$ is normal with respect to $\partial\Omega$ in the sense
+of~\cite{GohbergSigal1971}. By continuity, $\|A_t(s)^{-1}\|\le M$ for $(t,s)\in[0,1]\times\partial\Omega$. If
+$|t'-t|\,M\max_{\partial\Omega}\|H-R\|<1$, then $\|A_t^{-1}(A_{t'}-A_t)\|<1$ on $\partial\Omega$, and
+\cite[Theorem~2.2]{GohbergSigal1971}, with $A=A_t$ and $S=A_{t'}-A_t$, shows that $A_t$ and $A_{t'}$ have the same
+number of zeros in $\Omega$. Finitely many such steps lead from $t=0$ to $t=1$. Finally, if
+$\|R^{-1}(H-R)\|<1$ on $\partial\Omega$, then $A_t=R\,(I+tR^{-1}(H-R))$ is invertible on $\partial\Omega$ for every
+$t\in[0,1]$.
+\end{proof}
 
 \emph{Normalization.} The free part $J+s$ is triangular in the Chebyshev index within each Fourier mode, with
 diagonal $\mu(n+1)+s+im/2$, so $Q_0(s):=(J+s)^{-1}$ is analytic and invertible in $\Re s>-\mu$. The family
@@ -126,7 +148,7 @@ $e_{ij}=\phi_i^*(x_j-x_j^A)$,
   q(s)=(s+1+e_{00})\big(s-\mu+\delta_1(1+e_{11})\big)-\delta_0\delta_1e_{01}e_{10},
 \]
 so the two deflated roots move to approximately $-1$. The errors satisfy $\|P_Z(x_0-x_0^A)\|\le1.5\cdot10^{-9}$
-and $\|x_1-x_1^A\|\le2.51\cdot10^{-8}$, so $|e_{ij}|\le\|\phi_i\|\,\|x_j-x_j^A\|\le5.51\cdot2.51\cdot10^{-8}$, and both factors of $q$ have modulus
+and $\|x_1-x_1^A\|\le2.51\cdot10^{-8}$ (\cref{app:correction}), so $|e_{ij}|\le\|\phi_i\|\,\|x_j-x_j^A\|\le5.51\cdot2.51\cdot10^{-8}$, and both factors of $q$ have modulus
 $\ge1-10^{-6}$ in $\Re s\ge0$. Hence $q$ has no zeros in $\Re s\ge0$, and by \cref{lem:brauer}
 \begin{equation}\label{eq:brauer-count}
   N(L_A,\Omega_A)=N(\widetilde L_A,\Omega_A)+1,\qquad N(L_A,\Omega_B)=N(\widetilde L_A,\Omega_B),
@@ -147,31 +169,38 @@ Partition the coefficient space of sector A into
 Let $P_Z,P_J,P_{\mathrm{far}}$ be the coordinate projections and $\widehat H_{ab}(s)=P_aH(s)P_b$. The reference is the
 block-diagonal family
 \[
-  R(s)=\operatorname{diag}\big(\widehat H_{ZZ}(s),\ \widehat H_{JJ}(s)\ (J\text{ windows}),\ I_{\mathrm{far}}\big).
+  R(s)=\operatorname{diag}\big(R_Z(s),\ \widehat H_{JJ}(s)\ (J\text{ windows}),\ I_{\mathrm{far}}\big),\qquad
+  R_Z(s)=W^{-1}(\mathsf A+s)W\,\big(P_Z(J+s)P_Z\big)^{-1}.
 \]
-It is analytic in $\Re s>-\mu$, and its zeros in $\Omega$ are those of the blocks. In the certificates the finite
-block is taken one step further from the operator: with $W$ the diagonal matrix of the weights, $\widehat H_{ZZ}$ is
-replaced by $R_Z(s)=W^{-1}(\mathsf A+s)W\,(P_Z(J+s)P_Z)^{-1}$, where $\mathsf A$ is the stored floating-point matrix that
-approximates $W\widetilde L_Z(0)W^{-1}$, built from the data $\omega_A$ and the vectors $x_j^A$ and taken as an exact
-matrix. The difference $P_Z\widetilde LP_Z-W^{-1}\mathsf AW$, due to the background error, the deflation vectors and
-the rounding in the assembly, is part of $H-R$ and is bounded in the entries below.
+Here $W$ is the diagonal matrix of the weights, and $\mathsf A$ is the stored floating-point matrix that approximates
+$W\widetilde L_Z(0)W^{-1}$, with $\widetilde L_Z(s)=P_Z\widetilde L(s)P_Z$. It is built from the data $\omega_A$ and the
+vectors $x_j^A$, and from here on it is taken as an exact matrix. The window blocks are those of $H$ itself; the finite
+block is not, because we want its zeros to be the eigenvalues of a matrix that we actually have. The family $R$ is
+analytic in $\Re s>-\mu$, and its zeros in $\Omega$ are those of its blocks.
 
 \begin{lemma}[The finite block]\label{lem:ZZ}
-$\widehat H_{ZZ}(s)=\widetilde L_Z(s)\,(P_Z(J+s)P_Z)^{-1}$, where $\widetilde L_Z(s)=P_Z\widetilde L(s)P_Z$ is the
-$14016\times14016$ truncation. In particular the zeros of $\widehat H_{ZZ}$ in $\Omega$, with multiplicities, are
-the points $s$ with $-s$ an eigenvalue of the matrix $\widetilde L_Z(0)$, counted with algebraic multiplicity. The same
-holds for $R_Z$, with $\mathsf A$ in place of $W\widetilde L_Z(0)W^{-1}$.
+The zeros of $R_Z$ in $\Omega$, with multiplicities, are the points $s$ with $-s$ an eigenvalue of $\mathsf A$, counted
+with algebraic multiplicity. Moreover
+\[
+  \widehat H_{ZZ}(s)-R_Z(s)=\big(\widetilde L_Z(0)-W^{-1}\mathsf AW\big)\big(P_Z(J+s)P_Z\big)^{-1}.
+\]
 \end{lemma}
 
 \begin{proof}
 $J+s$ preserves the Fourier index and is upper triangular in $n$, so the range of $P_Z$ is invariant under
-$J+s$ and under $Q_0(s)$: $Q_0(s)P_Z=P_ZQ_0(s)P_Z=(P_Z(J+s)P_Z)^{-1}$. Hence
-$\widehat H_{ZZ}(s)=P_Z\widetilde L(s)Q_0(s)P_Z=P_Z\widetilde L(s)P_Z\,(P_Z(J+s)P_Z)^{-1}$, and the second factor is
-invertible and analytic in $\Re s>-\mu$.
+$J+s$ and under $Q_0(s)$: $Q_0(s)P_Z=P_ZQ_0(s)P_Z=(P_Z(J+s)P_Z)^{-1}$. This factor is invertible and analytic in
+$\Re s>-\mu$, which gives the first statement. It also gives
+$\widehat H_{ZZ}(s)=P_Z\widetilde L(s)Q_0(s)P_Z=\widetilde L_Z(s)\,(P_Z(J+s)P_Z)^{-1}$, and
+$\widetilde L_Z(s)-W^{-1}(\mathsf A+s)W=\widetilde L_Z(0)-W^{-1}\mathsf AW$.
 \end{proof}
 
+The difference in the lemma has three sources: the error of the background, that of the deflation vectors, and the
+rounding in the assembly of $\mathsf A$. It is part of the perturbation $H-R$ and is bounded together with its other entries. In
+particular, the count below is a count for $\mathsf A$; we do not need, and do not claim, a separate count for the
+exact truncation $\widetilde L_Z$.
+
 \emph{The Perron criterion.} To verify that $R+t(H-R)$ is invertible on $\partial\Omega$ for all $t\in[0,1]$, we
-use approximate inverses of the diagonal blocks, $V_Z(s)\approx\widehat H_{ZZ}(s)^{-1}$, $V_J\approx\widehat
+use approximate inverses of the diagonal blocks, $V_Z(s)\approx R_Z(s)^{-1}$, $V_J\approx\widehat
 H_{JJ}(c)^{-1}$ at a fixed centre $c$, and $I$ for the far part, and bound all block entries.
 
 \begin{lemma}[Perron criterion]\label{lem:perron}
@@ -184,8 +213,9 @@ index zero, it is invertible.
 \begin{proof}
 With $V=\operatorname{diag}(V_i)$, $V(R+tE)=I-\big((I-VR)-tVE\big)$. In the norm
 $\max_iw_i^{-1}\|x_i\|$, with $w$ a positive Perron vector of a slightly larger matrix, the operator in
-parentheses has norm $\le\theta+\epsilon<1$, since its block norms are entrywise bounded by the matrix above
-(and are increasing in $t$). So $V(R+tE)$ is invertible, and $R+tE$ is injective.
+parentheses has norm $\le\theta+\epsilon<1$: by the triangle inequality its block norms are bounded entrywise by the
+nonnegative matrix $\operatorname{diag}(\rho_i)+t\,(n_{ij})$, which for $0\le t\le1$ is itself bounded entrywise by
+$\operatorname{diag}(\rho_i)+(n_{ij})$. So $V(R+tE)$ is invertible, and $R+tE$ is injective.
 \end{proof}
 
 The levels are $Z$, the windows and the far part; this is the \emph{three-level Perron} bound. The entries are
@@ -205,7 +235,7 @@ computed as follows (\cref{sec:computation}).
 
 \emph{Discs.} The bound of \cref{lem:perron} is made uniform on a disc around each point $p$ of the contour:
 the variation of the level-$Z$ entries is controlled to first order by structured quantities computed by Schur
-solves, and to second order by the resolvent bound, using that $\sigma_{\min}(\widetilde L_Z+s)$ is
+solves, and to second order by the resolvent bound, using that $\sigma_{\min}(\mathsf A+s)$ is
 $1$-Lipschitz in $s$. For each disc the radius is chosen by bisection on a floating-point estimate of $\theta$, with target $0.999$; the
 certified rational bounds are then computed for the chosen radius, and may exceed the target slightly, as long as they
 stay below $1$. The contour of $\Omega_A$ is
@@ -221,8 +251,8 @@ and that $\widetilde L_A$ is invertible on $\partial\Omega_A\cup\partial\Omega_B
 
 \subsection{The windows have no zeros}\label{sec:counting-windows}
 
-The Perron criterion on the contour gives $N(\widetilde L,\Omega)=N(R,\Omega)=N(\widehat H_{ZZ},\Omega)+
-\sum_JN(\widehat H_{JJ},\Omega)$, but says nothing about zeros of the window blocks inside $\Omega$.
+The Perron criterion on the contour gives $N(\widetilde L,\Omega)=N(R,\Omega)=N(R_Z,\Omega)+
+\sum_JN(\widehat H_{JJ},\Omega)$, but it does not exclude zeros of the window blocks inside $\Omega$.
 
 \begin{lemma}\label{lem:windows}
 For every window $J$, $\widehat H_{JJ}(s)$ is invertible for all $s\in\overline{\Omega_A}\cup\overline{\Omega_B}$.
@@ -256,8 +286,8 @@ We have $\varepsilon_B\le\|\mathsf AU-UT\|_F/\sqrt{1-\|I-U^*U\|_F}$ with $\|\mat
 $\|I-U^*U\|_F\le1.31\cdot10^{-6}$, and $t(s)\le t_p/(1-rt_p)$ on each disc, so $\sup t\le559.2$ and
 $t\,\varepsilon_B\le0.0334$. The diagonal of $T$ has exactly two entries $-T_{ii}$ in $\Omega_A$, at
 $0.401025\ldots$ and $0.733180\ldots$, and exactly one in $\Omega_B$, at $0.0414194\ldots+0.5i$; the nearest
-entry outside $\Omega_A$ is at distance $0.168$ from its boundary. Hence $N(\widehat H_{ZZ},\Omega_A)=2$ and
-$N(\widehat H_{ZZ},\Omega_B)=1$.
+entry outside $\Omega_A$ is at distance $0.168$ from its boundary. By \cref{lem:ZZ}, $N(R_Z,\Omega_A)=2$ and
+$N(R_Z,\Omega_B)=1$.
 
 \begin{proof}[Proof of \cref{thm:counts}~(ii)]
 By \cref{lem:windows,lem:schur,lem:ZZ}, $N(R,\Omega_A)=2$ and $N(R,\Omega_B)=1$. By the Perron verification on the

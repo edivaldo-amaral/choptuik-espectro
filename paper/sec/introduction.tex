@@ -7,8 +7,9 @@ and found, at the threshold between dispersion and black hole formation, a unive
 features~\cite{Choptuik1993}: it is approached, in all the one-parameter families of initial data that were evolved, when the
 parameter is tuned to the threshold; it is discretely self-similar, reproducing itself on smaller and smaller scales with an echoing period
 $\Delta\approx3.44$; and near the threshold the mass of the black hole scales like $(p-p_*)^\gamma$ with a universal
-exponent $\gamma\approx0.37$. These \emph{critical phenomena} have since been found in many matter models, and are
-reviewed in~\cite{GundlachMartinGarcia2007}. For the spherically symmetric Einstein--scalar field system, Christodoulou proved that
+exponent $\gamma\approx0.37$. The results were reproduced with an independent code~\cite{HamadeStewart1996}. Such
+\emph{critical phenomena} have since been found in many matter models; they are reviewed
+in~\cite{GundlachMartinGarcia2007}. For the spherically symmetric Einstein--scalar field system, Christodoulou proved that
 sufficiently small data disperse and sufficiently large data form trapped surfaces~\cite{Christodoulou1986,
 Christodoulou1991,Christodoulou1993}.
 
@@ -17,7 +18,7 @@ point (in the discretely self-similar case, a periodic orbit) of the evolution i
 manifold of codimension one, which is the threshold itself, and a \emph{single} unstable mode, growing like
 $e^{\lambda T}$. A near-critical solution stays close to the critical one until the unstable mode has grown to a
 fixed size, and dimensional analysis then gives $\gamma=1/\lambda$, with a periodic modulation in the discretely
-self-similar case. Gundlach computed the perturbations of Choptuik's solution numerically and found exactly one growing mode,
+self-similar case~\cite{Gundlach1997,HodPiran1997}. Gundlach computed the perturbations of Choptuik's solution numerically and found exactly one growing mode,
 with $\gamma=0.374\pm0.001$~\cite{Gundlach1997}, and Mart\'in-Garc\'ia and Gundlach found numerically that all
 nonspherical perturbations decay~\cite{MartinGarciaGundlach1999}. A necessary ingredient of this picture is that the
 critical solution has exactly one unstable mode; it is this spectral statement that we prove, for spherically
@@ -25,7 +26,8 @@ symmetric perturbations.
 
 \subsection{Existence, and the open spectral question}
 
-The existence of Choptuik's spacetime was proved by Reiterer and Trubowitz~\cite{RT2019}, with a computer-assisted
+Gundlach computed Choptuik's spacetime directly, by posing it as an eigenvalue problem~\cite{Gundlach1995}. Its
+existence was proved by Reiterer and Trubowitz~\cite{RT2019}, with a computer-assisted
 argument in the tradition of Lanford's proof of the Feigenbaum conjectures~\cite{Lanford1982}. They construct a
 real analytic, discretely self-similar solution on a neighbourhood of the past light cone of the singularity, as
 the fixed point of a contraction near high-precision numerical data, and determine its echoing constant and a
@@ -34,7 +36,7 @@ Choptuik spacetime, that are relevant for many of the (conjectured) properties o
 the starting point for a rigorous investigation of this kind. This would be interesting, because current
 numerical results seem to be inconclusive''~\cite[\S1]{RT2019}.
 
-This paper carries out such an investigation for spherically symmetric perturbations.
+We address this question for spherically symmetric linear perturbations.
 
 \subsection{The result}
 
@@ -51,7 +53,7 @@ and across the light cone, and modulo gauge, Choptuik's spacetime has exactly on
 \[
   \lambda\in[2.674040,\ 2.674115],\qquad 1/\lambda\in[0.373955,\ 0.373966].
 \]
-More precisely, per Floquet class the operator $L$ has exactly four roots in the half plane $\Re s>0$, each simple
+More precisely, modulo Floquet equivalence, that is, identifying $s$ with $s+\tfrac i2$, the operator $L$ has exactly four roots in the half plane $\Re s>0$, each simple
 and with a real representative: a gauge mode, which is the translation of the time of the singularity; two roots whose eigenvectors
 violate the constraints; and the physical unstable mode. On the imaginary axis, $L$ has only the root $s=0$, the
 translation of the phase. If the light cone of the singularity is held fixed, the gauge mode is no longer removed by the
@@ -61,11 +63,11 @@ the time of the singularity, not to a second instability.
 
 The value of $1/\lambda$ agrees with the measured and computed critical exponent; this is an external check, since
 the relation $\gamma=1/\lambda$ concerns the nonlinear evolution. The theorem is spectral: it locates the roots of
-$L$ and identifies the physical ones, but says nothing about the linearized evolution semigroup or the nonlinear
+$L$ and identifies the physical ones, but it does not describe the linearized evolution semigroup or the nonlinear
 dynamics. It concerns spherically symmetric perturbations only, in the regularity class stated above. These
 limitations are discussed in \cref{sec:discussion}.
 
-\subsection{Strategy}
+\subsection{Strategy}\label{sec:intro-strategy}
 
 The proof has three parts.
 
@@ -92,21 +94,79 @@ identity $KC=ML$ propagates the constraints, and a separate certificate shows th
 operator $K$ is injective there.
 
 All the computations are done in exact rational arithmetic, in ball arithmetic, or as a posteriori bounds on
-floating-point computations. They take a few days on ordinary computers.
+floating-point computations. The full computation takes several days on ordinary computers.
 
-\subsection{What is new}
+\subsection{Main contributions}\label{sec:intro-new}
 
-The tools are classical; what is new is their combination for this operator, and the results. The paper turns into a
-theorem a spectral picture that was known only numerically: it gives a rigorous count of the unstable modes of
-Choptuik's spacetime; a rigorous enclosure of the
-physical growth rate; the classification of all the roots with positive real part; and the passage from the geometric
-problem to the operator, including the completeness of the gauge. The certificates, a verification program that
-re-checks them, the data and a reproduction guide are publicly available (\cref{sec:computation-data}).
+\emph{Results.} A single growing physical mode is the spectral input to the standard dynamical explanation of a
+codimension-one threshold and of the relation $\gamma=1/\lambda$. For Choptuik's spacetime it had been identified
+numerically: Gundlach computed the spherically symmetric perturbations and found exactly one growing
+mode~\cite{Gundlach1997}. Reiterer and Trubowitz left the perturbations open; their remark that current numerical
+results seem inconclusive refers to studies of nonspherical
+perturbations~\cite{MartinGarciaGundlach1999,ChoptuikHirschmannLieblingPretorius2003}. This paper establishes the
+spectral input rigorously, in the spherically symmetric function class of the Main Theorem: a rigorous count of the
+unstable modes of Choptuik's spacetime, a rigorous enclosure of the growth rate $\lambda$, and the classification of
+the growing Floquet modes of the evolution system of~\cite{RT2019}. The classification shows that this evolution
+system, without the constraints imposed, has two additional growing modes, which violate the constraints
+(\cref{sec:discussion-constraints}).
+
+\emph{From the geometric problem to the operator.} The reduction of the geometric problem to the operator family
+$L(s)$ is part of the proof and, to our knowledge, has not been given before: a global completeness result for the gauge on the domain of~\cite{RT2019}
+(\cref{lem:gauge}), which uses that the light cone lies inside the domain, and an explicit reconstruction of the
+perturbations in both directions (\cref{lem:R,lem:V}).
+
+\emph{Method.} The count became feasible on ordinary computers through five choices of formulation, discussed further
+in \cref{sec:discussion-method}.
+\begin{itemize}[leftmargin=*]
+\item \emph{A finite-dimensional reference.} In the operator version of Rouch\'e's theorem, $L$ is compared with a
+  block-diagonal reference whose zeros are the eigenvalues of a finite matrix, so that only bounds along the contour
+  are needed. An earlier approach, which bounded the finite section and the exterior separately, required truncations
+  and constants out of reach without high-performance computing.
+\item \emph{A space in which the background acts pointwise.} On a torus space the numerical range of the background
+  reduces to a $7\times7$ symbol; this lowered the exclusion bound for large real part to $2.93$, from $414$ with a
+  crude Neumann series and $10.92$ with block-by-block majorants (\cref{lem:F3}).
+\item \emph{A Perron criterion} for block matrices of norms, applied at three levels (\cref{lem:perron}), instead
+  of the spectral norm of such a matrix.
+\item \emph{A rank-two deflation} of the two gauge roots, which lie on or near the contour (\cref{lem:brauer}).
+\item \emph{Constraints through $K$.} At the physical root, the constraints are shown to hold through the
+  injectivity of the constraint propagation operator $K$ (\cref{prop:Kinj}), rather than by bounding them on root
+  spaces of $L$; in a floating-point diagnostic the relevant inverse is about two orders of magnitude better
+  conditioned for $K$ than for $L$.
+\end{itemize}
+The polar perturbations of degree two, which contain the least damped nonspherical mode found numerically, are the
+subject of a subsequent preprint~\cite{GoncalvesT3}; what remains open is discussed in
+\cref{sec:discussion-nonspherical}. The certificates, a verification program that re-checks them, the data and a
+reproduction guide are publicly available (\cref{sec:computation-data}).
+
+\subsection{Related work}\label{sec:intro-related}
+
+Rigorous spectral analysis of self-similar solutions is an active subject in the study of blowup for nonlinear wave
+equations: mode stability of self-similar wave maps~\cite{CostinDonningerGlogic2017} and codimension-one stability of
+an explicit self-similar blowup solution of the cubic wave equation in seven space dimensions~\cite{GlogicSchorkhuber2021} have been proved.
+A computer-assisted proof of nearly self-similar blowup has been given for the 2D Boussinesq and the 3D axisymmetric Euler
+equations with boundary~\cite{ChenHou2022I,ChenHou2025}. In dynamical systems, computer-assisted methods have proved the
+existence of the Lorenz attractor~\cite{Tucker2002} and have given rigorous results on dissipative
+partial differential equations, including the global dynamics on an attractor~\cite{DayHiraokaMischaikowOgawa2005}, chaotic
+stationary solutions~\cite{vandenBergLessard2008} and hyperbolic periodic orbits~\cite{ArioliKoch2010}; for surveys
+see~\cite{vandenBergLessard2015,GomezSerrano2019}. As in the
+analysis of self-similar blowup, a symmetry of the equations produces a growing mode that is not a genuine
+instability; here it is the translation of the time of the singularity. What is specific to the present problem
+is that the Einstein equations have a gauge freedom of infinite dimension and constraints: one must show that no
+other gauge mode grows (\cref{lem:gauge}), and the evolution system of~\cite{RT2019} has growing modes that
+violate the constraints, which must be excluded (\cref{sec:discussion-constraints}).
+
+\subsection{How to read this paper}
+
+\Cref{sec:intro,sec:main,sec:discussion} give an overview of the result, its physical interpretation and its
+limitations; the precise definitions are in \cref{sec:setting,sec:physical}. \Cref{fig:structure} shows how the
+statements depend on each other, and \cref{fig:spectrum} shows the four roots. The proof occupies
+\cref{sec:physical,sec:counting,sec:roots}, each of which opens with a short guide; \cref{sec:computation} describes
+what in it is computed, what has to be trusted and how to reproduce it.
 
 \subsection{Organization}
 
 \Cref{sec:setting} recalls the formulation of~\cite{RT2019} and defines $L$, $C$ and $K$. \Cref{sec:main} states the
 Main Theorem. \Cref{sec:physical} relates physical modes to the operator, \cref{sec:counting} counts the roots and
-\cref{sec:roots} identifies them and completes the proof. \Cref{sec:computation} describes the computations, their
-verification and the use of AI assistants, and \cref{sec:discussion} discusses the limitations and the nonspherical
-problem. The appendices contain the proofs of the structural lemmas, explicit formulas and the list of certificates.
+\cref{sec:roots} identifies them and completes the proof. \Cref{sec:computation} describes the computations and their
+verification, and \cref{sec:discussion} discusses the limitations and the nonspherical problem.
+The appendices contain the proofs of the structural lemmas, explicit formulas and the list of certificates.

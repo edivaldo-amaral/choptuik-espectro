@@ -1,7 +1,8 @@
 \section{Rigorous computation and reproducibility}\label{sec:computation}
 
 This section describes what the computer-assisted parts of the proof consist of, what has to be trusted, and how
-a reader can check them.
+a reader can check them. Someone who only wants to check the final inequalities needs the verification program of
+\cref{sec:computation-verify} and about two hours of computing time.
 
 \subsection{Arithmetic and trust base}\label{sec:computation-arith}
 
@@ -11,10 +12,12 @@ Three kinds of computation enter the certificates.
   certificate, namely the Perron conditions $Nv\le\theta v$ with $\theta<1$ of
   \cref{lem:perron}, the Newton--Kantorovich conditions of \cref{sec:roots-nk}, the covers of the contours and of
   the region of \cref{prop:Kinj}, the deflation polynomial $q$, and the fact F1.
-\item \emph{Ball arithmetic} with Arb~\cite{Arb}, through \texttt{python-flint}: the symbol bounds of
+\item \emph{Ball arithmetic} with Arb~\cite{Arb}, through \texttt{python-flint}~\cite{PythonFlint}: the symbol bounds of
   \cref{lem:F3}, and the slack between grid points.
 \item \emph{A posteriori bounds on floating-point computations.} Large linear algebra (dimension $14016$ for the
-  finite reference, windows of dimension up to $11200$) is done in IEEE double precision. Floating-point results
+  finite reference, windows of dimension up to $11200$) is done in IEEE double precision with
+  NumPy~\cite{NumPy} and SciPy~\cite{SciPy}; the Schur decompositions are computed by \texttt{scipy.linalg.schur},
+  which calls LAPACK. Floating-point results
   are used only as approximate inverses, solvers or test vectors, and every quantity that enters a certificate is
   bounded rigorously: residuals are computed with entrywise rounding bounds of the standard form
   $\gamma_n\||M||X|\|$~\cite{Higham2002}; norms of inverses are bounded by verified Loewner inequalities
@@ -26,15 +29,18 @@ IEEE~754 arithmetic with rounding to nearest, as assumed by the a posteriori bou
 verification program, which is short for each check and is available for inspection. No part of the final chain
 is formalized in a proof assistant.
 
-Because the floating-point entries depend on the BLAS library and on the number of threads, re-running a
-certificate on another machine reproduces the rational $\theta$ only up to $\sim10^{-16}$, not exactly; the
-criterion for a successful reproduction is $\theta<1$ with a difference at the scale of rounding.
+The floating-point entries depend on the BLAS library and on the number of threads. For this reason, a certificate
+that is recomputed on another machine is not identical to the stored one. The differences that we have observed in $\theta$
+are of order $10^{-16}$. The verification program accepts a recomputed certificate if it is valid, in particular
+$\theta<1$, if it does not exceed the bounds printed in this paper, and if it agrees with the stored one to
+$10^{-9}$ in relative terms. This tolerance is much larger than the observed differences and plays no role in the
+proof, which only needs one valid certificate.
 
 \subsection{The certificates}\label{sec:computation-certs}
 
 \Cref{tab:certs} lists the computed certificates, the results they establish, and their approximate cost. The
 computations were run on five commodity computers, with four to six cores and $7$--$31$\,GB of memory; the whole
-chain takes a few days on three or four such machines. The largest single computations are the Schur
+computation takes several days on three or four such machines. The largest single computations are the Schur
 decomposition of the finite reference and the Loewner bounds on its resolvent (hours per contour centre), and the
 tails with $26$ dense windows (three to six hours per centre).
 
@@ -58,7 +64,7 @@ $154$ tiles and Rouch\'e for $K$ & \cref{prop:Kinj} & $\sim$1 day, 3 machines \\
 F1 & \cref{lem:F1} & seconds \\
 \bottomrule
 \end{tabular}
-\caption{Computed certificates. File names and sha256 hashes are listed in \cref{app:certificates}.}
+\caption{Computed certificates. File names and SHA-256 hashes are listed in \cref{app:certificates}.}
 \label{tab:certs}
 \end{table}
 
@@ -83,12 +89,10 @@ of the certificates from the stored certificate files (small JSON files) and the
 Some certificates enter level 1 only through their stored values, and are recomputed only at level 2: the symbol
 bounds and the free parts (level 1 recombines the stored bands), and the Perron bounds of the $16$ tiles of the
 Rouch\'e argument for $K$.
-It takes about two hours on four cores. All checks pass: the worst Perron root on the discs is $0.99910$, with
+It takes about two hours on four cores. All checks pass: the largest Perron root on the discs is at most $0.99910$, with
 differences to the stored values $\le7.8\cdot10^{-16}$, and, on the machines where they were generated, the
-Newton--Kantorovich data, witnesses and tiles are reproduced identically. On other platforms the floating-point
-inputs of the certificates may differ in the last bits, and so do the recomputed rationals; the program then checks
-that each recomputed certificate is valid, does not exceed the bounds published here, and agrees with the stored one
-to $10^{-9}$ relative.
+Newton--Kantorovich data, witnesses and tiles are reproduced identically. On other platforms the comparison is the one
+described in \cref{sec:computation-arith}.
 
 \emph{Level 2} recomputes the intermediate certificates from the data of~\cite{RT2019}. As a sample, we recomputed
 from scratch on a different machine:
@@ -101,72 +105,34 @@ from scratch on a different machine:
 \subsection{Data and code availability}\label{sec:computation-data}
 
 The code, the certificate files, the verification program and a reproduction guide are available at
-\url{https://github.com/edivaldo-amaral/choptuik-espectro} (MIT licence)~\cite{Repo2026}. The large data files, namely the reference
+\url{https://github.com/edivaldo-amaral/choptuik-espectro} (MIT licence)~\cite{Repo2026}. This version of the paper
+corresponds to the tag \texttt{v3-correcao-sgamma1} of the repository. The large data files, namely the reference
 matrix, its Schur factors and the coupling factors ($16$\,GiB), are deposited at Zenodo, DOI
-\href{https://doi.org/10.5281/zenodo.23222363}{10.5281/zenodo.23222363} (CC BY 4.0)~\cite{Zenodo2026}, with sha256 hashes that are
+\href{https://doi.org/10.5281/zenodo.23222363}{10.5281/zenodo.23222363} (CC BY 4.0)~\cite{Zenodo2026}, with SHA-256 hashes that are
 also recorded in the certificate files. The data of~\cite{RT2019} are not redistributed; a script downloads them
-from the arXiv source of~\cite{RT2019} and checks their sha256 hashes.
+from the arXiv source of~\cite{RT2019} and checks their SHA-256 hashes.
 
-\subsection{Independent AI-assisted checks}\label{sec:computation-reviews}
+\subsection{Additional verification and scope of the checks}\label{sec:computation-limits}
 
-Before being used, the certificates and the lemmas were checked by AI agents independent of those that produced the
-work, with the exceptions listed below. These checks are not reviews by human experts. The protocol was designed so
-that a check produces verifiable evidence rather than an opinion:
-\begin{itemize}[leftmargin=*]
-\item the checking agent ran on a different model from the one that produced the work, with a clean context;
-\item it was given the precisely stated claims, the derivations under review, and the code and data, but not
-  the author's conclusions or earlier audits;
-\item it had to deliver one artifact per claim: an independent derivation, an independent implementation, or a
-  direct computation of the true quantity to compare with the bound;
-\item a snapshot with sha256 manifest was taken before each check and compared after it.
-\end{itemize}
-There were twelve such checks:
-\begin{itemize}[leftmargin=*]
-\item the tiles of \cref{prop:Kinj} (an earlier check of them with another tool was superficial and is not
-  counted);
-\item the certificates at $\sK$ (with the Rouch\'e argument for $K$), at $\mu$ and at $\sphys$;
-\item the Rouch\'e arguments of the two bands, including the certificate at $\sB$;
-\item the structural lemmas and the chain of the proof;
-\item the gauge lemma, the forward reconstruction and the converse;
-\item the modelling assumptions;
-\item the whole manuscript, claim by claim against the certificate files.
-\end{itemize}
-One part has not been checked on its own: the symbol computations of \cref{lem:F3} were examined only in their use,
-not recomputed. None of the checks overturned a result. All of them found gaps, mostly of traceability or of statement,
-and some of derivation: for instance, one found that an early version of the tiles used the dyadic approximation of
-$\mu$ instead of the true value, and another that the deflation error outside the finite box had been omitted. All
-were corrected before the results were used; the reports and artifacts are in the repository.
+The analytic arguments are given in this paper; some routine estimates appear in sketched form, with their constants
+checked by code in the repository (\cref{app:lemmas}). Every computed bound is produced by code that can be inspected
+and re-run from the certificate files and the data. Some intermediate bounds enter level~1 only through their stored
+values, as listed in \cref{sec:computation-verify}, and are recomputed only at level~2, where a sample of them has been
+recomputed from the data of~\cite{RT2019}.
 
-\subsection{Use of AI assistants}\label{sec:computation-ai}
+The lemmas and the certificates were also examined in twelve separate checks by AI agents, running on a model
+different from the one that produced the work. Each check had to deliver a derivation, an implementation or a direct
+computation for every claim. The checks found gaps of traceability, of statement and, in some cases, of derivation,
+which were corrected; none of them overturned a result. The symbol computations of \cref{lem:F3} were examined only in their use, and were not
+recomputed independently.
 
-This work was done with extensive use of AI assistants, between September and October 2026. We describe their role
-as required by the journal's policy.
+This version corrects one constant. In version~2 the norm of $S\Gamma_1$ on the torus space was bounded by twice the
+norm of the division by $\xi$. The factor $2$ is correct when the components are added in $\ell^1$, but the torus norm
+adds them in $\ell^2$, and then the factor is $\sqrt{3+\sqrt5}<2.2883$. The constant always multiplies
+$|\mu-\mu_A|\le3.9\cdot10^{-11}$, so the effect is small: after all the certificates that depend on it were
+regenerated, some of the printed bounds changed in the last digit, and no statement changed. The twelve checks had not
+detected this error. It was found later, in related work by the author, also with AI assistance.
 
-\emph{Scope.} The assistants wrote most of the code, carried out most of the derivations and computations, prepared
-the documentation, and drafted this manuscript. Their contribution is substantial and not limited to language
-editing.
-
-\emph{The author's role.} The author posed the problem, the unstable spectrum of the solution of~\cite{RT2019}, which
-its authors left open; directed the project and chose among the approaches; ran the computations on the author's own
-and on borrowed machines; checked the arguments and the results; and takes full responsibility for the content of
-this paper.
-
-\emph{Tools.} The main assistant was Claude (Anthropic), used through the Claude Code environment, with the models
-\texttt{claude-opus-5} and later \texttt{claude-opus-5-5}. OpenAI's Codex agent was used in the first exploratory
-session and during a three-day interval, with the models \texttt{gpt-5.6-luna}, \texttt{gpt-5.6-sol},
-\texttt{gpt-6-astra} and \texttt{gpt-reserve}; everything produced in that interval was audited and re-derived or
-checked before use. The checks of \cref{sec:computation-reviews} were done by Claude agents running
-\texttt{claude-fable-5-1}, a model different from the one that produced the work. At the author's request, a draft of the
-manuscript was also read by ChatGPT (OpenAI, model Sol 6.1); its comments were checked against the certificates and
-the sources before being incorporated. The model identifiers are those recorded in the session logs; a dated account of the sessions is in the file \texttt{paper/AI\_USE.md} of the
-repository.
-
-\emph{Limits of the verification.} The analytic arguments are given in this paper; some routine estimates appear in
-sketched form, with their constants checked by code in the repository (\cref{app:lemmas}). Every computed bound is
-produced by code that can be inspected and re-run from the certificate files and data. The final inequalities of the
-certificates are re-checked by the verification program (level~1 of \cref{sec:computation-verify}); some intermediate
-bounds enter level~1 only through their stored values, as listed in \cref{sec:computation-verify}, and are recomputed
-only at level~2, where a sample of the intermediate certificates has been recomputed from the data
-of~\cite{RT2019}. The lemmas and most certificates were also
-examined by the checks of \cref{sec:computation-reviews}, with the exceptions listed there. None of this replaces
-peer review; the aim is that trust in the result should not depend on the process that produced it.
+No part of this work has been reviewed by human experts, and none of the above replaces peer review. The purpose of the
+certificates and of the verification program is that a reader can check the result without having to trust the process
+that produced it.

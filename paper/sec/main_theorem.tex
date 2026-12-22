@@ -60,7 +60,10 @@ $\tau$ and real analytic in $\xi$ up to and across the light cone; and gauge tra
 
 Here $Z=\mu^{-1}\partial_\tau+\xi\partial_\xi$. The eigenvector $g_*$ is a profile; the corresponding Floquet
 mode $e^{\mu\tau}g_*$ is the Lie derivative of the background along $X_0=\partial_{u_-}+\partial_{u_+}=e^{\mu\tau}(\mu^{-1}\partial_\tau+\xi\partial_\xi)$,
-the generator of translations of the singular point $(u_-,u_+)=(0,0)$ (\cref{lem:cone}).
+the generator of translations of the singular point $(u_-,u_+)=(0,0)$ (\cref{lem:cone}). \Cref{fig:spectrum} shows the
+four roots and the regions in which they are counted.
+
+\input{sec/fig_spectrum}
 
 \begin{remark}[The critical exponent]\label{rem:gamma}
 By~\eqref{eq:lambda} and the value of $K$ from~\cite{RT2019}, the unique unstable physical mode grows like
@@ -113,18 +116,14 @@ program and the data are publicly available (\cref{sec:computation}).
 \end{remark}
 
 \subsection{Structure of the proof}\label{sec:main-structure}
-The proof has three layers.
-\begin{enumerate}[label=(\roman*),leftmargin=*]
-\item \emph{Geometry} (\cref{sec:physical}). Every physical Floquet mode with $\Re s>0$ can be put, by a
-  gauge transformation, into the form used by Reiterer and Trubowitz, and then corresponds to an element of
-  $\ker L(s)\cap\ker C(s)$; conversely every such element comes from a physical mode. The only gauge modes
-  with $\Re s>0$ are the multiples of $e^{\mu\tau}g_*$ (\cref{lem:gauge}). This reduces
-  part~(2) to part~(1) together with the behaviour of the constraints on each root space.
-\item \emph{Counting} (\cref{sec:counting}). The number of roots of $L$ in the right half plane is
-  computed by an operator version of Rouch\'e's theorem with a finite-dimensional reference, after a
-  rank-two (Brauer) deflation of the two gauge roots $0$ and $\mu$.
-\item \emph{Identification} (\cref{sec:roots}). Each root is localized and shown to be simple by a
-  Newton--Kantorovich argument, and its eigenvector is shown either to violate the constraints (by an
-  explicit lower bound), or to be pure gauge, or, for $\sphys$, to satisfy them on the whole root space
-  (through the injectivity of the constraint propagation operator $K$).
-\end{enumerate}
+The strategy was described in \cref{sec:intro-strategy}. \Cref{fig:structure} shows how the main statements depend on
+each other. The right-hand column concerns the operator $L$ only and proves part~(1). The left-hand column connects
+$L$ with the geometry, and part~(2) follows from the two together.
+
+At one point the order of exposition is not the logical order. The reconstruction of physical modes
+(\cref{lem:R}) uses, at the resonance $s\equiv\mu$, that the root $\mu$ is simple, and this is proved only in
+\cref{sec:roots} (\cref{prop:mu}). There is no circularity: the proof of \cref{prop:mu} uses
+\cref{sec:setting,sec:counting} and, from \cref{sec:physical}, only the identity $L(\mu)g_*=0$, which is verified
+directly in \cref{app:gauge}.
+
+\input{sec/fig_structure}

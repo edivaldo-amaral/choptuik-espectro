@@ -6,11 +6,20 @@ equivalent (\cref{thm:correspondence}), and reduces the physical multiplicity of
 dimensional linear algebra on its root space (\cref{prop:physmult}). The only computer-assisted inputs are
 the fact F1 below and the simplicity of the root $\mu$, proved in \cref{sec:roots}.
 
+\emph{Guide to this section.} The question is geometric: what does a root of $L$ have to do with a perturbation of
+the spacetime? Two things could go wrong. A root of $L$ could be nothing more than a change of coordinates, and a
+physical mode could be invisible to $L$, because it does not have the form used in~\cite{RT2019}. \Cref{lem:gauge}
+settles the first point: with $\Re s>0$ there is only one gauge mode, the translation of the singular point, and the
+reason is that a gauge field has to be regular at the light cone, which lies inside the domain. \Cref{lem:R} settles
+the second, by constructing the gauge transformation that puts a physical mode in the required form, and \cref{lem:V}
+goes back from the kernel to the geometry. Only \cref{thm:correspondence,prop:physmult} are used later. A reader who is willing
+to accept them can continue with \cref{sec:counting}.
+
 \subsection{Physical modes and gauge}\label{sec:physical-defs}
 
 We work on $\Mhat=\R_\tau\times B_{41/40}(0)$ with the Cartesian coordinates $(\tau,x)$, $|x|=\xi$, and in
-the double null coordinates $u_\pm$ of~\eqref{eq:tauxi} away from the axis. A spherically symmetric
-symmetric 2-tensor which is smooth on $\Mhat$ has the form
+the double null coordinates $u_\pm$ of~\eqref{eq:tauxi} away from the axis. A symmetric 2-tensor which is
+smooth on $\Mhat$ and invariant under rotations has the form
 \begin{equation}\label{eq:invariant-tensor}
   \alpha\,d\tau^2+2\beta\,d\tau\,(x\cdot dx)+\gamma\,(x\cdot dx)^2+d\,|dx|^2,
 \end{equation}
@@ -113,6 +122,11 @@ annihilates $\phibar$, for instance a rotation. The same holds for $X$ as in
 \end{lemma}
 
 In words: the only gauge mode with $\Re s>0$ is $e^{\mu\tau}g_*$, with exponent $\mu$, in sector A.
+
+The idea of the proof is the following. In null coordinates, a gauge field that preserves the RT form consists of two
+functions of one variable, one for each null direction, and tangency to the axis makes them the same function $f$. The
+Floquet condition then becomes $f(\Lambda u)=\rho f(u)$ with a constant $\Lambda<1$. There are many such functions, but
+$u=0$ is the light cone, and for $\Re s>0$ the only ones that are regular there are the constants.
 
 \begin{proof}
 \emph{Step 0 (symmetry).} Averaging $X$ over $SO(3)$ with respect to Haar measure does not change
@@ -252,6 +266,13 @@ Let $\delta$ be a physical Floquet mode with exponent $s$, $\Re s>0$. Then:
 \end{enumerate}
 \end{lemma}
 
+The proof is long because it has several separate tasks. Fixing the gauge means solving a transport equation along
+each null direction, which is done by integrating along the characteristics (R1). This fails only when $s\equiv\mu$,
+where the transport operator has a kernel and one coefficient $\kappa$ has to vanish; if it did not, the root $\mu$ of
+$L$ would have a Jordan chain, and \cref{prop:mu} excludes this (R2). The other steps check that the result is a
+solution of $L(s)h=0$, $C(s)h=0$ in the space in which the roots are counted (R3--R5), and that nothing is lost modulo
+gauge (R6--R7).
+
 \begin{proof}
 \emph{(R1) Gauge fixing away from resonance.} We look for $X$ with $(\delta g+\Lie_X\gbar)_{\pm\pm}=0$, that
 is $\partial_{u_+}X^{u_-}=-\delta g_{++}/(2\gbar_{+-})$ and $\partial_{u_-}X^{u_+}=-\delta g_{--}/(2\gbar_{+-})$.
@@ -347,6 +368,10 @@ $\Yp$, with $L(s)h=0$ and $C(s)h=0$. Then there is a unique $\delta=(\delta g,\d
 variables are $e^{s\tau}h$, and $\delta$ is a physical Floquet mode with exponent $s$, real analytic on
 $\Mhat$ including the axis and the light cone. The map $h\mapsto\delta$ is linear and injective.
 \end{lemma}
+
+Here we have to integrate $h$ to a metric and a scalar field. This amounts to inverting $\partial_\tau+s$ on periodic
+functions, which is possible because $e^{4\pi s}\neq1$. The equations $L(s)h=0$ and $C(s)h=0$ are what makes the
+different ways of computing the potentials agree.
 
 \begin{proof}
 \emph{All ten equations.} The selected components of $\delta\Omega^+$ vanish at $\xi=0$ for every $h$ with $h_1$

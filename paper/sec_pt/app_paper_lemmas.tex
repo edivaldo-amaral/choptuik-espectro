@@ -3,8 +3,8 @@
 \subsection{Setores, deslocamento e conjugação (\cref{lem:sectorB})}\label{app:sectors}
 
 Seja $(Uh)_{mn}=h_{m-1,n}$, isto é, $Uh=e^{i\tau/2}h$. Em $\mathbb T(a,b)$ os pesos $a^{2m}$ dão
-$\|Uh\|=a\|h\|$, e em $Y(a,b)$ temos $a^{-1}\|h\|\le\|Uh\|\le a\|h\|$; assim, $U$ é um isomorfismo de cada espaço,
-uma isometria a menos de um fator constante. Ele comuta com a convolução por um campo (uma soma em $m$), com a reflexão
+$\|Uh\|=a\|h\|$, e em $Y(a,b)$ temos $a^{-1}\|h\|\le\|Uh\|\le a\|h\|$; assim, $U$ é um isomorfismo
+limitado de cada espaço, com inversa limitada, e no espaço do toro é um múltiplo escalar de uma isometria. Ele comuta com a convolução por um campo (uma soma em $m$), com a reflexão
 $P$, com a multiplicação por $\xi$ e com $R_\xi$, que agem apenas em $n$ ou são invariantes por translação em
 $m$; e $U^{-1}\partial_\tau U=\partial_\tau+\tfrac i2$. A parte livre $J$ satisfaz, portanto,
 $U^{-1}(J+s)U=J+s+\tfrac i2$, $U$ leva o domínio de $J$ sobre si mesmo, e $U^{-1}L(s)U=L(s+\tfrac i2)$,
@@ -37,18 +37,109 @@ $\Dom_{\min}$ dos polinômios trigonométricos na norma do gráfico: para $z>0$,
 inverte $J+z$ ali; para $u\in\Dom_{\max}$, $w=u-Q(z)(J+z)u$ satisfaz $(J+z)w=0$ como função analítica e, em
 cada modo de Fourier, as soluções homogêneas são múltiplos de $(1+\xi)^{-1-(z+im/2)/\mu}$ (componentes com
 $(1+\xi)\partial_\xi$) ou de $\xi^{-1-(z+im/2)/\mu}$ (a componente com $\xi\partial_\xi$), que são singulares em
-$\xi=-1$ ou em $\xi=0$, dentro da elipse de Bernstein de parâmetro $b>1$. Assim $w=0$.
+$\xi=-1$ ou em $\xi=0$, dentro da elipse de Bernstein de parâmetro $b>1$. Assim $w=0$. O mesmo argumento vale em
+$\mathbb T(65/64,5/4)$, com as formas fechadas de $\|Q(I-G)\|$ usadas no \cref{app:recovery}.
 
 \emph{(ii) O fundo.} $B=\mu S\Gamma_1+2S\Xi\Gamma_2(\omegabar,\cdot)$ é uma soma de reflexões, da divisão regularizada
 $R_\xi$, da multiplicação por $\xi$ e da convolução com os coeficientes de $\omegabar$. Estes estão em
 $\ell^1$ com pesos $(65/64)^{|m|}(5/4)^{|n|}$, de modo que a convolução é limitada em todo $Y(a,b)$ e $\mathbb T(a,b)$
 com $a\le65/64$, $b\le5/4$; $R_\xi$ é limitado para $b>1$~\cite[\S4]{RT2019}.
 
-\emph{(iii)} $L(s)Q=I+(B+s-z_0)Q$ é a identidade mais um operador compacto, analítico (afim) em $s$, logo de Fredholm de
-índice zero. Para $s$ real grande, $L(s)=(J+s)\big(I+(J+s)^{-1}B\big)$ é invertível em $Y(a,b)$ por uma série de Neumann, já que
-$\|(J+s)^{-1}\|\le C/(\mu+s)$; no espaço do toro, $L(s)$ é invertível para $s>2.9261$ pelo \cref{thm:counts}~(i). Pelo teorema
-de Fredholm analítico, as raízes são isoladas e de multiplicidade algébrica finita. O mesmo
-argumento se aplica a $K(s)=J^\sharp+B^\sharp+s$ nos espaços $\sharp$.
+\emph{(iii) Índice zero.} Por (i) e (ii), $(B+s-z_0)Q$ é compacto, de modo que $L(s)Q=I+(B+s-z_0)Q$ é a identidade mais um
+operador compacto, analítico (afim) em $s$. Logo ele é de Fredholm de índice zero para todo $s\in\C$. Este passo não usa a
+invertibilidade de $L(s)$ em nenhum ponto.
+
+\emph{Invertibilidade para $s$ grande.} Em $Y(a,b)$, $L(s)=(J+s)\big(I+(J+s)^{-1}B\big)$ é invertível para $s$ real grande por
+uma série de Neumann, já que $\|(J+s)^{-1}\|\le C/(\mu+s)$. Em $\mathbb T(65/64,5/4)$ usamos a desigualdade
+$\|L(s)x\|\ge(\Re s-2.9261)\|x\|$ da prova do \cref{thm:counts}~(i). Ela depende apenas das imagens numéricas do
+\cref{lem:F3}, e mostra que $L(s)$ é injetivo para $\Re s>2.9261$; um operador de Fredholm de índice zero injetivo é
+invertível. Esses pesos são os únicos usados no espaço do toro, e são os únicos para os quais essa cota foi calculada.
+
+\emph{Raízes isoladas.} A família $L(s)Q$ é analítica em $\C$, com valores de Fredholm de índice zero, e é invertível em algum
+ponto. Pelo teorema de Fredholm analítico, os seus zeros são isolados e de multiplicidade algébrica finita. O mesmo argumento se
+aplica a $K(s)=J^\sharp+B^\sharp+s$ nos espaços $\sharp$, com a cota $1.765$ no lugar de $2.9261$ em
+$\mathbb T^\sharp(129/128,9/8)$.
+
+\subsection{A correção do fundo (\cref{prop:mu}, \cref{sec:counting-rouche})}\label{app:correction}
+
+Escreva $\omega_{\mathrm{ref}}=\omega_A+\omega_B$, $\mu_{\mathrm{ref}}=\mu_A+\mu_B$, e seja
+$u=\omegabar-\omega_{\mathrm{ref}}$ a correção. A estimativa~\eqref{eq:RTball} cota $u$, mas o modo de gauge
+$g_*=(1+Z)\omegabar$ e a translação da fase $\partial_\tau\omegabar$ contêm derivadas de $u$, e uma cota de uma função não dá
+uma cota das suas derivadas no mesmo espaço. Elas podem ser recuperadas, sem perda de raio, da equação que $u$ satisfaz, porque
+a parte principal dessa equação é o operador livre $O_\mu$, cuja inversa é explícita. Nesta subseção, $\|\cdot\|$ é a norma
+de~\cite{RT2019},
+\[
+  \|v\|=\sum_i\sum_{m,n\in\Z}(65/64)^{|m|}(5/4)^{|n|}\big(|\Re(v_i)_{mn}|+|\Im(v_i)_{mn}|\big),
+\]
+que não é menor que a norma de $\mathbb T(65/64,5/4)$.
+
+\begin{lemma}[Derivadas da correção]\label{lem:correction}
+$\|\partial_\tau u\|<10^{-78}$ e $\|(1+Z)u\|<10^{-75}$.
+\end{lemma}
+
+\begin{proof}
+\emph{A equação.} Subtraindo $F(\mu_{\mathrm{ref}},\omega_{\mathrm{ref}})$ de $F(\mu,\omegabar)=0$ em~\eqref{eq:F}, obtemos
+$O_\mu u=G$ com
+\[
+  G=-F(\mu_{\mathrm{ref}},\omega_{\mathrm{ref}})-(\mu-\mu_{\mathrm{ref}})(D_O+S\Gamma_1)\omega_{\mathrm{ref}}
+    -\mu S\Gamma_1u-2S\Xi\Gamma_2(\omega_{\mathrm{ref}},u)-S\Xi\Gamma_2(u,u).
+\]
+As cotas publicadas em~\cite[\S4, (33)--(36), (39a)--(39c), e \S5]{RT2019} são
+\[
+  \|F(\mu_{\mathrm{ref}},\omega_{\mathrm{ref}})\|\le2^{-294},\quad \|S\Gamma_1\|\le\tfrac{80}9,\quad
+  \|S\Xi\Gamma_2(v,w)\|\le3\|v\|\|w\|,\quad \|S\Xi\Gamma_2(\omega_A,\cdot)\|\le\tfrac{21}2,
+\]
+junto com~\eqref{eq:RTball}. Pelos dados, $\|\omega_A\|\le14.4254$, e o grau de Chebyshev é no máximo $100$ para $\omega_A$ e
+no máximo $1349$ para $\omega_{\mathrm{ref}}$.
+
+\emph{Deslocamentos.} Nos coeficientes com $n\ge0$, sejam $(Uv)_{mn}=v_{m,n+1}$ e $(Nv)_{mn}=n\,v_{mn}$, e ponha $r=4/5$, de
+modo que $\|U^k\|\le r^k$. Sejam $D_1=(1+\xi)\partial_\xi+1$ e $D_2=\xi\partial_\xi+1$, de modo que
+$D_O=\operatorname{diag}(D_2,D_1,D_1,D_1)$. Então
+\[
+  D_k=(I-U^k)^{-1}\big(N+1+(N+k-1)U^k\big),
+\]
+\[
+  (1+\xi)\partial_\xi=(I+U)(I-U)^{-1}N,\qquad \xi\partial_\xi=(I+U^2)(I-U^2)^{-1}N .
+\]
+Em graus $n<N_0$, a primeira fórmula dá $\|D_kv\|\le N_0\frac{1+r^k}{1-r^k}\|v\|\le9N_0\|v\|$. Como $\mu<0.17$,
+\begin{align*}
+  \|G\|\le2^{-294}+2^{-277}\Big(&9\,(101\cdot14.4254+1350\cdot2^{-25})+\tfrac{80}9(14.4254+2^{-25})\\
+    &+\tfrac{80}9\cdot0.17+2\,(\tfrac{21}2+3\cdot2^{-25})+3\cdot2^{-277}\Big)<5.47\cdot10^{-80}.
+\end{align*}
+
+\emph{A derivada em $\tau$.} No modo de Fourier $m$, com $\beta=im/2+\mu(n+1)$ e $q_k=(\mu(n+k-1)-im/2)/\beta$, a inversa do
+bloco de $O_\mu$ que contém $D_k$ é $(I+q_kU^k)^{-1}\beta^{-1}(I-U^k)$~\cite[\S3, (22)]{RT2019}. Aqui $|q_k|\le1$ e
+$|(im/2)/\beta|\le1$, de modo que, em cada termo da série geométrica de $\partial_\tau O_\mu^{-1}$, o produto dos
+multiplicadores tem módulo no máximo $1$. Na norma $|\Re z|+|\Im z|$, um tal multiplicador custa no máximo um fator
+$\sqrt2\le2$, e portanto $\|\partial_\tau O_\mu^{-1}\|\le2\,\frac{1+r^k}{1-r^k}\le18$. Logo
+$\|\partial_\tau u\|\le18\|G\|<10^{-78}$.
+
+\emph{A derivada em $\xi$.} Na primeira componente, $\mu(1+Z)u_1=\partial_\tau u_1+\mu D_2u_1=G_1$, de modo que
+$(1+Z)u_1=\mu^{-1}G_1$. Nas componentes $j=2,3,4$, a equação dá
+$(1+\xi)\partial_\xi u_j=\mu^{-1}(G_j-\partial_\tau u_j)-u_j$, cuja norma é no máximo $H:=19\mu^{-1}\|G\|+2^{-277}$. Pelas
+fórmulas acima,
+\[
+  \|Nu_j\|\le\frac{1+r}{1-r}\,H=9H,\qquad \|\xi\partial_\xi u_j\|\le\frac{1+r^2}{1-r^2}\,9H=41H .
+\]
+Somando as quatro componentes,
+$\|(1+Z)u\|\le\mu^{-1}\|G\|+3\big(2^{-277}+18\mu^{-1}\|G\|+41H\big)<7.8\cdot10^{-76}$.
+
+\emph{Convergência.} As manipulações com derivadas são feitas primeiro nos espaços com pesos $a'<65/64$ e $b'<5/4$, onde todas
+as séries convergem porque $u$ tem norma finita nos pesos originais, e onde $O_\mu$ é injetivo (\cref{prop:fredholm}). As cotas
+dependem continuamente de $b'$ e não dependem de $a'$, de modo que valem no limite por convergência monótona.
+\end{proof}
+
+\emph{As aproximações de $x_0$ e $x_1$.} Na \cref{sec:counting-rouche} e na prova da \cref{prop:mu},
+$x_0=\partial_\tau\omegabar$ e $x_1=g_*=(1+Z)\omegabar$ são trocados por $x_0^A=\partial_\tau\omega_A$ e
+$x_1^A=g_A=(1+Z_A)\omega_A$, com $Z_A=\mu_A^{-1}\partial_\tau+\xi\partial_\xi$. Portanto
+\[
+  x_0-x_0^A=\partial_\tau\omega_B+\partial_\tau u,\qquad
+  x_1-x_1^A=(1+Z_A)\omega_B+(\mu^{-1}-\mu_A^{-1})\,\partial_\tau(\omega_A+\omega_B)+(1+Z)u .
+\]
+Os termos sem $u$ são somas finitas, calculadas a partir dos dados publicados: em $\mathbb T(65/64,5/4)$,
+$\|\partial_\tau\omega_B\|\le1.46\cdot10^{-9}$, $\|(1+Z_A)\omega_B\|\le2.455\cdot10^{-8}$, e o termo do meio é no máximo
+$5.2\cdot10^{-10}$. Com o \cref{lem:correction}, isso dá as cotas $1.5\cdot10^{-9}$ e $2.51\cdot10^{-8}$ usadas no texto. Nos
+certificados, os dois termos com $u$ entram como $10^{-60}$, o que é muito maior do que o necessário.
 
 \subsection{Recuperação do raio (\cref{lem:Lreal,lem:recovery})}\label{app:recovery}
 

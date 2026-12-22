@@ -1,0 +1,30 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=4.5pt]},line width=.5pt,
+  bx/.style={draw,rounded corners=1.5pt,align=center,inner sep=4pt,minimum height=.95cm},
+  l/.style={bx,text width=4.6cm},r/.style={bx,text width=3.35cm},
+  fim/.style={bx,line width=1pt}]
+\node[l] (gauge) at (0,0) {modos de gauge\\\cref{lem:gauge}};
+\node[l] (R) at (0,-1.75) {reconstrução, ida e volta\\\cref{lem:R,lem:V}};
+\node[l] (corr) at (0,-3.5) {modos físicos e $\ker L\cap\ker C$\\\cref{thm:correspondence}};
+\node[l] (mult) at (0,-5.25) {multiplicidade física\\\cref{prop:physmult}};
+\node[r] (cnt) at (10.05,0) {quatro raízes\\\cref{thm:counts}};
+\node[r] (nk) at (6.0,0) {localização, simplicidade\\\cref{prop:nk}};
+\node[r] (mu) at (6.0,-1.75) {a raiz $\mu$ é de gauge\\\cref{prop:mu}};
+\node[r] (K) at (10.05,-1.75) {vínculos em $\sB,\sK,\sphys$\\\cref{prop:witness,cor:sK}};
+\node[fim,text width=7.4cm] (P1) at (8.025,-3.75) {\textbf{Parte (1)}: as quatro raízes e sua classificação};
+\node[fim,text width=7.4cm] (P2) at (8.025,-5.25) {\textbf{Parte (2)}: um modo físico módulo gauge};
+\draw[->] (gauge) -- (R); \draw[->] (R) -- (corr); \draw[->] (corr) -- (mult);
+\draw[->] (nk) -- (mu);
+\draw[->] (nk.south east) -- (K.north west);
+\draw[->] (mu) -- (R) node[midway,above] {$\mu$ simples};
+\draw[->] (mu.south) -- (mu.south |- P1.north);
+\draw[->] (K.south) -- (K.south |- P1.north);
+\draw[->] (cnt.east) -- ++(.35,0) |- (P1.east);
+\draw[->] (P1) -- (P2);
+\draw[->] (mult) -- (P2);
+\end{tikzpicture}
+\caption{Estrutura da prova. Uma seta indica que um enunciado é usado na prova de outro. A seta da
+\cref{prop:mu} para a reconstrução é o único ponto em que a \cref{sec:physical} depende de um cálculo sobre as raízes.}
+\label{fig:structure}
+\end{figure}

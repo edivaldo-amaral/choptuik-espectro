@@ -125,7 +125,9 @@ bounds are
 \end{equation}
 where $(\mu_A,\omega_A)$ and $(\mu_B,\omega_B)$ are explicit data published with~\cite{RT2019}, and the
 norm is their weighted $\ell^1$ norm. Most of our bounds use only $(\mu_A,\omega_A)$ and the consequence
-$\|\omegabar-\omega_A\|\le2^{-25}+2^{-277}$.
+$\|\omegabar-\omega_A\|\le2^{-25}+2^{-277}$. These estimates say nothing about derivatives of the correction
+$\omegabar-(\omega_A+\omega_B)$. We need two of them, for the gauge mode and for the translation of the phase, and we obtain them in
+\cref{lem:correction} from the equation that the correction satisfies.
 
 \subsection{The linearized family}\label{sec:setting-linear}
 
@@ -182,8 +184,8 @@ $L_A,L_B$ and $C_A,C_B$ for the restrictions. In terms of the half period $\tau\
 consists of the profiles with the same symmetry as the background, and sector B of those with the opposite
 one.
 
-Multiplication by $e^{i\tau/2}$ is the shift $m\mapsto m+1$ of the Fourier index. It preserves the
-spaces of \cref{sec:setting-realizations} up to a constant factor, commutes with every operation
+Multiplication by $e^{i\tau/2}$ is the shift $m\mapsto m+1$ of the Fourier index. It maps each of the
+spaces of \cref{sec:setting-realizations} onto itself, with bounded inverse, commutes with every operation
 in $\xi$ and with multiplication by functions of $\tau$, and conjugates $\partial_\tau$ to
 $\partial_\tau+i/2$. Hence
 \begin{equation}\label{eq:shift}
@@ -206,8 +208,8 @@ constraints onto chains satisfying the constraints.
 The splitting $X=X_A\oplus X_B$ reduces $L(s)$, so multiplicities add. The shift by one Fourier index
 maps $X_B$ onto $X_A$ and, by~\eqref{eq:shift}, conjugates $L_B(s)$ to $L_A(s+\tfrac i2)$ and $C_B(s)$
 to $C_A(s+\tfrac i2)$; conjugation preserves kernels, Jordan chains and their lengths. The shift by two
-indices maps $X_A$ to itself and gives the $i$-periodicity. The details for the realizations used below,
-where the shift is an isometry up to the factor $\kappa_1$, are in \cref{app:lemmas}.
+indices maps $X_A$ to itself and gives the $i$-periodicity. The shift is a bounded isomorphism in both realizations
+used below, and a scalar multiple of an isometry in the torus realization; the details are in \cref{app:lemmas}.
 \end{proof}
 
 Consequently the roots of $L$, counted per Floquet class $s+\tfrac{i}{2}\Z$, correspond to the roots of
@@ -276,16 +278,17 @@ We use two families of coefficient spaces. For weights $a,b>1$:
 The inclusion $Y(a,b)\subset\mathbb T(a,b)$ has norm at most one.
 
 \begin{proposition}[Fredholm property]\label{prop:fredholm}
-In each of the spaces $Y(a,b)$ and $\mathbb T(a,b)$ with $1\le a\le65/64$ and $1<b\le5/4$:
+In each of the spaces $Y(a,b)$ with $1\le a\le65/64$ and $1<b\le5/4$, and in the torus space
+$\mathbb T(65/64,5/4)$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
 \item $J$ is closed on its maximal domain $\Dom$, which coincides with the closure of the trigonometric
   polynomials in the graph norm, and $J+z$ is invertible for real $z\ge0$, with compact inverse;
 \item $B$ is bounded, so $L(s)=J+B+s$ is closed on the fixed domain $\Dom$ for all $s$;
 \item with $Q=(J+z_0)^{-1}$ for a fixed $z_0>0$, the family $L(s)Q=I+(B+s-z_0)Q$ is an analytic
-  family of Fredholm operators of index zero, invertible for real $s$ large.
+  family of Fredholm operators of index zero for all $s\in\C$, and it is invertible for real $s$ large.
 \end{enumerate}
 Consequently the roots of $L$ are isolated and have finite algebraic multiplicity. The same holds for
-$K(s)$ in the corresponding sharp spaces.
+$K(s)$ in the sharp spaces $Y^\sharp(a,b)$, with the same weights, and $\mathbb T^\sharp(129/128,9/8)$.
 \end{proposition}
 
 The proof is in \cref{app:lemmas}. The key point of~(i) is that the homogeneous solutions of $J+z$ in each
@@ -294,7 +297,9 @@ $\xi=-1$ or $\xi=0$, inside the Bernstein ellipse; so $J+z$ is injective on the 
 
 The certificates of \cref{sec:counting,sec:roots} are computed in the torus space, while the existence
 proof, and with it the physical interpretation, lives in $\Yp$. The following lemma shows that the
-choice does not matter in the region where we count.
+choice does not matter in the region where we count. The reason is simple: outside a large enough finite box, the
+operator is a small perturbation of its free part in both spaces, so an element of the kernel is determined by
+finitely many of its coefficients, and a finite vector belongs to every space.
 
 \begin{lemma}[Independence of the realization]\label{lem:Lreal}
 For $|s|\le 3.1$, the kernels and the Jordan chains of $L(s)$ in $\Yp$ and in $\mathbb T(65/64,5/4)$

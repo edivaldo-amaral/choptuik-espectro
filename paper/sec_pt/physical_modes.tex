@@ -6,11 +6,19 @@ equivalentes (\cref{thm:correspondence}), e reduz a multiplicidade física de um
 de dimensão finita no seu espaço de raízes (\cref{prop:physmult}). As únicas entradas assistidas por computador são
 o fato F1 abaixo e a simplicidade da raiz $\mu$, provada na \cref{sec:roots}.
 
+\emph{Guia desta seção.} A pergunta é geométrica: o que uma raiz de $L$ tem a ver com uma perturbação do espaço-tempo?
+Duas coisas poderiam dar errado. Uma raiz de $L$ poderia não passar de uma mudança de coordenadas, e um modo físico
+poderia ser invisível para $L$, por não ter a forma usada em~\cite{RT2019}. O \cref{lem:gauge} resolve a primeira: com
+$\Re s>0$ só existe um modo de gauge, a translação do ponto singular, e a razão é que um campo de gauge tem de ser regular
+no cone de luz, que está dentro do domínio. O \cref{lem:R} resolve a segunda, construindo a transformação de gauge que põe
+um modo físico na forma exigida, e o \cref{lem:V} volta do núcleo para a geometria. Só o \cref{thm:correspondence} e a
+\cref{prop:physmult} são usados depois. Quem estiver disposto a aceitá-los pode continuar na \cref{sec:counting}.
+
 \subsection{Modos físicos e gauge}\label{sec:physical-defs}
 
 Trabalhamos em $\Mhat=\R_\tau\times B_{41/40}(0)$ com as coordenadas cartesianas $(\tau,x)$, $|x|=\xi$, e nas
-coordenadas duplamente nulas $u_\pm$ de~\eqref{eq:tauxi} fora do eixo. Um 2-tensor simétrico, esfericamente
-simétrico e suave em $\Mhat$ tem a forma
+coordenadas duplamente nulas $u_\pm$ de~\eqref{eq:tauxi} fora do eixo. Um 2-tensor simétrico, suave em $\Mhat$ e
+invariante por rotações tem a forma
 \begin{equation}\label{eq:invariant-tensor}
   \alpha\,d\tau^2+2\beta\,d\tau\,(x\cdot dx)+\gamma\,(x\cdot dx)^2+d\,|dx|^2,
 \end{equation}
@@ -112,6 +120,11 @@ $\gbar$ que anula $\phibar$, por exemplo uma rotação. O mesmo vale para $X$ co
 \end{lemma}
 
 Em palavras: o único modo de gauge com $\Re s>0$ é $e^{\mu\tau}g_*$, com expoente $\mu$, no setor A.
+
+A ideia da prova é a seguinte. Em coordenadas nulas, um campo de gauge que preserva a forma RT se reduz a duas funções de
+uma variável, uma para cada direção nula, e a tangência ao eixo faz delas a mesma função $f$. A condição de Floquet vira
+então $f(\Lambda u)=\rho f(u)$, com uma constante $\Lambda<1$. Há muitas funções assim, mas $u=0$ é o cone de luz, e para
+$\Re s>0$ as únicas que são regulares ali são as constantes.
 
 \begin{proof}
 \emph{Passo 0 (simetria).} Tomar a média de $X$ sobre $SO(3)$ com respeito à medida de Haar não muda
@@ -251,6 +264,13 @@ Seja $\delta$ um modo de Floquet físico com expoente $s$, $\Re s>0$. Então:
 \end{enumerate}
 \end{lemma}
 
+A prova é longa porque tem várias tarefas separadas. Fixar o gauge significa resolver uma equação de transporte ao longo
+de cada direção nula, o que se faz integrando ao longo das características (R1). Isso só falha quando $s\equiv\mu$, onde
+o operador de transporte tem núcleo e um coeficiente $\kappa$ precisa se anular; se ele não se anulasse, a raiz $\mu$ de
+$L$ teria uma cadeia de Jordan, e a \cref{prop:mu} exclui isso (R2). Os outros passos conferem que o resultado é uma
+solução de $L(s)h=0$, $C(s)h=0$ no espaço em que as raízes são contadas (R3--R5), e que nada se perde módulo gauge
+(R6--R7).
+
 \begin{proof}
 \emph{(R1) Fixação do gauge fora da ressonância.} Procuramos $X$ com $(\delta g+\Lie_X\gbar)_{\pm\pm}=0$, isto
 é, $\partial_{u_+}X^{u_-}=-\delta g_{++}/(2\gbar_{+-})$ e $\partial_{u_-}X^{u_+}=-\delta g_{--}/(2\gbar_{+-})$.
@@ -346,6 +366,10 @@ $\Yp$, com $L(s)h=0$ e $C(s)h=0$. Então existe um único $\delta=(\delta g,\del
 RT são $e^{s\tau}h$, e $\delta$ é um modo de Floquet físico com expoente $s$, analítico real em
 $\Mhat$, inclusive no eixo e no cone de luz. A aplicação $h\mapsto\delta$ é linear e injetiva.
 \end{lemma}
+
+Aqui é preciso integrar $h$ até uma métrica e um campo escalar. Isso equivale a inverter $\partial_\tau+s$ em funções
+periódicas, o que é possível porque $e^{4\pi s}\neq1$. São as equações $L(s)h=0$ e $C(s)h=0$ que fazem concordar os
+diferentes modos de calcular os potenciais.
 
 \begin{proof}
 \emph{As dez equações.} As componentes selecionadas de $\delta\Omega^+$ se anulam em $\xi=0$ para todo $h$ com $h_1$

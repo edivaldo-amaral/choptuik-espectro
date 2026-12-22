@@ -125,7 +125,9 @@ finais de lá são
 \end{equation}
 onde $(\mu_A,\omega_A)$ e $(\mu_B,\omega_B)$ são dados explícitos publicados com~\cite{RT2019}, e a
 norma é a norma $\ell^1$ ponderada de lá. A maior parte das nossas cotas usa apenas $(\mu_A,\omega_A)$ e a
-consequência $\|\omegabar-\omega_A\|\le2^{-25}+2^{-277}$.
+consequência $\|\omegabar-\omega_A\|\le2^{-25}+2^{-277}$. Essas estimativas nada dizem sobre as derivadas da correção
+$\omegabar-(\omega_A+\omega_B)$. Precisamos de duas delas, para o modo de gauge e para a translação da fase, e as obtemos
+no \cref{lem:correction} a partir da equação que a correção satisfaz.
 
 \subsection{A família linearizada}\label{sec:setting-linear}
 
@@ -181,8 +183,8 @@ Como $\omegabar$ pertence ao setor A, os dois setores são invariantes por $L(s)
 $L_A,L_B$ e $C_A,C_B$ para as restrições. Em termos do meio período $\tau\mapsto\tau+2\pi$, o setor A
 consiste nos perfis com a mesma simetria do fundo, e o setor B nos de simetria oposta.
 
-A multiplicação por $e^{i\tau/2}$ é o deslocamento $m\mapsto m+1$ do índice de Fourier. Ela preserva os
-espaços da \cref{sec:setting-realizations} a menos de um fator constante, comuta com toda operação
+A multiplicação por $e^{i\tau/2}$ é o deslocamento $m\mapsto m+1$ do índice de Fourier. Ela leva cada um dos
+espaços da \cref{sec:setting-realizations} sobre si mesmo, com inversa limitada, comuta com toda operação
 em $\xi$ e com a multiplicação por funções de $\tau$, e conjuga $\partial_\tau$ em
 $\partial_\tau+i/2$. Portanto
 \begin{equation}\label{eq:shift}
@@ -205,8 +207,8 @@ vínculos em cadeias que satisfazem os vínculos.
 A decomposição $X=X_A\oplus X_B$ reduz $L(s)$, de modo que as multiplicidades se somam. O deslocamento de um
 índice de Fourier leva $X_B$ sobre $X_A$ e, por~\eqref{eq:shift}, conjuga $L_B(s)$ a $L_A(s+\tfrac i2)$ e $C_B(s)$
 a $C_A(s+\tfrac i2)$; a conjugação preserva núcleos, cadeias de Jordan e seus comprimentos. O deslocamento de dois
-índices leva $X_A$ nele mesmo e dá a $i$-periodicidade. Os detalhes para as realizações usadas abaixo,
-nas quais o deslocamento é uma isometria a menos do fator $\kappa_1$, estão no \cref{app:lemmas}.
+índices leva $X_A$ nele mesmo e dá a $i$-periodicidade. O deslocamento é um isomorfismo limitado nas duas realizações
+usadas abaixo, e um múltiplo escalar de uma isometria na realização no toro; os detalhes estão no \cref{app:lemmas}.
 \end{proof}
 
 Consequentemente, as raízes de $L$, contadas por classe de Floquet $s+\tfrac{i}{2}\Z$, correspondem às raízes de
@@ -275,16 +277,16 @@ Usamos duas famílias de espaços de coeficientes. Para pesos $a,b>1$:
 A inclusão $Y(a,b)\subset\mathbb T(a,b)$ tem norma no máximo um.
 
 \begin{proposition}[Propriedade de Fredholm]\label{prop:fredholm}
-Em cada um dos espaços $Y(a,b)$ e $\mathbb T(a,b)$ com $1\le a\le65/64$ e $1<b\le5/4$:
+Em cada um dos espaços $Y(a,b)$ com $1\le a\le65/64$ e $1<b\le5/4$, e no espaço do toro $\mathbb T(65/64,5/4)$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
 \item $J$ é fechado no seu domínio maximal $\Dom$, que coincide com o fecho dos polinômios trigonométricos
   na norma do gráfico, e $J+z$ é invertível para $z\ge0$ real, com inversa compacta;
 \item $B$ é limitado, de modo que $L(s)=J+B+s$ é fechado no domínio fixo $\Dom$ para todo $s$;
 \item com $Q=(J+z_0)^{-1}$ para um $z_0>0$ fixo, a família $L(s)Q=I+(B+s-z_0)Q$ é uma família
-  analítica de operadores de Fredholm de índice zero, invertível para $s$ real grande.
+  analítica de operadores de Fredholm de índice zero para todo $s\in\C$, e é invertível para $s$ real grande.
 \end{enumerate}
 Consequentemente, as raízes de $L$ são isoladas e têm multiplicidade algébrica finita. O mesmo vale para
-$K(s)$ nos espaços $\sharp$ correspondentes.
+$K(s)$ nos espaços $\sharp$, $Y^\sharp(a,b)$, com os mesmos pesos, e $\mathbb T^\sharp(129/128,9/8)$.
 \end{proposition}
 
 A prova está no \cref{app:lemmas}. O ponto-chave de~(i) é que as soluções homogêneas de $J+z$ em cada
@@ -293,7 +295,9 @@ $\xi=-1$ ou em $\xi=0$, dentro da elipse de Bernstein; assim $J+z$ é injetivo n
 
 Os certificados das \cref{sec:counting,sec:roots} são calculados no espaço do toro, enquanto a prova de
 existência, e com ela a interpretação física, vive em $\Yp$. O lema seguinte mostra que a
-escolha não importa na região em que contamos.
+escolha não importa na região em que contamos. A razão é simples: fora de uma caixa finita suficientemente grande, o
+operador é uma perturbação pequena da sua parte livre nos dois espaços, de modo que um elemento do núcleo é determinado
+por um número finito dos seus coeficientes, e um vetor finito pertence a todos os espaços.
 
 \begin{lemma}[Independência da realização]\label{lem:Lreal}
 Para $|s|\le 3.1$, os núcleos e as cadeias de Jordan de $L(s)$ em $\Yp$ e em $\mathbb T(65/64,5/4)$

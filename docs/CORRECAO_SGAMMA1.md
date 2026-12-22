@@ -110,6 +110,13 @@ Todos os certificados continuam válidos com folga, e as conclusões não mudam.
   Os outros seis (passos 0, 4, 5, 11, 11b e 11c) saíram iguais aos publicados, o que confere o script.
 - Os arquivos pesados do depósito de dados (10.5281/zenodo.23222363) não dependem de ε_μ e não mudaram.
 
+## Dois arredondamentos na tabela NK (22/12)
+
+Com os números impressos na v2, a desigualdade Y + θr + Z₂r² ≤ r falhava na última casa em μ e em s_K, só pelo
+arredondamento de r (com os racionais exatos ela vale nas quatro linhas). A v3 imprime r = 6,08·10⁻⁵ (era 6,07·10⁻⁵) e
+3,80·10⁻⁴ (era 3,79·10⁻⁴), e as três desigualdades passam a valer com os números impressos. Os certificados não mudaram;
+`PUBLICADO_NK` em `scripts/verifica_T2.py` acompanha os valores impressos.
+
 ## Quem conferiu
 
 O defeito foi apontado por uma sessão de IA (Claude) que trabalhava num projeto vizinho. Outra sessão de IA conferiu

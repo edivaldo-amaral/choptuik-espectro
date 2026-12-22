@@ -3,8 +3,8 @@
 \subsection{Sectors, shift and conjugation (\cref{lem:sectorB})}\label{app:sectors}
 
 Let $(Uh)_{mn}=h_{m-1,n}$, i.e.\ $Uh=e^{i\tau/2}h$. In $\mathbb T(a,b)$ the weights $a^{2m}$ give
-$\|Uh\|=a\|h\|$, and in $Y(a,b)$ we have $a^{-1}\|h\|\le\|Uh\|\le a\|h\|$; so $U$ is an isomorphism of each space,
-an isometry up to a constant factor. It commutes with convolution by a field (a sum over $m$), with the reflection
+$\|Uh\|=a\|h\|$, and in $Y(a,b)$ we have $a^{-1}\|h\|\le\|Uh\|\le a\|h\|$; so $U$ is a bounded
+isomorphism of each space, with bounded inverse, and in the torus space it is a scalar multiple of an isometry. It commutes with convolution by a field (a sum over $m$), with the reflection
 $P$, with multiplication by $\xi$ and with $R_\xi$, all of which act in $n$ only or are translation invariant in
 $m$; and $U^{-1}\partial_\tau U=\partial_\tau+\tfrac i2$. The free part $J$ therefore satisfies
 $U^{-1}(J+s)U=J+s+\tfrac i2$, $U$ maps the domain of $J$ onto itself, and $U^{-1}L(s)U=L(s+\tfrac i2)$,
@@ -37,17 +37,109 @@ $\Dom_{\min}$ of the trigonometric polynomials in the graph norm: for $z>0$, $Q(
 inverts $J+z$ there; for $u\in\Dom_{\max}$, $w=u-Q(z)(J+z)u$ satisfies $(J+z)w=0$ as an analytic function, and in
 each Fourier mode the homogeneous solutions are multiples of $(1+\xi)^{-1-(z+im/2)/\mu}$ (components with
 $(1+\xi)\partial_\xi$) or $\xi^{-1-(z+im/2)/\mu}$ (the component with $\xi\partial_\xi$), which are singular at
-$\xi=-1$ or $\xi=0$, inside the Bernstein ellipse of parameter $b>1$. So $w=0$.
+$\xi=-1$ or $\xi=0$, inside the Bernstein ellipse of parameter $b>1$. So $w=0$. The same argument applies in
+$\mathbb T(65/64,5/4)$, with the closed forms for $\|Q(I-G)\|$ used in \cref{app:recovery}.
 
 \emph{(ii) The background.} $B=\mu S\Gamma_1+2S\Xi\Gamma_2(\omegabar,\cdot)$ is a sum of reflections, the regularized
 division $R_\xi$, multiplication by $\xi$ and convolution with the coefficients of $\omegabar$. The latter lie in
 $\ell^1$ with weights $(65/64)^{|m|}(5/4)^{|n|}$, so convolution is bounded in every $Y(a,b)$ and $\mathbb T(a,b)$
 with $a\le65/64$, $b\le5/4$; $R_\xi$ is bounded for $b>1$~\cite[\S4]{RT2019}.
 
-\emph{(iii)} $L(s)Q=I+(B+s-z_0)Q$ is the identity plus a compact operator, analytic (affine) in $s$, hence Fredholm of
-index zero. For real $s$ large, $L(s)=(J+s)\big(I+(J+s)^{-1}B\big)$ is invertible in $Y(a,b)$ by a Neumann series, since
-$\|(J+s)^{-1}\|\le C/(\mu+s)$; in the torus space, $L(s)$ is invertible for $s>2.9261$ by \cref{thm:counts}~(i). By the analytic Fredholm theorem the roots are isolated and of finite algebraic multiplicity. The same
-argument applies to $K(s)=J^\sharp+B^\sharp+s$ in the sharp spaces.
+\emph{(iii) Index zero.} By (i) and (ii), $(B+s-z_0)Q$ is compact, so $L(s)Q=I+(B+s-z_0)Q$ is the identity plus a compact
+operator, analytic (affine) in $s$. Hence it is Fredholm of index zero for every $s\in\C$. This step does not use the invertibility of
+$L(s)$ at any point.
+
+\emph{Invertibility for large $s$.} In $Y(a,b)$, $L(s)=(J+s)\big(I+(J+s)^{-1}B\big)$ is invertible for real $s$ large
+by a Neumann series, since $\|(J+s)^{-1}\|\le C/(\mu+s)$. In $\mathbb T(65/64,5/4)$ we use the inequality
+$\|L(s)x\|\ge(\Re s-2.9261)\|x\|$ from the proof of \cref{thm:counts}~(i). It rests only on the numerical ranges in
+\cref{lem:F3}, and it shows that $L(s)$ is injective for $\Re s>2.9261$; an injective Fredholm operator of index zero is
+invertible. These weights are the only ones used in the torus space, and they are the only ones for which that bound has been computed.
+
+\emph{Isolated roots.} The family $L(s)Q$ is analytic on $\C$, with values that are Fredholm of index zero, and it is
+invertible at some point. By the analytic Fredholm theorem its zeros are isolated and of finite algebraic multiplicity.
+The same argument applies to $K(s)=J^\sharp+B^\sharp+s$ in the sharp spaces, with the bound $1.765$ in place of $2.9261$ in
+$\mathbb T^\sharp(129/128,9/8)$.
+
+\subsection{The correction of the background (\cref{prop:mu}, \cref{sec:counting-rouche})}\label{app:correction}
+
+Write $\omega_{\mathrm{ref}}=\omega_A+\omega_B$, $\mu_{\mathrm{ref}}=\mu_A+\mu_B$, and let
+$u=\omegabar-\omega_{\mathrm{ref}}$ be the correction. The estimate~\eqref{eq:RTball} bounds $u$, but the gauge mode
+$g_*=(1+Z)\omegabar$ and the phase translation $\partial_\tau\omegabar$ contain derivatives of $u$, and a bound for a function
+does not give a bound for its derivatives in the same space. They can be recovered without any loss of radius from the equation
+that $u$ satisfies, because its principal part is the free operator $O_\mu$, whose inverse is explicit. In this
+subsection $\|\cdot\|$ is the norm of~\cite{RT2019},
+\[
+  \|v\|=\sum_i\sum_{m,n\in\Z}(65/64)^{|m|}(5/4)^{|n|}\big(|\Re(v_i)_{mn}|+|\Im(v_i)_{mn}|\big),
+\]
+which is not smaller than the norm of $\mathbb T(65/64,5/4)$.
+
+\begin{lemma}[Derivatives of the correction]\label{lem:correction}
+$\|\partial_\tau u\|<10^{-78}$ and $\|(1+Z)u\|<10^{-75}$.
+\end{lemma}
+
+\begin{proof}
+\emph{The equation.} Subtracting $F(\mu_{\mathrm{ref}},\omega_{\mathrm{ref}})$ from $F(\mu,\omegabar)=0$ in~\eqref{eq:F}
+gives $O_\mu u=G$ with
+\[
+  G=-F(\mu_{\mathrm{ref}},\omega_{\mathrm{ref}})-(\mu-\mu_{\mathrm{ref}})(D_O+S\Gamma_1)\omega_{\mathrm{ref}}
+    -\mu S\Gamma_1u-2S\Xi\Gamma_2(\omega_{\mathrm{ref}},u)-S\Xi\Gamma_2(u,u).
+\]
+The bounds published in~\cite[\S4, (33)--(36), (39a)--(39c), and \S5]{RT2019} are
+\[
+  \|F(\mu_{\mathrm{ref}},\omega_{\mathrm{ref}})\|\le2^{-294},\quad \|S\Gamma_1\|\le\tfrac{80}9,\quad
+  \|S\Xi\Gamma_2(v,w)\|\le3\|v\|\|w\|,\quad \|S\Xi\Gamma_2(\omega_A,\cdot)\|\le\tfrac{21}2,
+\]
+together with~\eqref{eq:RTball}. From the data, $\|\omega_A\|\le14.4254$, and the Chebyshev degree is at most $100$ for $\omega_A$
+and at most $1349$ for $\omega_{\mathrm{ref}}$.
+
+\emph{Shifts.} On the coefficients with $n\ge0$ let $(Uv)_{mn}=v_{m,n+1}$ and $(Nv)_{mn}=n\,v_{mn}$, and put $r=4/5$, so that
+$\|U^k\|\le r^k$. Let $D_1=(1+\xi)\partial_\xi+1$ and $D_2=\xi\partial_\xi+1$, so $D_O=\operatorname{diag}(D_2,D_1,D_1,D_1)$. Then
+\[
+  D_k=(I-U^k)^{-1}\big(N+1+(N+k-1)U^k\big),
+\]
+\[
+  (1+\xi)\partial_\xi=(I+U)(I-U)^{-1}N,\qquad \xi\partial_\xi=(I+U^2)(I-U^2)^{-1}N .
+\]
+On degrees $n<N_0$ the first formula gives $\|D_kv\|\le N_0\frac{1+r^k}{1-r^k}\|v\|\le9N_0\|v\|$. Since $\mu<0.17$,
+\begin{align*}
+  \|G\|\le2^{-294}+2^{-277}\Big(&9\,(101\cdot14.4254+1350\cdot2^{-25})+\tfrac{80}9(14.4254+2^{-25})\\
+    &+\tfrac{80}9\cdot0.17+2\,(\tfrac{21}2+3\cdot2^{-25})+3\cdot2^{-277}\Big)<5.47\cdot10^{-80}.
+\end{align*}
+
+\emph{The derivative in $\tau$.} In the Fourier mode $m$, with $\beta=im/2+\mu(n+1)$ and
+$q_k=(\mu(n+k-1)-im/2)/\beta$, the inverse of the block of $O_\mu$ containing $D_k$ is
+$(I+q_kU^k)^{-1}\beta^{-1}(I-U^k)$~\cite[\S3, (22)]{RT2019}. Here $|q_k|\le1$ and $|(im/2)/\beta|\le1$, so in each term of
+the geometric series for $\partial_\tau O_\mu^{-1}$ the product of the multipliers has modulus at most $1$. In the norm $|\Re z|+|\Im z|$ such
+a multiplier costs at most a factor $\sqrt2\le2$, and therefore
+$\|\partial_\tau O_\mu^{-1}\|\le2\,\frac{1+r^k}{1-r^k}\le18$. Hence $\|\partial_\tau u\|\le18\|G\|<10^{-78}$.
+
+\emph{The derivative in $\xi$.} In the first component,
+$\mu(1+Z)u_1=\partial_\tau u_1+\mu D_2u_1=G_1$, so $(1+Z)u_1=\mu^{-1}G_1$. In the components $j=2,3,4$ the equation gives
+$(1+\xi)\partial_\xi u_j=\mu^{-1}(G_j-\partial_\tau u_j)-u_j$, whose norm is at most $H:=19\mu^{-1}\|G\|+2^{-277}$. By the
+formulas above,
+\[
+  \|Nu_j\|\le\frac{1+r}{1-r}\,H=9H,\qquad \|\xi\partial_\xi u_j\|\le\frac{1+r^2}{1-r^2}\,9H=41H .
+\]
+Adding the four components,
+$\|(1+Z)u\|\le\mu^{-1}\|G\|+3\big(2^{-277}+18\mu^{-1}\|G\|+41H\big)<7.8\cdot10^{-76}$.
+
+\emph{Convergence.} The manipulations with derivatives are first made in the spaces with weights $a'<65/64$ and
+$b'<5/4$, where all the series converge because $u$ has finite norm for the original weights, and where $O_\mu$ is injective
+(\cref{prop:fredholm}). The bounds depend continuously on $b'$ and not on $a'$, so they hold in the limit by monotone
+convergence.
+\end{proof}
+
+\emph{The approximations of $x_0$ and $x_1$.} In \cref{sec:counting-rouche} and in the proof of \cref{prop:mu},
+$x_0=\partial_\tau\omegabar$ and $x_1=g_*=(1+Z)\omegabar$ are replaced by $x_0^A=\partial_\tau\omega_A$ and
+$x_1^A=g_A=(1+Z_A)\omega_A$, with $Z_A=\mu_A^{-1}\partial_\tau+\xi\partial_\xi$. Therefore
+\[
+  x_0-x_0^A=\partial_\tau\omega_B+\partial_\tau u,\qquad
+  x_1-x_1^A=(1+Z_A)\omega_B+(\mu^{-1}-\mu_A^{-1})\,\partial_\tau(\omega_A+\omega_B)+(1+Z)u .
+\]
+The terms without $u$ are finite sums, computed from the published data: in $\mathbb T(65/64,5/4)$,
+$\|\partial_\tau\omega_B\|\le1.46\cdot10^{-9}$, $\|(1+Z_A)\omega_B\|\le2.455\cdot10^{-8}$, and the middle term is at most
+$5.2\cdot10^{-10}$. With \cref{lem:correction} this gives the bounds $1.5\cdot10^{-9}$ and $2.51\cdot10^{-8}$ used in the text. In
+the certificates the two terms with $u$ are entered as $10^{-60}$, which is much larger than needed.
 
 \subsection{Radius recovery (\cref{lem:Lreal,lem:recovery})}\label{app:recovery}
 

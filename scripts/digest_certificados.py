@@ -46,7 +46,7 @@ VERIF_PT = {'download script': 'script de download'}
 
 def tabela(linhas_tex, cabecalho):
     return '\n'.join(['% gerado por scripts/digest_certificados.py; nao editar a mao',
-                      r'\begin{tabular}{@{}p{0.33\textwidth}p{0.37\textwidth}rl@{}}', r'\toprule',
+                      r'\begin{tabular}{@{}p{0.31\textwidth}p{0.34\textwidth}rl@{}}', r'\toprule',
                       cabecalho, r'\midrule', *linhas_tex, r'\bottomrule', r'\end{tabular}']) + '\n'
 
 

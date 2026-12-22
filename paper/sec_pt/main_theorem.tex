@@ -60,7 +60,10 @@ suaves em $\tau$ e analíticos reais em $\xi$ até o cone de luz e através dele
 
 Aqui $Z=\mu^{-1}\partial_\tau+\xi\partial_\xi$. O autovetor $g_*$ é um perfil; o modo de Floquet correspondente
 $e^{\mu\tau}g_*$ é a derivada de Lie do fundo ao longo de $X_0=\partial_{u_-}+\partial_{u_+}=e^{\mu\tau}(\mu^{-1}\partial_\tau+\xi\partial_\xi)$,
-o gerador das translações do ponto singular $(u_-,u_+)=(0,0)$ (\cref{lem:cone}).
+o gerador das translações do ponto singular $(u_-,u_+)=(0,0)$ (\cref{lem:cone}). A \cref{fig:spectrum} mostra as
+quatro raízes e as regiões em que elas são contadas.
+
+\input{sec_pt/fig_spectrum}
 
 \begin{remark}[O expoente crítico]\label{rem:gamma}
 Por~\eqref{eq:lambda} e pelo valor de $K$ de~\cite{RT2019}, o único modo físico instável cresce como
@@ -113,18 +116,13 @@ de verificação e os dados estão disponíveis publicamente (\cref{sec:computat
 \end{remark}
 
 \subsection{Estrutura da prova}\label{sec:main-structure}
-A prova tem três camadas.
-\begin{enumerate}[label=(\roman*),leftmargin=*]
-\item \emph{Geometria} (\cref{sec:physical}). Todo modo de Floquet físico com $\Re s>0$ pode ser posto, por uma
-  transformação de gauge, na forma usada por Reiterer e Trubowitz, e então corresponde a um elemento de
-  $\ker L(s)\cap\ker C(s)$; reciprocamente, todo elemento desses vem de um modo físico. Os únicos modos de gauge
-  com $\Re s>0$ são os múltiplos de $e^{\mu\tau}g_*$ (\cref{lem:gauge}). Isso reduz a
-  parte~(2) à parte~(1), junto com o comportamento dos vínculos em cada espaço de raízes.
-\item \emph{Contagem} (\cref{sec:counting}). O número de raízes de $L$ no semiplano direito é
-  calculado por uma versão para operadores do teorema de Rouch\'e com uma referência de dimensão finita, após uma
-  deflação de posto dois (de Brauer) das duas raízes de gauge $0$ e $\mu$.
-\item \emph{Identificação} (\cref{sec:roots}). Cada raiz é localizada, e mostra-se que é simples, por um
-  argumento de Newton--Kantorovich, e mostra-se que o seu autovetor ou viola os vínculos (por uma
-  cota inferior explícita), ou é gauge puro, ou, no caso de $\sphys$, os satisfaz em todo o espaço de raízes
-  (pela injetividade do operador de propagação dos vínculos $K$).
-\end{enumerate}
+A estratégia foi descrita na \cref{sec:intro-strategy}. A \cref{fig:structure} mostra como os enunciados principais
+dependem uns dos outros. A coluna da direita trata apenas do operador $L$ e prova a parte~(1). A coluna da esquerda liga
+$L$ à geometria, e a parte~(2) segue das duas juntas.
+
+Num ponto, a ordem da exposição não é a ordem lógica. A reconstrução dos modos físicos (\cref{lem:R}) usa, na ressonância
+$s\equiv\mu$, que a raiz $\mu$ é simples, e isso só é provado na \cref{sec:roots} (\cref{prop:mu}). Não há circularidade:
+a prova da \cref{prop:mu} usa as \cref{sec:setting,sec:counting} e, da \cref{sec:physical}, apenas a identidade
+$L(\mu)g_*=0$, que é verificada diretamente no \cref{app:gauge}.
+
+\input{sec_pt/fig_structure}

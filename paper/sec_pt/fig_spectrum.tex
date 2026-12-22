@@ -1,0 +1,54 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=4pt]},
+  gauge/.style={draw,fill=white,rectangle,minimum size=4.6pt,inner sep=0pt,line width=.7pt},
+  viol/.style={draw,fill=white,circle,minimum size=5pt,inner sep=0pt,line width=.7pt},
+  phys/.style={fill=black,circle,minimum size=6pt,inner sep=0pt},
+  zero/.style={draw,fill=white,diamond,minimum size=6.4pt,inner sep=0pt,line width=.7pt}]
+% painel (a): 4.1 cm por unidade em Re s, 3.4 cm por unidade em Im s
+\begin{scope}[x=3.95cm,y=3.4cm]
+  \fill[black!9] (2.9261,-.25) rectangle (3.2,.75);
+  \draw[black!35,densely dotted] (0,0) -- (3,0) (0,.5) -- (3,.5);
+  \draw[line width=.8pt] (0,-.25) rectangle (3,.25);
+  \draw[line width=.8pt] (0,.25) rectangle (3,.75);
+  \draw[dashed,line width=.6pt] (2.9261,-.25) -- (2.9261,.75);
+  \draw[->,black!60] (0,-.25) -- (3.32,-.25) node[right,black] {$\Re s$};
+  \draw[->,black!60] (0,-.25) -- (0,.86) node[above,black] {$\Im s$};
+  \foreach \y/\l in {-.25/{-\frac14},0/0,.25/{\frac14},.5/{\frac12},.75/{\frac34}}
+    \draw[black!60] (0,\y) -- ++(-1.5pt,0) node[left,black] {$\l$};
+  \foreach \x in {0,1,2,3} \draw[black!60] (\x,-.25) -- ++(0,-2pt) node[below,black] {$\x$};
+  \node at (1.75,.12) {$\Omega_A$: três raízes};
+  \node at (1.75,.62) {$\Omega_B$: uma raiz};
+  \node[anchor=south] at (2.82,.77) {sem raízes para $\Re s>2.9261$};
+  \node[zero] at (0,0) {};
+  \node[gauge,label={[yshift=-1pt]above:$\mu$}] at (.16830708,0) {};
+  \node[viol,label={[yshift=-1pt]above:$\sK$}] at (.40102473,0) {};
+  \node[phys,label={[yshift=-1pt]above:$\sphys$}] at (.73317966,0) {};
+  \node[viol,label={[xshift=13pt,yshift=-2pt]above:$\sB+\frac i2$}] at (.04141941,.5) {};
+  \node[anchor=west] at (-.42,.98) {\textup{(a)}};
+\end{scope}
+% painel (b): eixo real, 15.4 cm por unidade
+\begin{scope}[x=14.8cm,y=1cm,yshift=-2.9cm]
+  \draw[->,black!60] (0,0) -- (.84,0) node[right,black] {$s$};
+  \foreach \x in {0,.2,.4,.6,.8} \draw[black!60] (\x,0) -- ++(0,-2pt) node[below,black] {$\x$};
+  \node[zero,label=above:{$0$}] at (0,0) {};
+  \node[viol,label=above:{$\sB$}] at (.04141941,0) {};
+  \node[gauge,label=above:{$\mu$}] at (.16830708,0) {};
+  \node[viol,label=above:{$\sK$}] at (.40102473,0) {};
+  \node[phys,label=above:{$\sphys$}] at (.73317966,0) {};
+  \node[anchor=west] at (-.112,.55) {\textup{(b)}};
+\end{scope}
+\begin{scope}[yshift=-4.15cm]
+  \node[phys] at (0,0) {}; \node[anchor=west] at (.12,0) {modo físico};
+  \node[gauge] at (2.9,0) {}; \node[anchor=west] at (2.9+.12,0) {gauge};
+  \node[viol] at (4.7,0) {}; \node[anchor=west] at (4.7+.12,0) {viola os vínculos};
+  \node[zero] at (8.3,0) {}; \node[anchor=west] at (8.3+.12,0) {translação da fase};
+\end{scope}
+\end{tikzpicture}
+\caption{As raízes de $L$ com $\Re s\ge0$. (a) Um período de $L_A$, com os retângulos $\Omega_A$ e $\Omega_B$ da
+\cref{sec:counting}. O teorema de Rouché é aplicado nas suas fronteiras; à direita da linha tracejada não há raízes, pelo
+\cref{thm:counts}~(i). A raiz $\sB$ pertence ao setor~B e aparece em $L_A$ deslocada de $\tfrac i2$. A raiz $s=0$ está na fronteira e é
+removida por deflação. (b) Os representantes reais das quatro classes de Floquet, e $s=0$. Os intervalos do
+Teorema Principal são menores que os símbolos.}
+\label{fig:spectrum}
+\end{figure}

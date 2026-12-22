@@ -1,7 +1,8 @@
 \section{Cálculo rigoroso e reprodutibilidade}\label{sec:computation}
 
 Esta seção descreve em que consistem as partes da prova assistidas por computador, em que é preciso confiar e como
-um leitor pode conferi-las.
+um leitor pode conferi-las. Quem quiser apenas conferir as desigualdades finais precisa do programa de verificação da
+\cref{sec:computation-verify} e de cerca de duas horas de cálculo.
 
 \subsection{Aritmética e base de confiança}\label{sec:computation-arith}
 
@@ -11,10 +12,12 @@ Três tipos de cálculo entram nos certificados.
   certificado, a saber, as condições de Perron $Nv\le\theta v$ com $\theta<1$ do
   \cref{lem:perron}, as condições de Newton--Kantorovich da \cref{sec:roots-nk}, as coberturas dos contornos e
   da região da \cref{prop:Kinj}, o polinômio de deflação $q$ e o fato F1.
-\item \emph{Aritmética de bolas} com Arb~\cite{Arb}, por meio do \texttt{python-flint}: as cotas dos símbolos do
+\item \emph{Aritmética de bolas} com Arb~\cite{Arb}, por meio do \texttt{python-flint}~\cite{PythonFlint}: as cotas dos símbolos do
   \cref{lem:F3} e a folga entre os pontos da grade.
 \item \emph{Cotas a posteriori sobre cálculos em ponto flutuante.} A álgebra linear de grande porte (dimensão $14016$ para a
-  referência finita, janelas de dimensão até $11200$) é feita em dupla precisão IEEE. Os resultados em ponto flutuante
+  referência finita, janelas de dimensão até $11200$) é feita em dupla precisão IEEE com
+  NumPy~\cite{NumPy} e SciPy~\cite{SciPy}; as decomposições de Schur são calculadas por \texttt{scipy.linalg.schur}, que
+  chama o LAPACK. Os resultados em ponto flutuante
   são usados apenas como inversas aproximadas, resolvedores ou vetores de teste, e toda quantidade que entra num certificado é
   cotada rigorosamente: os resíduos são calculados com cotas de arredondamento entrada a entrada da forma padrão
   $\gamma_n\||M||X|\|$~\cite{Higham2002}; as normas de inversas são cotadas por desigualdades de Loewner verificadas,
@@ -26,15 +29,17 @@ a aritmética IEEE~754 com arredondamento para o mais próximo, como supõem as 
 programa de verificação, que é curto para cada conferência e está disponível para inspeção. Nenhuma parte da cadeia final
 está formalizada num assistente de provas.
 
-Como as entradas em ponto flutuante dependem da biblioteca BLAS e do número de threads, refazer um
-certificado em outra máquina reproduz o $\theta$ racional apenas a menos de $\sim10^{-16}$, não exatamente; o
-critério de sucesso de uma reprodução é $\theta<1$, com uma diferença na escala do arredondamento.
+As entradas em ponto flutuante dependem da biblioteca BLAS e do número de threads. Por isso, um certificado recalculado em
+outra máquina não é idêntico ao gravado. As diferenças que observamos em $\theta$ são da ordem de $10^{-16}$. O programa de
+verificação aceita um certificado recalculado se ele é válido, em particular $\theta<1$, se não passa das cotas impressas
+neste artigo e se concorda com o gravado a menos de $10^{-9}$ em termos relativos. Essa tolerância é muito maior do que as
+diferenças observadas e não tem papel na prova, que só precisa de um certificado válido.
 
 \subsection{Os certificados}\label{sec:computation-certs}
 
 A \cref{tab:certs} lista os certificados calculados, os resultados que eles estabelecem e o seu custo aproximado. Os
-cálculos foram feitos em cinco computadores comuns, com quatro a seis núcleos e $7$--$31$\,GB de memória; a cadeia
-inteira leva alguns dias em três ou quatro dessas máquinas. Os maiores cálculos individuais são a decomposição de Schur
+cálculos foram feitos em cinco computadores comuns, com quatro a seis núcleos e $7$--$31$\,GB de memória; o cálculo
+completo leva vários dias em três ou quatro dessas máquinas. Os maiores cálculos individuais são a decomposição de Schur
 da referência finita e as cotas de Loewner do seu resolvente (horas por centro do contorno), e as
 caudas com $26$ janelas densas (três a seis horas por centro).
 
@@ -58,7 +63,7 @@ $154$ células e Rouch\'e para $K$ & \cref{prop:Kinj} & $\sim$1 dia, 3 máquinas
 F1 & \cref{lem:F1} & segundos \\
 \bottomrule
 \end{tabular}
-\caption{Certificados calculados. Os nomes dos arquivos e os hashes sha256 estão listados no \cref{app:certificates}.}
+\caption{Certificados calculados. Os nomes dos arquivos e os hashes SHA-256 estão listados no \cref{app:certificates}.}
 \label{tab:certs}
 \end{table}
 
@@ -83,12 +88,10 @@ dos certificados a partir dos arquivos de certificado gravados (pequenos arquivo
 Alguns certificados entram no nível 1 apenas pelos seus valores gravados, e só são recalculados no nível 2: as cotas dos
 símbolos e das partes livres (o nível 1 recombina as faixas gravadas), e as cotas de Perron das $16$ células do
 argumento de Rouch\'e para $K$.
-Ele leva cerca de duas horas em quatro núcleos. Todas as conferências passam: a pior raiz de Perron nos discos é $0.99910$, com
+Ele leva cerca de duas horas em quatro núcleos. Todas as conferências passam: a maior raiz de Perron nos discos é no máximo $0.99910$, com
 diferenças para os valores gravados $\le7.8\cdot10^{-16}$, e, nas máquinas em que foram gerados, os dados de
-Newton--Kantorovich, os testemunhos e as células são reproduzidos de forma idêntica. Em outras plataformas, as
-entradas em ponto flutuante dos certificados podem diferir nos últimos bits, e o mesmo acontece com os racionais recalculados; o programa
-confere então que cada certificado recalculado é válido, não passa das cotas publicadas aqui e concorda com o gravado
-a menos de $10^{-9}$ relativo.
+Newton--Kantorovich, os testemunhos e as células são reproduzidos de forma idêntica. Em outras plataformas, a comparação é a
+descrita na \cref{sec:computation-arith}.
 
 O \emph{nível 2} recalcula os certificados intermediários a partir dos dados de~\cite{RT2019}. Como amostra, recalculamos
 do zero, numa máquina diferente:
@@ -101,72 +104,34 @@ do zero, numa máquina diferente:
 \subsection{Disponibilidade de dados e código}\label{sec:computation-data}
 
 O código, os arquivos de certificado, o programa de verificação e um guia de reprodução estão disponíveis em
-\url{https://github.com/edivaldo-amaral/choptuik-espectro} (licença MIT)~\cite{Repo2026}. Os arquivos de dados grandes, a saber, a matriz
+\url{https://github.com/edivaldo-amaral/choptuik-espectro} (licença MIT)~\cite{Repo2026}. Esta versão do
+artigo corresponde à tag \texttt{v3-correcao-sgamma1} do repositório. Os arquivos de dados grandes, a saber, a matriz
 de referência, os seus fatores de Schur e os fatores de acoplamento ($16$\,GiB), estão depositados no Zenodo, DOI
-\href{https://doi.org/10.5281/zenodo.23222363}{10.5281/zenodo.23222363} (CC BY 4.0)~\cite{Zenodo2026}, com hashes sha256 que
+\href{https://doi.org/10.5281/zenodo.23222363}{10.5281/zenodo.23222363} (CC BY 4.0)~\cite{Zenodo2026}, com hashes SHA-256 que
 também estão registrados nos arquivos de certificado. Os dados de~\cite{RT2019} não são redistribuídos; um script os baixa
-do fonte de~\cite{RT2019} no arXiv e confere os seus hashes sha256.
+do fonte de~\cite{RT2019} no arXiv e confere os seus hashes SHA-256.
 
-\subsection{Conferências independentes assistidas por IA}\label{sec:computation-reviews}
+\subsection{Verificação adicional e alcance das conferências}\label{sec:computation-limits}
 
-Antes de serem usados, os certificados e os lemas foram conferidos por agentes de IA independentes dos que produziram o
-trabalho, com as exceções listadas abaixo. Essas conferências não são revisões por especialistas humanos. O protocolo foi
-desenhado para que uma conferência produza evidência verificável, e não uma opinião:
-\begin{itemize}[leftmargin=*]
-\item o agente conferente rodava num modelo diferente do que produziu o trabalho, com contexto limpo;
-\item ele recebia as alegações enunciadas com precisão, as derivações sob revisão, o código e os dados, mas não
-  as conclusões do autor nem auditorias anteriores;
-\item ele tinha de entregar um artefato por alegação: uma derivação independente, uma implementação independente ou um
-  cálculo direto da quantidade verdadeira para comparar com a cota;
-\item antes de cada conferência era tirado um snapshot com manifesto sha256, comparado ao final dela.
-\end{itemize}
-Houve doze conferências desse tipo:
-\begin{itemize}[leftmargin=*]
-\item as células da \cref{prop:Kinj} (uma conferência anterior delas, com outra ferramenta, foi superficial e não é
-  contada);
-\item os certificados em $\sK$ (com o argumento de Rouch\'e para $K$), em $\mu$ e em $\sphys$;
-\item os argumentos de Rouch\'e das duas faixas, incluindo o certificado em $\sB$;
-\item os lemas estruturais e a cadeia da prova;
-\item o lema de gauge, a reconstrução direta e a recíproca;
-\item as hipóteses de modelagem;
-\item o manuscrito inteiro, alegação por alegação, contra os arquivos de certificado.
-\end{itemize}
-Uma parte não foi conferida isoladamente: os cálculos dos símbolos do \cref{lem:F3} foram examinados apenas no seu uso,
-não recalculados. Nenhuma das conferências derrubou um resultado. Todas encontraram lacunas, sobretudo de rastreabilidade ou de enunciado,
-e algumas de derivação: por exemplo, uma encontrou que uma versão inicial das células usava a aproximação diádica de
-$\mu$ em vez do valor verdadeiro, e outra que o erro da deflação fora da caixa finita tinha sido omitido. Todas
-foram corrigidas antes de os resultados serem usados; os relatórios e artefatos estão no repositório.
+Os argumentos analíticos estão neste artigo; algumas estimativas de rotina aparecem em forma de esboço, com as suas
+constantes conferidas por código no repositório (\cref{app:lemmas}). Toda cota calculada é produzida por código que pode
+ser inspecionado e rodado de novo a partir dos arquivos de certificado e dos dados. Algumas cotas intermediárias entram no
+nível~1 apenas pelos seus valores gravados, como listado na \cref{sec:computation-verify}, e só são recalculadas no
+nível~2, no qual uma amostra delas foi recalculada a partir dos dados de~\cite{RT2019}.
 
-\subsection{Uso de assistentes de IA}\label{sec:computation-ai}
+Os lemas e os certificados também foram examinados em doze conferências separadas, feitas por agentes de IA que rodavam num
+modelo diferente do que produziu o trabalho. Cada conferência tinha de entregar uma derivação, uma implementação ou um
+cálculo direto para cada alegação. As conferências encontraram lacunas de rastreabilidade, de enunciado e, em alguns casos,
+de derivação, que foram corrigidas; nenhuma delas derrubou um resultado. Os cálculos dos símbolos do \cref{lem:F3} foram
+examinados apenas no seu uso, e não foram recalculados de forma independente.
 
-Este trabalho foi feito com uso extensivo de assistentes de IA, entre setembro e outubro de 2026. Descrevemos o seu papel
-como exige a política da revista.
+Esta versão corrige uma constante. Na versão~2, a norma de $S\Gamma_1$ no espaço do toro era cotada por duas vezes a norma da
+divisão por $\xi$. O fator $2$ está certo quando as componentes são somadas em $\ell^1$, mas a norma do toro as soma em
+$\ell^2$, e então o fator é $\sqrt{3+\sqrt5}<2.2883$. A constante sempre multiplica $|\mu-\mu_A|\le3.9\cdot10^{-11}$, de modo
+que o efeito é pequeno: depois de regenerados todos os certificados que dependem dela, algumas das cotas impressas mudaram
+no último dígito, e nenhum enunciado mudou. As doze conferências não tinham detectado esse erro. Ele foi encontrado depois,
+num trabalho relacionado do autor, também com assistência de IA.
 
-\emph{Escopo.} Os assistentes escreveram a maior parte do código, fizeram a maior parte das derivações e dos cálculos, prepararam
-a documentação e redigiram este manuscrito. A sua contribuição é substancial e não se limita à edição do
-texto.
-
-\emph{O papel do autor.} O autor propôs o problema, o espectro instável da solução de~\cite{RT2019}, que
-os seus autores deixaram em aberto; dirigiu o projeto e escolheu entre as abordagens; rodou os cálculos nas suas próprias
-máquinas e em máquinas emprestadas; conferiu os argumentos e os resultados; e assume total responsabilidade pelo conteúdo
-deste artigo.
-
-\emph{Ferramentas.} O assistente principal foi o Claude (Anthropic), usado por meio do ambiente Claude Code, com os modelos
-\texttt{claude-opus-5} e, depois, \texttt{claude-opus-5-5}. O agente Codex, da OpenAI, foi usado na primeira sessão
-exploratória e durante um intervalo de três dias, com os modelos \texttt{gpt-5.6-luna}, \texttt{gpt-5.6-sol},
-\texttt{gpt-6-astra} e \texttt{gpt-reserve}; tudo o que foi produzido nesse intervalo foi auditado e rederivado ou
-conferido antes do uso. As conferências da \cref{sec:computation-reviews} foram feitas por agentes Claude rodando
-\texttt{claude-fable-5-1}, um modelo diferente do que produziu o trabalho. A pedido do autor, uma versão preliminar do
-manuscrito também foi lida pelo ChatGPT (OpenAI, modelo Sol 6.1); os seus comentários foram conferidos contra os certificados e
-as fontes antes de serem incorporados. Os identificadores dos modelos são os registrados nos logs das sessões; um relato datado das sessões está no arquivo \texttt{paper/AI\_USE.md} do
-repositório. Esta tradução para o português também foi feita com o Claude (\texttt{claude-opus-5-5}) e revisada pelo autor.
-
-\emph{Limites da verificação.} Os argumentos analíticos estão neste artigo; algumas estimativas de rotina aparecem em
-forma de esboço, com as suas constantes conferidas por código no repositório (\cref{app:lemmas}). Toda cota calculada é
-produzida por código que pode ser inspecionado e rodado de novo a partir dos arquivos de certificado e dos dados. As desigualdades finais dos
-certificados são refeitas pelo programa de verificação (nível~1 da \cref{sec:computation-verify}); algumas cotas
-intermediárias entram no nível~1 apenas pelos seus valores gravados, como listado na \cref{sec:computation-verify}, e só são recalculadas
-no nível~2, no qual uma amostra dos certificados intermediários foi recalculada a partir dos dados
-de~\cite{RT2019}. Os lemas e a maior parte dos certificados também foram
-examinados pelas conferências da \cref{sec:computation-reviews}, com as exceções listadas ali. Nada disso substitui a
-revisão por pares; o objetivo é que a confiança no resultado não dependa do processo que o produziu.
+Nenhuma parte deste trabalho foi revisada por especialistas humanos, e nada do que está descrito acima substitui a revisão
+por pares. Os certificados e o programa de verificação servem para que um leitor possa conferir o resultado sem precisar
+confiar no processo que o produziu.

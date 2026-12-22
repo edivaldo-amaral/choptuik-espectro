@@ -2,11 +2,12 @@
 
 \subsection{What the theorem says about critical collapse}
 
-In the standard picture of critical collapse~\cite{GundlachMartinGarcia2007}, initial data near the threshold of
+In the standard picture of critical collapse~\cite{GundlachMartinGarcia2007},
+initial data near the threshold of
 black hole formation evolve for a long time close to the critical solution, and the deviation is dominated by its
 single growing mode, $e^{\lambda T}$. If the initial data depend on a parameter $p$, the black hole mass then
 scales like $(p-p_*)^\gamma$ with $\gamma=1/\lambda$, modulated by a periodic wiggle in the discretely self-similar
-case. The Main Theorem supplies the spectral input of this picture for spherically symmetric scalar field
+case~\cite{Gundlach1997,HodPiran1997}. The Main Theorem supplies the spectral input of this picture for spherically symmetric scalar field
 collapse: there is exactly one unstable mode, it is simple, and $\lambda\in[2.674040,\,2.674115]$. Turning the
 picture into a theorem needs further ingredients, among them the following; the regularity question of
 \cref{sec:discussion-regularity} and the neutral modes of \cref{rem:neutral} would also have to be addressed.
@@ -18,38 +19,67 @@ picture into a theorem needs further ingredients, among them the following; the 
   codimension stability of time-periodic symmetric hyperbolic equations with a compact resolvent sufficiently far to the right in the complex
   plane, motivated by discretely self-similar spacetimes~\cite{Reiterer2015}; whether its hypotheses hold for the
   present formulation is not addressed here.
-\item \emph{Nonlinear stability:} a codimension-one stable manifold of the critical solution.
+\item \emph{Nonlinear stability:} a codimension-one stable manifold of the critical solution. Results of this type
+  have been proved for self-similar blowup in a supercritical wave equation~\cite{GlogicSchorkhuber2021}.
 \item \emph{Global aspects.} The solution of~\cite{RT2019} is constructed on a neighbourhood of the past light cone
-  of the singularity; the threshold picture concerns asymptotically flat data.
+  of the singularity; the threshold picture concerns asymptotically flat data. The global structure of the critical
+  solution beyond the past light cone, including its Cauchy horizon, has been studied
+  in~\cite{MartinGarciaGundlach2003}.
 \end{enumerate}
-The numerical agreement of $1/\lambda$ with the measured exponent $\gamma\approx0.374$ is therefore a consistency
-check, not a consequence.
+The numerical agreement of $1/\lambda$ with the measured exponent $\gamma\approx0.374$~\cite{HamadeStewart1996} is therefore a consistency
+check, not a consequence of the theorem.
 
-\subsection{Nonspherical perturbations}
+\subsection{Growing modes that violate the constraints}\label{sec:discussion-constraints}
 
-Reiterer and Trubowitz describe the numerical evidence on general perturbations as inconclusive~\cite{RT2019},
-citing the linear analysis of Mart\'in-Garc\'ia and Gundlach~\cite{MartinGarciaGundlach1999}, who found all
+The operator $L$ is the linearization of the evolution equations selected in~\cite{RT2019}; the constraints enter
+through the separate map $C$, and they are propagated by the evolution through the identity $KC=ML$. Identifying
+exponents that differ by integer multiples of $i/2$, the Main Theorem shows that $L$ has exactly four growing classes:
+the gauge root $\mu$, the physical root $\sphys$, and two more, $\sB\approx0.0414$ and $\sK\approx0.4010$, whose
+eigenvectors violate the constraints by explicit lower bounds (\cref{prop:witness}). In terms of the growth rate
+$\lambda=2\pi s/K$ in logarithmic time they correspond to $\lambda\approx0.151$ and $\lambda\approx1.463$, against
+$\lambda\approx2.674$ for the physical mode. They are not modes of the linearized Einstein--scalar field system, and
+they do not affect the count of physical instabilities. They are, however, growing modal solutions of the selected
+evolution equations: a complete spectral computation of this same operator, in the realizations of
+\cref{sec:setting-realizations} and without enforcing the constraints, should find three growing non-gauge classes, of
+which only one satisfies the constraints. This count depends on the formulation. Adding to the evolution equations a
+multiple of the constraints changes $L$ into $L+AC$, which keeps every root whose eigenvector satisfies the
+constraints but may move the others; and it does not apply to constrained calculations such as that
+of~\cite{Gundlach1997}, in which one field is reconstructed from the constraint at each step. To prove exact
+constraint satisfaction at the physical root, we use $KC=ML$ and the injectivity of $K$ there (\cref{sec:roots-K}),
+rather than a small constraint residual on an approximate eigenvector.
+
+\subsection{Nonspherical perturbations}\label{sec:discussion-nonspherical}
+
+Reiterer and Trubowitz remark that the numerical results on perturbations ``seem to be inconclusive''~\cite[\S1]{RT2019},
+pointing to the linear analysis of Mart\'in-Garc\'ia and Gundlach~\cite{MartinGarciaGundlach1999}, who found all
 nonspherical perturbations to decay, and the axisymmetric nonlinear evolutions
-of~\cite{ChoptuikHirschmannLieblingPretorius2003}. The delicate sector is the polar (even) sector with $\ell=2$,
-whose least damped mode was found at $\kappa\Delta\approx-0.07$, close to the imaginary axis.
+of~\cite{ChoptuikHirschmannLieblingPretorius2003}. Nonlinear evolutions of nonspherical data have since been
+carried out in axisymmetry and in three dimensions~\cite{Baumgarte2018,Deppe2019}; in axisymmetry,
+small departures from spherical symmetry were found to decay, consistently with linear perturbation theory, while
+larger ones may grow~\cite{Baumgarte2018}. The delicate sector is the polar (even) sector with $\ell=2$,
+whose least damped mode was found at $\kappa\Delta\approx-0.07$, close to the imaginary axis~\cite{MartinGarciaGundlach1999}.
 
-As a first step toward extending the Main Theorem, we have written the Gerlach--Sengupta
-equations~\cite{GerlachSengupta1979} on the background of~\cite{RT2019}, in the variables $\omega$ and $\mu$, and
-solved them numerically by spectral collocation, keeping the light cone inside the domain and filtering spurious
-solutions by regularity and by the constraints. This computation is \emph{not} rigorous and is not part of the
-theorem. In both sectors, for $\ell=2$ and $\ell=3$, it is consistent with the values
+We have written the Gerlach--Sengupta equations~\cite{GerlachSengupta1979} on the background of~\cite{RT2019}, in the
+variables $\omega$ and $\mu$, and solved them numerically by spectral collocation, keeping the light cone inside the
+domain and filtering spurious solutions by regularity and by the constraints. This computation is \emph{not} rigorous
+and is not part of the theorem. In both sectors, for $\ell=2$ and $\ell=3$, it is consistent with the values
 of~\cite{MartinGarciaGundlach1999} within the precision of their finite-difference computation; for instance
 $\kappa\Delta\approx-2.320$ against their $-2.30$ for the axial mode with $\ell=2$. For the polar mode with $\ell=2$
 it gives
 \[
   s\approx-0.004764\pm0.147345\,i,\qquad \kappa\Delta=4\pi\Re s\approx-0.0599,
 \]
-against their $-0.07$, and stable under refinement of our discretization to about $2\cdot10^{-5}$, which is
+against their $-0.07$, and stable under refinement of our discretization to about $2\cdot10^{-5}$. This is
 numerical evidence and not a certified bound: the mode is damped, but at a distance of only $0.005$ from the
-axis. A rigorous count for $\ell\ge1$ appears feasible with the methods of this paper, using a deflation and a
-Newton--Kantorovich enclosure for this mode, the constraint structure in the certificate, and a bound uniform in
-large $\ell$. Together with the Main Theorem it would give exactly one unstable mode for general linear perturbations,
-in the spectral sense.
+axis.
+
+This polar sector with $\ell=2$ is the subject of a subsequent preprint~\cite{GoncalvesT3}. It proves, with computer
+assistance, that every polar perturbation of degree two of Floquet type with $\Re s\ge0$ is pure gauge, in a stated
+regularity class. The result is conditional: it uses explicit assumptions on the background data, on the
+computations in a compact region of the parameter $s$, and on the identification of the computed bounds with the exact
+operator. The axial perturbations and the polar ones with $\ell\neq2$ are not covered there, and we do not know of a
+rigorous result about them. A proof that Choptuik's spacetime has exactly one unstable mode under general linear
+perturbations would need these sectors, including a bound that is uniform for large $\ell$.
 
 \subsection{Regularity}\label{sec:discussion-regularity}
 
@@ -59,16 +89,17 @@ $\Re s>0$ that is merely smooth in $\xi$ is analytic is an open regularity quest
 periodic in $\tau$. Our radius recovery (\cref{lem:recovery}) works for every weight $\kappa_2'>1$, but its bound on
 the free part degenerates like $1/(\kappa_2'-1)$, so it does not reach $\kappa_2'=1$.
 
-\subsection{On the method}
+\subsection{On the method}\label{sec:discussion-method}
 
-What made the count feasible on ordinary computers was a combination of choices of formulation.
+Several choices of formulation made the count feasible on ordinary computers.
 \begin{itemize}[leftmargin=*]
 \item \emph{A finite reference instead of a majorant of the exterior.} An earlier approach bounded the resolvent of
   the finite section and the operator outside it separately; it required truncations and constants out of reach
   without high-performance computing. Comparing $L$ with a block-diagonal reference whose zeros are those of a
   finite matrix needs only bounds along the contour.
 \item \emph{A space in which the background is pointwise.} On the torus space the numerical range of the background
-  reduces to the symbol, which gave the exclusion bound $2.93$, against $414$ from block-by-block majorants.
+  reduces to the symbol, which gave the exclusion bound $2.93$, against $414$ from a crude Neumann series and $10.92$
+  from block-by-block majorants.
 \item \emph{The Perron criterion} for block matrices of norms, instead of the spectral norm of such a matrix.
 \item \emph{Deflation of the gauge roots,} which lie on or near the contour.
 \item \emph{Constraints through $K$.} In a floating-point diagnostic on the truncation $12\times36$, the maximum

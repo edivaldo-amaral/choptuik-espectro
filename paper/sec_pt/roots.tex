@@ -4,6 +4,15 @@ Pelo \cref{thm:counts}, $L_A$ tem três raízes em $\Omega_A$ e uma em $\Omega_B
 delas, prova que cada uma é algebricamente simples e determina o comportamento do seu autovetor em relação
 aos vínculos. Junto com a \cref{prop:physmult}, isso prova o Teorema Principal (\cref{sec:roots-proof}).
 
+\emph{Guia desta seção.} A contagem nos diz quantas raízes existem, mas não onde elas estão, nem o que os seus autovetores
+significam. Mostramos primeiro que um pequeno disco em torno de cada um de quatro valores numéricos contém exatamente uma
+raiz, e que essa raiz é simples (\cref{prop:nk}); pela contagem, não há outras. Mostramos então que as quatro raízes são
+reais (\cref{prop:real}) e as classificamos uma a uma. A raiz do primeiro disco é $\mu$, porque conhecemos exatamente o seu
+autovetor (\cref{prop:mu}). Os autovetores em $\sK$ e $\sB$ violam os vínculos, o que só exige uma cota inferior de
+$\|C(s)h\|$ (\cref{prop:witness}). Em $\sphys$ precisamos do contrário, $C(\sphys)h=0$, e nenhuma cota numérica prova que
+uma quantidade é exatamente zero. A identidade $KC=ML$ toma o lugar dela: $C(\sphys)h$ está no núcleo de $K(\sphys)$, e
+esse núcleo é trivial (\cref{prop:Kinj}).
+
 \subsection{Newton--Kantorovich para o sistema aumentado}\label{sec:roots-nk}
 
 Fixe $c_0$ com $\Re c_0>-\mu$, seja $Q_0=(J+c_0)^{-1}$, e seja $\ell$ um funcional limitado. Os autopares
@@ -28,7 +37,8 @@ simples. $DF$ é uma perturbação de posto finito de um operador de Fredholm de
 equivale à invertibilidade.
 \end{proof}
 
-Usamos o teorema de Newton--Kantorovich na seguinte forma padrão~\cite{NakaoPlumWatanabe2019}. Sejam
+Usamos um argumento do tipo de Newton--Kantorovich, na forma de ponto fixo comum na numérica
+rigorosa~\cite{vandenBergLessard2015}; como $F$ é quadrática, ele se reduz ao princípio da contração. Sejam
 $x_0=(y_0,\lambda_0)$ um zero aproximado e $\mathcal A$ uma inversa aproximada de $DF(x_0)$, e suponha que, em
 alguma norma,
 \[
@@ -37,7 +47,11 @@ alguma norma,
 Se $\mathcal A$ é injetivo (aqui ele é invertível por construção) e $(1-\theta)^2>4Z_2Y$, então $T(x)=x-\mathcal AF(x)$ é uma contração da bola $B(x_0,r)$,
 $r=\big(1-\theta-\sqrt{(1-\theta)^2-4Z_2Y}\big)/(2Z_2)$, de modo que $F$ tem um único zero $x_*$ ali, e
 $\|I-\mathcal A\,DF(x_*)\|<1$, de modo que $DF(x_*)$ é invertível. A unicidade vale em toda bola $B(x_0,\rho)$ com
-$\theta+2Z_2\rho<1$.
+$\theta+2Z_2\rho<1$. De fato, para $x\in B(x_0,\rho)$,
+$T(x)-x_0=-\mathcal AF(x_0)+(I-\mathcal A\,DF(x_0))(x-x_0)-\tfrac12\mathcal A\,D^2F[x-x_0,x-x_0]$ e
+$DT(x)=I-\mathcal A\,DF(x_0)-\mathcal A\,D^2F[x-x_0,\cdot\,]$, de modo que $\|T(x)-x_0\|\le Y+\theta\rho+Z_2\rho^2$ e
+$\|DT(x)\|\le\theta+2Z_2\rho$; em $\rho=r$, a menor raiz de $Z_2\rho^2-(1-\theta)\rho+Y$, a primeira cota é igual a $r$
+e a segunda é igual a $1-\sqrt{(1-\theta)^2-4Z_2Y}<1$.
 
 A norma é um máximo ponderado de normas de blocos sobre os mesmos três níveis da \cref{sec:counting-reference}:
 a caixa finita aumentada $Z'$ ($Z$ mais a linha e a coluna acrescentadas), as $26$ janelas e a parte distante. A
@@ -50,26 +64,30 @@ $h_0$ é obtido por iteração inversa na matriz ponderada.
 Para cada linha da tabela, existe um único zero $x_*=(y_*,\lambda_*)$ de $F$ em $B(x_0,r)$, e $\lambda_*$ é uma
 raiz algebricamente simples de $L_A$ com
 \begin{center}
-\begin{tabular}{@{}lllllll@{}}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lllllll@{}}
 \toprule
 raiz & $\lambda_0$ & $\theta$ & $Z_2$ & $Y$ & $r$ & $|\lambda_*-\lambda_0|\le$ \\
 \midrule
-$\mu$ & $\mu_A=0.16830707\ldots$ & $0.880173$ & $183.66$ & $6.60\cdot10^{-6}$ & $6.07\cdot10^{-5}$ & $2.82\cdot10^{-5}$ \\
-$\sK$ & $0.401024733$ & $0.839937$ & $42.97$ & $5.45\cdot10^{-5}$ & $3.79\cdot10^{-4}$ & $1.72\cdot10^{-4}$ \\
+$\mu$ & $\mu_A=0.16830707\ldots$ & $0.880173$ & $183.66$ & $6.60\cdot10^{-6}$ & $6.08\cdot10^{-5}$ & $2.82\cdot10^{-5}$ \\
+$\sK$ & $0.401024733$ & $0.839937$ & $42.97$ & $5.45\cdot10^{-5}$ & $3.80\cdot10^{-4}$ & $1.72\cdot10^{-4}$ \\
 $\sphys$ & $0.7331796596606924$ & $0.805722$ & $10.33$ & $4.19\cdot10^{-6}$ & $2.16\cdot10^{-5}$ & $1.0163\cdot10^{-5}$ \\
 $\sB+\frac i2$ & $0.0414194105346554+0.5i$ & $0.91153$ & $155.02$ & $5.97\cdot10^{-6}$ & $7.82\cdot10^{-5}$ & $3.68\cdot10^{-5}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Todas as quantidades são arredondadas para fora a partir dos valores racionais exatos dos arquivos de certificado: para cima no caso de $\theta$,
-$Z_2$, $Y$, $r$ e do erro de $\lambda$. Os valores de $Z_2$ cotam o próprio $\|\mathcal A\,D^2F\|$, o que é
+Os arquivos de certificado contêm valores racionais exatos. Na tabela, $\theta$, $Z_2$, $Y$ e o erro de $\lambda$ são
+arredondados para cima, e $r$ também, o suficiente para que os próprios valores impressos satisfaçam
+\[
+  (1-\theta)^2>4Z_2Y,\qquad Y+\theta r+Z_2r^2\le r,\qquad \theta+2Z_2r<1,
+\]
+de modo que cada linha pode ser conferida à mão. Os valores de $Z_2$ cotam o próprio $\|\mathcal A\,D^2F\|$, o que é
 conservador por um fator dois. As raízes das três primeiras linhas são as três raízes de $L_A$ em $\Omega_A$, e a última é a raiz em
 $\Omega_B$.
 \end{proposition}
 
 \begin{proof}
-As condições de Newton--Kantorovich são verificadas com as quantidades da tabela (\cref{sec:computation}), e o
-\cref{lem:bordered} dá a simplicidade. Os intervalos das três primeiras linhas são dois a dois disjuntos e contidos
+As condições de Newton--Kantorovich são verificadas em aritmética racional exata com os dados dos certificados, sem
+arredondamento (\cref{sec:computation}), e o \cref{lem:bordered} dá a simplicidade. Os intervalos das três primeiras linhas são dois a dois disjuntos e contidos
 em $\Omega_A$, e cada um contém uma raiz simples; como $N(L_A,\Omega_A)=3$, essas são todas as raízes em $\Omega_A$.
 O mesmo vale para $\Omega_B$, onde $N(L_A,\Omega_B)=1$.
 \end{proof}
@@ -80,9 +98,12 @@ O mesmo vale para $\Omega_B$, onde $N(L_A,\Omega_B)=1$.
 $\mu$ é uma raiz algebricamente simples de $L_A$, e $\ker L_A(\mu)=\C\,g_*$, com $g_*=(1+Z)\omegabar$.
 \end{proposition}
 
+Conhecemos exatamente um zero de $F$, o que vem do modo de gauge. Basta mostrar que ele está na bola em que a
+\cref{prop:nk} dá um único zero.
+
 \begin{proof}
 $L(\mu)g_*=0$ exatamente (\cref{sec:physical-defs}), e $g_*$ está no domínio, já que $g_*-g_A$ é pequeno em norma,
-onde $g_A=(1+Z)\omega_A$ é calculado a partir dos dados, e $J+\lambda_0$ é injetivo no domínio maximal. Normalize
+onde $g_A=(1+Z_A)\omega_A$ é calculado a partir dos dados, com $\mu_A$ no lugar de $\mu$ em $Z$, e $J+\lambda_0$ é injetivo no domínio maximal. Normalize
 $g_n=g_*/\ell(g_*)$ e seja $x_g=(Q_0^{-1}g_n,\mu)$, um zero exato de $F$. Mostramos que $x_g\in B(x_0,r)$ para a primeira
 linha da \cref{prop:nk}; então $x_g=x_*$ pela unicidade, de modo que a raiz simples encontrada ali é exatamente $\mu$, com
 autovetor $g_*$. Pela equação de autovalor,
@@ -90,10 +111,26 @@ autovetor $g_*$. Pela equação de autovalor,
   y_g-y_0=-B(g_n-h_0)-L(\lambda_0)h_0+(\lambda_0-\mu)g_n-\delta\mu\,J_1(g_n-h_0),
 \]
 onde $\delta\mu=\mu-\mu_A$ e $J_1$ é a derivada de $J$ em relação a $\mu$. Os termos são cotados por
-$\|g_*-g_A\|\le2.51\cdot10^{-8}$, que usa as cotas publicadas de~\cite{RT2019} para a diferença entre
-$\omegabar$ e os dados, junto com uma cota de $(1+Z)$ aplicado à correção, e pelo resíduo calculado
+$\|g_*-g_A\|\le2.51\cdot10^{-8}$, o que é provado no \cref{app:correction} a partir das cotas publicadas
+de~\cite{RT2019} e do \cref{lem:correction}, e pelo resíduo calculado
 $\|L(\lambda_0)h_0\|\le3.76\cdot10^{-6}$. O resultado é $\|x_g-x_0\|\le1.82\cdot10^{-5}$, dentro da bola $B(x_0,\rho)$, $\rho=3.26\cdot10^{-4}$, na qual
 $\theta+2Z_2\rho<1$ e o zero de $F$ é único.
+\end{proof}
+
+\subsection{Realidade}\label{sec:roots-reality}
+
+\begin{proposition}\label{prop:real}
+$\sK$ e $\sphys$ são reais, e $\Im(\sB+\tfrac i2)=\tfrac12$, isto é, a raiz $\sB$ de $L$ é real.
+\end{proposition}
+
+\begin{proof}
+Na realização $\Yp$, a conjugação $h_{mn}\mapsto\overline{h_{-m,-n}}$ é uma isometria, e
+$\overline{L_A(\bar s)}=L_A(s)$ no sentido da \cref{sec:setting-sectors}; assim, as raízes de $L_A$ em $\Yp$, com
+multiplicidades, são simétricas por $s\mapsto\bar s$, e as da faixa B por $s\mapsto\bar s+i$. Pelo
+\cref{lem:Lreal}, o mesmo vale na realização do toro para $|s|\le3.1$. Em $\Omega_A$ as raízes são $\mu,\sK,\sphys$,
+com $\sK$ e $\sphys$ em discos de raio $<2\cdot10^{-4}$ em torno de centros reais; a conjugada de $\sK$ é uma raiz no
+mesmo disco, logo igual a $\sK$, e o mesmo para $\sphys$. Em $\Omega_B$ há uma única raiz, de modo que ela é fixada por
+$s\mapsto\bar s+i$, cujo conjunto de pontos fixos é $\Im s=\tfrac12$.
 \end{proof}
 
 \subsection{Raízes que violam os vínculos}\label{sec:roots-witness}
@@ -138,10 +175,12 @@ A região é coberta por três certificados.
   níveis (uma caixa finita, duas camadas e a parte distante) e raiz de Perron $\le0.99612$; a cobertura é conferida em
   aritmética racional por uma árvore quaternária (\emph{quadtree}).
 \item O disco $|s-0.401|\le0.05$: um argumento de Rouch\'e para operadores no seu círculo de fronteira, como na
-  \cref{sec:counting-reference}, com referência $\operatorname{diag}(\widehat H_{ZZ}(s),I,I,I)$ numa caixa
-  $Z=20\times80$ e raízes de Perron $\le0.8126$ em $16$ células que cobrem o círculo (a norma com sinal não é simétrica
+  \cref{sec:counting-reference}, para a família $K(s)Q_0(c)$ com $c=0.401$ fixo. A referência é
+  $\operatorname{diag}(R_Z^K(s),I,I,I)$, onde $R_Z^K$ é o bloco dessa família numa caixa $Z=20\times80$, calculado com
+  $\mu_A$ e com os dados truncados no lugar do fundo exato; como antes, a diferença faz parte da perturbação. As raízes de
+  Perron são $\le0.8126$ em $16$ células que cobrem o círculo (a norma com sinal não é simétrica
   sob conjugação, de modo que o círculo inteiro é coberto). A referência finita é contada por um argumento de Rouch\'e
-  escalar para o sistema aumentado: o truncamento tem exatamente um autovalor no disco, simples, perto de $0.4010247311$.
+  escalar para o sistema aumentado: $R_Z^K$ tem exatamente um zero no disco, simples, perto de $0.4010247311$.
 \end{itemize}
 \end{proof}
 
@@ -153,25 +192,10 @@ $\sK'=\sK$, e o autovetor de $L$ em $\sphys$ satisfaz $C(\sphys)h=0$.
 Os autovetores da \cref{prop:nk} são calculados no espaço do toro; como $|\sK|,|\sphys|\le3.1$, eles estão no
 domínio de $L$ em $\Yp$ pelo \cref{lem:Lreal}, de modo que o \cref{lem:KCML} se aplica a eles com $(a,b)=(65/64,5/4)$ e
 $(a',b')=(129/128,9/8)$. Pela \cref{prop:witness}, $C(\sK)h_*\neq0$, e $K(\sK)C(\sK)h_*=M(\sK)L(\sK)h_*=0$, de modo que $\sK$ é
-uma raiz de $K$ na região da \cref{prop:Kinj}; portanto $\sK=\sK'$. Como $\sphys$ é real e $|\sphys-0.401|>0.33$,
+uma raiz de $K$; ela é real (\cref{prop:real}), logo está na região da \cref{prop:Kinj}, e portanto $\sK=\sK'$. Como
+$\sphys$ também é real e $|\sphys-0.401|>0.33$,
 $K(\sphys)$ é injetivo, de modo que $C(\sphys)h=0$ para o autovetor $h$. Aqui $C(\sphys)h$ está no domínio de $K$ em $Y^\sharp(129/128,9/8)\subset\mathbb T^\sharp(129/128,9/8)$, onde
 a \cref{prop:Kinj} se aplica (\cref{app:KCML}).
-\end{proof}
-
-\subsection{Realidade}\label{sec:roots-reality}
-
-\begin{proposition}\label{prop:real}
-$\sK$ e $\sphys$ são reais, e $\Im(\sB+\tfrac i2)=\tfrac12$, isto é, a raiz $\sB$ de $L$ é real.
-\end{proposition}
-
-\begin{proof}
-Na realização $\Yp$, a conjugação $h_{mn}\mapsto\overline{h_{-m,-n}}$ é uma isometria, e
-$\overline{L_A(\bar s)}=L_A(s)$ no sentido da \cref{sec:setting-sectors}; assim, as raízes de $L_A$ em $\Yp$, com
-multiplicidades, são simétricas por $s\mapsto\bar s$, e as da faixa B por $s\mapsto\bar s+i$. Pelo
-\cref{lem:Lreal}, o mesmo vale na realização do toro para $|s|\le3.1$. Em $\Omega_A$ as raízes são $\mu,\sK,\sphys$,
-com $\sK$ e $\sphys$ em discos de raio $<2\cdot10^{-4}$ em torno de centros reais; a conjugada de $\sK$ é uma raiz no
-mesmo disco, logo igual a $\sK$, e o mesmo para $\sphys$. Em $\Omega_B$ há uma única raiz, de modo que ela é fixada por
-$s\mapsto\bar s+i$, cujo conjunto de pontos fixos é $\Im s=\tfrac12$.
 \end{proof}
 
 \subsection{Prova do Teorema Principal}\label{sec:roots-proof}

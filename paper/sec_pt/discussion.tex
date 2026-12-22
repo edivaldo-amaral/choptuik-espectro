@@ -6,7 +6,7 @@ No quadro padrão do colapso crítico~\cite{GundlachMartinGarcia2007}, dados ini
 formação de buraco negro evoluem por muito tempo perto da solução crítica, e o desvio é dominado pelo seu
 único modo que cresce, $e^{\lambda T}$. Se os dados iniciais dependem de um parâmetro $p$, a massa do buraco negro então
 escala como $(p-p_*)^\gamma$ com $\gamma=1/\lambda$, modulada por uma oscilação periódica no caso discretamente
-autossimilar. O Teorema Principal fornece o ingrediente espectral desse quadro para o colapso esfericamente simétrico do
+autossimilar~\cite{Gundlach1997,HodPiran1997}. O Teorema Principal fornece o ingrediente espectral desse quadro para o colapso esfericamente simétrico do
 campo escalar: há exatamente um modo instável, ele é simples, e $\lambda\in[2.674040,\,2.674115]$. Transformar o
 quadro num teorema exige outros ingredientes, entre eles os seguintes; a questão de regularidade da
 \cref{sec:discussion-regularity} e os modos neutros da \cref{rem:neutral} também teriam de ser tratados.
@@ -18,38 +18,64 @@ quadro num teorema exige outros ingredientes, entre eles os seguintes; a questã
   codimensão finita de equações hiperbólicas simétricas periódicas no tempo, com resolvente compacto suficientemente à direita no plano
   complexo, motivado pelos espaços-tempos discretamente autossimilares~\cite{Reiterer2015}; se as suas hipóteses valem para a
   presente formulação não é tratado aqui.
-\item \emph{Estabilidade não linear:} uma variedade estável de codimensão um da solução crítica.
+\item \emph{Estabilidade não linear:} uma variedade estável de codimensão um da solução crítica. Resultados desse tipo
+  foram provados para a explosão autossimilar numa equação de onda supercrítica~\cite{GlogicSchorkhuber2021}.
 \item \emph{Aspectos globais.} A solução de~\cite{RT2019} é construída numa vizinhança do cone de luz passado
-  da singularidade; o quadro do limiar diz respeito a dados assintoticamente planos.
+  da singularidade; o quadro do limiar diz respeito a dados assintoticamente planos. A estrutura global da solução
+  crítica além do cone de luz passado, incluindo o seu horizonte de Cauchy, foi estudada
+  em~\cite{MartinGarciaGundlach2003}.
 \end{enumerate}
-A concordância numérica de $1/\lambda$ com o expoente medido $\gamma\approx0.374$ é, portanto, uma conferência de
-consistência, e não uma consequência.
+A concordância numérica de $1/\lambda$ com o expoente medido $\gamma\approx0.374$~\cite{HamadeStewart1996} é, portanto,
+uma conferência de consistência, e não uma consequência do teorema.
 
-\subsection{Perturbações não esféricas}
+\subsection{Modos que crescem e violam os vínculos}\label{sec:discussion-constraints}
 
-Reiterer e Trubowitz descrevem a evidência numérica sobre perturbações gerais como inconclusiva~\cite{RT2019},
-citando a análise linear de Mart\'in-Garc\'ia e Gundlach~\cite{MartinGarciaGundlach1999}, que encontraram decaimento de todas
-as perturbações não esféricas, e as evoluções não lineares axissimétricas
-de~\cite{ChoptuikHirschmannLieblingPretorius2003}. O setor delicado é o setor polar (par) com $\ell=2$,
-cujo modo menos amortecido foi encontrado em $\kappa\Delta\approx-0.07$, perto do eixo imaginário.
+O operador $L$ é a linearização das equações de evolução selecionadas em~\cite{RT2019}; os vínculos entram por meio da
+aplicação separada $C$, e são propagados pela evolução por meio da identidade $KC=ML$. Identificando expoentes que diferem
+por múltiplos inteiros de $i/2$, o Teorema Principal mostra que $L$ tem exatamente quatro classes que crescem: a raiz de
+gauge $\mu$, a raiz física $\sphys$, e mais duas, $\sB\approx0.0414$ e $\sK\approx0.4010$, cujos autovetores violam os
+vínculos por cotas inferiores explícitas (\cref{prop:witness}). Em termos da taxa de crescimento $\lambda=2\pi s/K$ no tempo
+logarítmico, elas correspondem a $\lambda\approx0.151$ e $\lambda\approx1.463$, contra $\lambda\approx2.674$ do modo físico.
+Elas não são modos do sistema de Einstein--campo escalar linearizado, e não afetam a contagem das instabilidades físicas.
+São, porém, soluções modais que crescem das equações de evolução selecionadas: um cálculo espectral completo deste mesmo
+operador, nas realizações da \cref{sec:setting-realizations} e sem impor os vínculos, deve encontrar três classes que
+crescem e não são de gauge, das quais só uma satisfaz os vínculos. Essa contagem depende da formulação. Somar às equações de
+evolução um múltiplo dos vínculos muda $L$ em $L+AC$, o que mantém toda raiz cujo autovetor satisfaz os vínculos, mas pode
+mover as outras; e ela não se aplica a cálculos com vínculos impostos, como o de~\cite{Gundlach1997}, no qual um dos campos
+é reconstruído a partir do vínculo a cada passo. Para provar que os vínculos são satisfeitos exatamente na raiz física,
+usamos $KC=ML$ e a injetividade de $K$ ali (\cref{sec:roots-K}), e não um resíduo pequeno dos vínculos num autovetor
+aproximado.
 
-Como primeiro passo para estender o Teorema Principal, escrevemos as equações de
-Gerlach--Sengupta~\cite{GerlachSengupta1979} sobre o fundo de~\cite{RT2019}, nas variáveis $\omega$ e $\mu$, e
-as resolvemos numericamente por colocação espectral, mantendo o cone de luz dentro do domínio e filtrando soluções
-espúrias pela regularidade e pelos vínculos. Esse cálculo \emph{não} é rigoroso e não faz parte do
-teorema. Nos dois setores, para $\ell=2$ e $\ell=3$, ele é consistente com os valores
-de~\cite{MartinGarciaGundlach1999} dentro da precisão do cálculo por diferenças finitas deles; por exemplo,
-$\kappa\Delta\approx-2.320$ contra o $-2.30$ deles para o modo axial com $\ell=2$. Para o modo polar com $\ell=2$,
-ele dá
+\subsection{Perturbações não esféricas}\label{sec:discussion-nonspherical}
+
+Reiterer e Trubowitz observam que os resultados numéricos sobre perturbações ``seem to be
+inconclusive''~\cite[\S1]{RT2019}, referindo-se à análise linear de Mart\'in-Garc\'ia e
+Gundlach~\cite{MartinGarciaGundlach1999}, que encontraram decaimento de todas as perturbações não esféricas, e às evoluções
+não lineares axissimétricas de~\cite{ChoptuikHirschmannLieblingPretorius2003}. Desde então, foram feitas evoluções não
+lineares de dados não esféricos em simetria axial e em três dimensões~\cite{Baumgarte2018,Deppe2019}; em simetria axial,
+desvios pequenos da simetria esférica decaem, de acordo com a teoria de perturbação linear, enquanto desvios maiores podem
+crescer~\cite{Baumgarte2018}. O setor delicado é o setor polar (par) com $\ell=2$, cujo modo menos amortecido foi encontrado
+em $\kappa\Delta\approx-0.07$, perto do eixo imaginário~\cite{MartinGarciaGundlach1999}.
+
+Escrevemos as equações de Gerlach--Sengupta~\cite{GerlachSengupta1979} sobre o fundo de~\cite{RT2019}, nas variáveis
+$\omega$ e $\mu$, e as resolvemos numericamente por colocação espectral, mantendo o cone de luz dentro do domínio e
+filtrando soluções espúrias pela regularidade e pelos vínculos. Esse cálculo \emph{não} é rigoroso e não faz parte do
+teorema. Nos dois setores, para $\ell=2$ e $\ell=3$, ele é consistente com os valores de~\cite{MartinGarciaGundlach1999}
+dentro da precisão do cálculo por diferenças finitas deles; por exemplo, $\kappa\Delta\approx-2.320$ contra o $-2.30$ deles
+para o modo axial com $\ell=2$. Para o modo polar com $\ell=2$, ele dá
 \[
   s\approx-0.004764\pm0.147345\,i,\qquad \kappa\Delta=4\pi\Re s\approx-0.0599,
 \]
-contra o $-0.07$ deles, e estável sob refinamento da nossa discretização até cerca de $2\cdot10^{-5}$, o que é
-evidência numérica e não uma cota certificada: o modo é amortecido, mas a uma distância de apenas $0.005$ do
-eixo. Uma contagem rigorosa para $\ell\ge1$ parece viável com os métodos deste artigo, usando uma deflação e uma
-localização rigorosa por Newton--Kantorovich para esse modo, a estrutura dos vínculos no certificado e uma cota uniforme para
-$\ell$ grande. Junto com o Teorema Principal, ela daria exatamente um modo instável para perturbações lineares gerais,
-no sentido espectral.
+contra o $-0.07$ deles, e estável sob refinamento da nossa discretização até cerca de $2\cdot10^{-5}$. Isso é evidência
+numérica, e não uma cota certificada: o modo é amortecido, mas a uma distância de apenas $0.005$ do eixo.
+
+Esse setor polar com $\ell=2$ é o assunto de um preprint posterior~\cite{GoncalvesT3}. Ele prova, com assistência
+computacional, que toda perturbação polar de grau dois do tipo de Floquet com $\Re s\ge0$ é gauge puro, numa classe de
+regularidade especificada. O resultado é condicional: ele usa hipóteses explícitas sobre os dados do fundo, sobre os cálculos
+numa região compacta do parâmetro $s$ e sobre a identificação das cotas calculadas com o operador exato. As perturbações
+axiais e as polares com $\ell\neq2$ não são tratadas lá, e não conhecemos um resultado rigoroso sobre elas. Uma prova de que o
+espaço-tempo de Choptuik tem exatamente um modo instável sob perturbações lineares gerais precisaria desses setores,
+incluindo uma cota uniforme para $\ell$ grande.
 
 \subsection{Regularidade}\label{sec:discussion-regularity}
 
@@ -59,16 +85,17 @@ $\Re s>0$ que é apenas suave em $\xi$ é analítico é uma questão de regulari
 periódico em $\tau$. A nossa recuperação do raio (\cref{lem:recovery}) funciona para todo peso $\kappa_2'>1$, mas a sua cota na
 parte livre degenera como $1/(\kappa_2'-1)$, de modo que ela não alcança $\kappa_2'=1$.
 
-\subsection{Sobre o método}
+\subsection{Sobre o método}\label{sec:discussion-method}
 
-O que tornou a contagem viável em computadores comuns foi uma combinação de escolhas de formulação.
+Várias escolhas de formulação tornaram a contagem viável em computadores comuns.
 \begin{itemize}[leftmargin=*]
 \item \emph{Uma referência finita em vez de um majorante do exterior.} Uma abordagem anterior cotava separadamente o resolvente
   da seção finita e o operador fora dela; ela exigia truncamentos e constantes fora de alcance
   sem computação de alto desempenho. Comparar $L$ com uma referência bloco-diagonal cujos zeros são os de uma
   matriz finita exige apenas cotas ao longo do contorno.
 \item \emph{Um espaço no qual o fundo é pontual.} No espaço do toro, a imagem numérica do fundo
-  se reduz ao símbolo, o que deu a cota de exclusão $2.93$, contra $414$ com majorantes bloco a bloco.
+  se reduz ao símbolo, o que deu a cota de exclusão $2.93$, contra $414$ com uma série de Neumann direta e
+  $10.92$ com majorantes bloco a bloco.
 \item \emph{O critério de Perron} para matrizes de normas de blocos, em vez da norma espectral de uma tal matriz.
 \item \emph{A deflação das raízes de gauge,} que estão no contorno ou perto dele.
 \item \emph{Os vínculos por meio de $K$.} Num diagnóstico em ponto flutuante no truncamento $12\times36$, o máximo

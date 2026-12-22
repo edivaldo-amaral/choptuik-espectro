@@ -1,5 +1,4 @@
 \documentclass[11pt]{amsart}
-% Comm. Math. Phys.: a primeira submissao e so o PDF; o template da Springer Nature fica para depois do aceite.
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -8,6 +7,8 @@
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
 \usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
 \usepackage[capitalise,nameinlink]{cleveref}
 
@@ -26,25 +27,29 @@ count for Choptuik's critical spacetime under spherically symmetric perturbation
 \thanks{Instituto Federal de Mato Grosso (IFMT), Cuiab\'a, Mato Grosso, Brazil.\newline
 E-mail: \texttt{edivaldo.goncalves@ifmt.edu.br}.\quad
 ORCID: \href{https://orcid.org/0009-0007-9117-9833}{0009-0007-9117-9833}.}
-\date{Preprint, version 2, October 2026}
+\date{Preprint, version 3, December 2026}
+\subjclass[2020]{Primary 83C75, 37N20; Secondary 37C27, 65G20, 47A56, 47A75, 35B35}
+\keywords{Critical collapse, Choptuik spacetime, discrete self-similarity, unstable modes, spectral count,
+  computer-assisted proof, operator Rouch\'e theorem, Newton--Kantorovich method, validated numerics}
 
+\emergencystretch=2em
 \begin{document}
 
 \begin{abstract}
-Choptuik's spacetime, the discretely self-similar solution at the threshold of black hole formation in the
-collapse of a massless scalar field, is expected to have exactly one unstable mode, whose growth rate $\lambda$
-determines the critical exponent $\gamma=1/\lambda\approx0.374$. The existence of this spacetime was proved by
-Reiterer and Trubowitz with a computer-assisted argument. We prove, also with computer assistance, that in their
-realization the solution has exactly one unstable mode, modulo gauge, under spherically symmetric linear
-perturbations that are smooth in time and analytic in the radial variable up to and across the light cone. The
-mode is real and simple, with $\lambda\in[2.674040,\,2.674115]$, so that
-$1/\lambda\in[0.373955,\,0.373966]$. More precisely, per Floquet class the linearized operator has exactly four
-roots with positive real part: a gauge mode, which translates the time of the singularity; two roots whose
-eigenvectors violate the constraints; and the physical mode. The count uses an operator version of Rouch\'e's
-theorem with a finite-dimensional reference, a rank-two deflation of the gauge roots, Newton--Kantorovich
-enclosures, and bounds in rational and ball arithmetic. The passage from the geometric problem to the operator
-rests on a global completeness result for the gauge and an explicit reconstruction of the perturbations. The
-certificates, a verification program and the data are publicly available.
+Choptuik's discretely self-similar spacetime, which arises at the threshold of black hole formation in the
+gravitational collapse of a massless scalar field, is conjectured to have exactly one unstable physical mode. The
+existence of this spacetime was established by Reiterer and Trubowitz through a computer-assisted proof. We prove,
+also with computer assistance, that their solution has exactly one unstable mode, modulo gauge, under spherically
+symmetric linear perturbations of Floquet type that are smooth in time and analytic in the radial variable up to and
+across the past light cone. The mode is real and algebraically simple, with growth rate
+$\lambda\in[2.674040,\,2.674115]$. Its reciprocal, $1/\lambda\in[0.373955,\,0.373966]$, agrees with numerical
+estimates of the critical exponent. Modulo Floquet equivalence, the linearized operator has exactly four roots with
+positive real part: one corresponds to a translation of the time of the singularity, two violate the linearized
+constraints, and the remaining one is the physical instability. The proof combines a global completeness result for
+the gauge and an explicit reconstruction of the physical perturbations with an operator version of Rouch\'e's
+theorem, a finite-rank deflation, and Newton--Kantorovich enclosures. The computational bounds are established in
+exact rational arithmetic, in ball arithmetic, or as rigorous a posteriori estimates. The certificates, a verification
+program and the supporting data are publicly available.
 \end{abstract}
 
 \maketitle
