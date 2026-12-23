@@ -30,6 +30,18 @@
      "Goncalves2026_Choptuik_um_modo_instavel_v2_pt.pdf"
     ],
     "nota": "texto submetido a CMP (CIMP-S-26-02514) com apendices citados como Appendix e o dominio da imagem numerica; traducao para o portugues"
+   },
+   {
+    "versao": 3,
+    "id": 25547669,
+    "doi": "10.5281/zenodo.25547669",
+    "estado": "DOI reservado em 22/12/2026",
+    "tag": "v3-correcao-sgamma1",
+    "arquivos": [
+     "Goncalves2026_Choptuik_one_unstable_mode_v3.pdf",
+     "Goncalves2026_Choptuik_um_modo_instavel_v3_pt.pdf"
+    ],
+    "nota": "corrige a cota da norma de S Gamma1 no espaco do toro e revisa o texto; o deposito de dados nao muda"
    }
   ]
  }

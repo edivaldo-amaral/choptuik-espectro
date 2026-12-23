@@ -127,7 +127,7 @@ de forma independente:
 - montou SΓ₁ a partir do código e calculou a norma diretamente;
 - refez os certificados como descrito acima.
 
-Não houve revisão humana desta correção.
+Esta correção não passou por revisão independente de especialistas.
 
 O artigo do quadrupolo (T3) não é afetado. Ele usa ‖SΓ₁‖ ≤ 80/9 de Reiterer–Trubowitz, na norma ℓ¹ ponderada deles,
 em que a soma de coluna é a norma certa.
