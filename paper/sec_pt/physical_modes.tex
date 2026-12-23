@@ -2,8 +2,8 @@
 
 A parte~(2) do Teorema Principal é um enunciado sobre soluções das equações de Einstein--campo escalar
 linearizadas, enquanto a parte~(1) trata da família $L(s)$. Esta seção prova que, para $\Re s>0$, as duas são
-equivalentes (\cref{thm:correspondence}), e reduz a multiplicidade física de uma raiz de $L$ a álgebra linear
-de dimensão finita no seu espaço de raízes (\cref{prop:physmult}). As únicas entradas assistidas por computador são
+equivalentes (\cref{thm:correspondence}), e reduz o cálculo da multiplicidade física de uma raiz de $L$ a um
+problema de álgebra linear em dimensão finita no respectivo espaço de raízes (\cref{prop:physmult}). As únicas entradas assistidas por computador são
 o fato F1 abaixo e a simplicidade da raiz $\mu$, provada na \cref{sec:roots}.
 
 \emph{Guia desta seção.} A pergunta é geométrica: o que uma raiz de $L$ tem a ver com uma perturbação do espaço-tempo?
@@ -258,7 +258,7 @@ Seja $\delta$ um modo de Floquet físico com expoente $s$, $\Re s>0$. Então:
   $L(s)h=0$ e $C(s)h=0$;
 \item $h$ é determinado pela classe de gauge de $\delta$ a menos da direção de gauge
   $\mathcal G_s$, onde $\mathcal G_s=\C\,e^{(\mu-s)\tau}g_*$ se $s\equiv\mu\pmod{\tfrac i2\Z}$ e
-  $\mathcal G_s=0$ caso contrário; e $h\in\mathcal G_s$ se e só se $\delta$ é gauge puro;
+  $\mathcal G_s=0$ caso contrário; e $h\in\mathcal G_s$ se, e somente se, $\delta$ é gauge puro;
 \item um modo físico generalizado de ordem $k$ dá, do mesmo modo, uma cadeia de Jordan de $L$ em $s$ de comprimento
   $k$ módulo $\mathcal G_s$, que satisfaz os vínculos de jato~\eqref{eq:jet} abaixo.
 \end{enumerate}
@@ -295,7 +295,7 @@ tem a regularidade de $f$. No eixo, a regularidade cartesiana de $\delta g$ faz 
 mesma função analítica, e a unicidade dá $y_+=Py_-$, o que significa que $X$ é regular no eixo.
 
 \emph{(R2) Ressonância.} Seja $s_0=\mu-im_0/2$ com $\Re s_0=\mu>0$. Em $\xi=1$ a equação para $y_-$ fica
-$(\partial_\tau-im_0/2)\,y_-(\cdot,1)=f_-(\cdot,1)$, de modo que existe solução periódica se e só se o
+$(\partial_\tau-im_0/2)\,y_-(\cdot,1)=f_-(\cdot,1)$, de modo que existe solução periódica se, e somente se, o
 coeficiente $\kappa=(f_-(\cdot,1))_{m_0}$ se anula; nesse caso, a solução é única a menos da soma de
 $e^{im_0\tau/2}$, isto é, a menos da soma de um múltiplo de $X_0$. Suponha $\kappa\neq0$. Então
 $y_-=y_{\mathrm{reg}}+\kappa\tau e^{im_0\tau/2}$, e a mesma constante aparece em $y_+$ porque
@@ -431,7 +431,7 @@ $M_0=C_0+K(0)C_1-C_1L(0)$ e $K(0)C_0=M_0L(0)$. Defina
 \]
 Então $K(0)\mathsf D=\mathsf DA$, de modo que $\ker(\mathsf D|_E)$ é $A$-invariante, e para uma cadeia de Jordan
 $Ah_j=-s_0h_j-h_{j-1}$ tem-se $\mathsf Dh_j=C(s_0)h_j+C_1h_{j-1}$. Assim, uma cadeia satisfaz os vínculos de
-jato~\eqref{eq:jet} se e só se está em $\ker(\mathsf D|_E)$.
+jato~\eqref{eq:jet} se, e somente se, está em $\ker(\mathsf D|_E)$.
 
 \begin{proposition}[Multiplicidade física]\label{prop:physmult}
 Seja $s_0$ uma raiz de $L$ com $\Re s_0>0$ e espaço de raízes $E$. A dimensão do espaço dos modos físicos

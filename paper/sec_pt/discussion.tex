@@ -34,10 +34,10 @@ O operador $L$ é a linearização das equações de evolução selecionadas em~
 aplicação separada $C$, e são propagados pela evolução por meio da identidade $KC=ML$. Identificando expoentes que diferem
 por múltiplos inteiros de $i/2$, o Teorema Principal mostra que $L$ tem exatamente quatro classes que crescem: a raiz de
 gauge $\mu$, a raiz física $\sphys$, e mais duas, $\sB\approx0.0414$ e $\sK\approx0.4010$, cujos autovetores violam os
-vínculos por cotas inferiores explícitas (\cref{prop:witness}). Em termos da taxa de crescimento $\lambda=2\pi s/K$ no tempo
+vínculos, conforme demonstram as cotas inferiores explícitas da \cref{prop:witness}. Em termos da taxa de crescimento $\lambda=2\pi s/K$ no tempo
 logarítmico, elas correspondem a $\lambda\approx0.151$ e $\lambda\approx1.463$, contra $\lambda\approx2.674$ do modo físico.
 Elas não são modos do sistema de Einstein--campo escalar linearizado, e não afetam a contagem das instabilidades físicas.
-São, porém, soluções modais que crescem das equações de evolução selecionadas: um cálculo espectral completo deste mesmo
+São, contudo, soluções modais de amplitude crescente das equações de evolução selecionadas. Um cálculo espectral completo deste mesmo
 operador, nas realizações da \cref{sec:setting-realizations} e sem impor os vínculos, deve encontrar três classes que
 crescem e não são de gauge, das quais só uma satisfaz os vínculos. Essa contagem depende da formulação. Somar às equações de
 evolução um múltiplo dos vínculos muda $L$ em $L+AC$, o que mantém toda raiz cujo autovetor satisfaz os vínculos, mas pode
@@ -60,14 +60,17 @@ em $\kappa\Delta\approx-0.07$, perto do eixo imaginário~\cite{MartinGarciaGundl
 Escrevemos as equações de Gerlach--Sengupta~\cite{GerlachSengupta1979} sobre o fundo de~\cite{RT2019}, nas variáveis
 $\omega$ e $\mu$, e as resolvemos numericamente por colocação espectral, mantendo o cone de luz dentro do domínio e
 filtrando soluções espúrias pela regularidade e pelos vínculos. Esse cálculo \emph{não} é rigoroso e não faz parte do
-teorema. Nos dois setores, para $\ell=2$ e $\ell=3$, ele é consistente com os valores de~\cite{MartinGarciaGundlach1999}
-dentro da precisão do cálculo por diferenças finitas deles; por exemplo, $\kappa\Delta\approx-2.320$ contra o $-2.30$ deles
-para o modo axial com $\ell=2$. Para o modo polar com $\ell=2$, ele dá
+teorema. Nos dois setores, para $\ell=2$ e $\ell=3$, os resultados são compatíveis com os valores apresentados
+em~\cite{MartinGarciaGundlach1999}, dentro da precisão dos cálculos por diferenças finitas daquele trabalho. Para o modo
+axial com $\ell=2$, por exemplo, obtivemos $\kappa\Delta\approx-2.320$, em comparação com o valor de $-2.30$ obtido
+em~\cite{MartinGarciaGundlach1999}. Para o modo polar com $\ell=2$, obtivemos
 \[
   s\approx-0.004764\pm0.147345\,i,\qquad \kappa\Delta=4\pi\Re s\approx-0.0599,
 \]
-contra o $-0.07$ deles, e estável sob refinamento da nossa discretização até cerca de $2\cdot10^{-5}$. Isso é evidência
-numérica, e não uma cota certificada: o modo é amortecido, mas a uma distância de apenas $0.005$ do eixo.
+em comparação com o valor de $-0.07$ apresentado em~\cite{MartinGarciaGundlach1999}. Sob refinamento da discretização, o
+valor de $s$ permaneceu estável, com variação de cerca de $2\cdot10^{-5}$ entre as duas resoluções mais finas. Trata-se de
+evidência numérica, sem uma cota de erro certificada. O modo apresenta amortecimento, embora o expoente $s$ esteja a uma
+distância de apenas $0.005$ do eixo imaginário.
 
 Esse setor polar com $\ell=2$ é o assunto de um preprint posterior~\cite{GoncalvesT3}. Ele prova, com assistência
 computacional, que toda perturbação polar de grau dois do tipo de Floquet com $\Re s\ge0$ é gauge puro, numa classe de
